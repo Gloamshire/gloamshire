@@ -400,6 +400,7 @@ def words_from_tokens(text, tokens, duration):
     if current:
         groups.append(current)
     if len(groups) != len(written):
+        print(f"Estimated word timing for: {text[:50]}")
         return spread_words(written, duration)
 
     timed, previous_end = [], 0.0
@@ -697,16 +698,26 @@ def sound_filters(shots, end_card_start):
     return parts
 
 
+def loudness(path):
+    """Integrated loudness and true peak, as ffmpeg measures them."""
+    report = run_ffmpeg(["-i", str(path), "-map", "0:a", "-af", "loudnorm=print_format=json", "-f", "null", "-"])
+    measured = json.loads(report[report.rindex("{") : report.rindex("}") + 1])
+    return float(measured["input_i"]), float(measured["input_tp"])
+
+
 def mix_audio(voice_path, mood, shots, duration, end_card_start, work):
     filters = music_filters(mood, duration) + sound_filters(shots, end_card_start) + [
         "[0:a]aresample=48000,highpass=f=70,acompressor=threshold=0.12:ratio=3:attack=8:release=140:makeup=2,"
         f"aformat=channel_layouts=stereo,apad,atrim=0:{duration:.3f},asplit=2[voice][key]",
-        "[music][key]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=380[ducked]",
+        "[music][key]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=380,asplit=2[ducked][musicout]",
         f"[voice][ducked][effects]amix=inputs=3:normalize=0:duration=longest,atrim=0:{duration:.3f},"
         f"afade=t=out:st={duration - 0.7:.3f}:d=0.7[mix]",
     ]
     premix = work / "premix.wav"
-    run_ffmpeg(["-i", str(voice_path), "-filter_complex", ";".join(filters), "-map", "[mix]", "-c:a", "pcm_f32le", str(premix)])
+    run_ffmpeg(["-i", str(voice_path), "-filter_complex", ";".join(filters), "-map", "[mix]", "-c:a", "pcm_f32le", str(premix), "-map", "[musicout]", str(work / "music.wav")])
+    voice_level, _ = loudness(voice_path)
+    music_level, _ = loudness(work / "music.wav")
+    print(f"Before the final mix: voice {voice_level} LUFS, ducked music {music_level} LUFS")
 
     # Two passes: measure first, then normalise with the measured values.
     target = "loudnorm=I=-14:TP=-1.5:LRA=11"
@@ -728,7 +739,7 @@ def encode_video(frame_files, audio_path, fps, duration, target):
         "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "pipe:0",
         "-i", str(audio_path),
         "-vf", "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "12M", "-bufsize", "24M",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}", "-movflags", "+faststart", str(target),
     ]
@@ -757,6 +768,10 @@ def check_video(path, fps):
         raise RuntimeError(f"The video is {video['width']}x{video['height']}")
     if duration < MIN_DURATION:
         raise RuntimeError(f"The video is {duration:.2f}s; the minimum is {MIN_DURATION}s")
+    level, peak = loudness(path)
+    if not -16 <= level <= -12:
+        raise RuntimeError(f"The sound is at {level} LUFS; it should be near -14")
+    print(f"Sound: {level} LUFS, true peak {peak} dBTP")
     print(f"Checked {path.name}: {duration:.2f}s, {WIDTH}x{HEIGHT}, {video['avg_frame_rate']} fps, {path.stat().st_size / 1e6:.1f} MB")
     return duration
 

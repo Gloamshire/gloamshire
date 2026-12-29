@@ -53,7 +53,7 @@
   /* A standing person in a long coat; feet at (x, y). */
   const person = (x, y, height, fill, flip = 1) =>
     `<g transform="translate(${x} ${y}) scale(${(height / 100) * flip} ${height / 100})">
-       <path fill="${fill}" d="M-12 0 L-10 -30 L-18 -31 Q-19 -66 -13 -76 Q-9 -81 -4 -82 L-4 -86 A8 9 0 1 1 5 -86 L5 -82
+       <path fill="${fill === BASE.deep ? "#0D151B" : fill}" ${fill === BASE.deep ? `stroke="#B4C6CD" stroke-width=".9" stroke-opacity=".75" stroke-linejoin="round"` : ""} d="M-12 0 L-10 -30 L-18 -31 Q-19 -66 -13 -76 Q-9 -81 -4 -82 L-4 -86 A8 9 0 1 1 5 -86 L5 -82
          Q10 -80 14 -75 Q20 -62 18 -31 L10 -30 L12 0 L3 0 L1 -29 L-2 -29 L-3 0Z"/></g>`;
 
   const people = (count, y, height, fill, centre = 540, spread = 300) => {
@@ -160,9 +160,9 @@
   const SCENES = {
     harbour(shot, P, rnd) {
       const horizon = 800;
-      const lamps = range(7).map((i) => {
-        const k = Math.pow(i / 6, 0.72);
-        return { x: 60 + 700 * k, y: 640 + 130 * k, s: 1 - 0.74 * k };
+      const lamps = range(10).map((i) => {
+        const k = Math.pow(i / 9, 0.8);
+        return { x: 130 + 640 * k, y: 650 + 125 * k, s: 0.95 - 0.7 * k };
       });
       return {
         svg: sky(P) + layer(0.15, stars(rnd, 60, 620)) +
@@ -170,8 +170,9 @@
           layer(0.4, seaBody(P, horizon)) +
           layer(0.5, `<g class="far">${halo("farlamp", 905, 752, 130, P.lamp, 0.9)}<circle cx="905" cy="752" r="8" fill="${P.bone}"/>
             <path d="M905 ${horizon + 6} V1020" stroke="${P.lamp}" stroke-width="12" stroke-dasharray="16 15" opacity=".5"/></g>`) +
-          layer(0.8, `<path d="M-300 960 L-300 1700 L420 1700 L800 812 L770 800 Z" fill="${P.deep}"/>
-            <path d="M-300 948 L772 798 L800 812 L-300 1000Z" fill="${P.mid}"/>` +
+          layer(0.8, `<path d="M-300 960 L-300 2220 L1000 2220 L800 812 L770 800 Z" fill="#111C23"/>
+            ${range(7).map((i) => `<path d="M-300 ${1060 + i * 90} L${806 + i * 11} ${832 + i * 62}" stroke="${P.mid}" stroke-width="4" opacity=".6"/>`).join("")}
+            <path d="M-300 948 L772 798 L800 812 L-300 1000Z" fill="${P.fog}" opacity=".75"/>` +
             lamps.map((l, i) => {
               const top = l.y - 230 * l.s, foot = l.y + 160 - 150 * (1 - l.s) ;
               return `${halo("h" + i, l.x, top, 190 * l.s, P.lamp, 0.8)}
@@ -319,16 +320,16 @@
         svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.deep}"/>`) +
           layer(0.5, `<g stroke="${P.mid}" opacity=".55">${range(16).map((i) => `<path d="M-300 ${-200 + i * 150 + rnd() * 30} H1380" stroke-width="${2 + rnd() * 5}"/>`).join("")}</g>
             ${halo("table", 540, 780, 760, P.lamp, 0.5)}`) +
-          layer(1, `<ellipse cx="556" cy="1040" rx="330" ry="42" fill="${P.deep}" opacity=".7"/>
+          layer(1, `<ellipse cx="556" cy="970" rx="330" ry="42" fill="${P.deep}" opacity=".7"/>
             <g class="object">${draw(P)}</g>
-            <ellipse cx="540" cy="770" rx="375" ry="350" fill="none" stroke="${P.red}" stroke-width="14" stroke-linecap="round"
-              transform="rotate(-14 540 770)" data-draw="0.6,1.4"/>
-            ${plate(shot.label, 540, 1120, P, P.bone)}`) +
+            <ellipse cx="540" cy="710" rx="365" ry="320" fill="none" stroke="${P.red}" stroke-width="14" stroke-linecap="round"
+              transform="rotate(-14 540 710)" data-draw="0.6,1.4"/>
+            ${plate(shot.label, 540, 1010, P, P.bone)}`) +
           layer(1.6, range(26).map(() => `<circle class="dust" cx="${(rnd() * 1080).toFixed(0)}" cy="${(rnd() * 1300).toFixed(0)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="${P.bone}" opacity="${(0.1 + rnd() * 0.3).toFixed(2)}"/>`).join(""), 'class="motes"'),
         update(t, local, p, stage) {
           const drop = Math.min(1, local / 0.3);
           const scale = 1.12 - 0.12 * (1 - Math.pow(1 - drop, 3));
-          stage.querySelector(".object").setAttribute("transform", `translate(540 770) scale(${scale.toFixed(4)}) rotate(${(1.2 * Math.sin(t * 0.8)).toFixed(2)})`);
+          stage.querySelector(".object").setAttribute("transform", `translate(540 710) scale(${(scale * 0.94).toFixed(4)}) rotate(${(1.2 * Math.sin(t * 0.8)).toFixed(2)})`);
           stage.querySelectorAll(".dust").forEach((node, i) =>
             node.setAttribute("transform", `translate(${(Math.sin(t * 0.5 + i) * 22).toFixed(1)} ${(-((t * 16 + i * 40) % 160)).toFixed(1)})`));
           popPlate(stage, local, 0.9);
@@ -434,15 +435,15 @@
     document(shot, P, rnd) {
       const label = shot.label || "STATEMENT";
       const size = fitted(label, 104, 560);
-      const lines = range(9).filter((i) => i !== 3 && i !== 4).map((i) => {
+      const lines = range(8).filter((i) => i !== 3 && i !== 4).map((i) => {
         const y = 560 + i * 62, end = 480 + rnd() * 330;
         return `<path d="M262 ${y} H${end.toFixed(0)}" stroke="#8E8266" stroke-width="13" stroke-linecap="round" data-draw="${(i * 0.13).toFixed(2)},${(i * 0.13 + 0.5).toFixed(2)}"/>`;
       }).join("");
       return {
         svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.deep}"/>`) +
           layer(0.5, halo("lampdoc", 620, 700, 860, P.lamp, 0.5)) +
-          layer(1, `<g transform="rotate(-2.5 540 780)"><rect x="196" y="396" width="720" height="820" fill="${P.ink}" opacity=".55"/>
-              <rect x="176" y="376" width="720" height="820" fill="${P.paper}"/>
+          layer(1, `<g transform="rotate(-2.5 540 780)"><rect x="196" y="396" width="720" height="720" fill="${P.ink}" opacity=".55"/>
+              <rect x="176" y="376" width="720" height="720" fill="${P.paper}"/>
               <path d="M262 470 H470" stroke="${P.ink}" stroke-width="20" stroke-linecap="round"/><circle cx="800" cy="470" r="40" fill="none" stroke="${P.red}" stroke-width="9"/>
               ${lines}
               <path d="M246 778 H826" stroke="${P.lamp}" stroke-width="${size * 1.15}" opacity=".85" data-draw="0.55,1.15"/>
