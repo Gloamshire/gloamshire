@@ -1,12 +1,31 @@
 {
   "version": 1,
-  "arcs_started": 0,
+  "arcs_started": 1,
   "slots": [
     {
       "slot": 1,
       "series": "The Gloam Coast",
       "status": "active",
-      "arc": null
+      "arc": {
+        "source": "builtin",
+        "title": "The Eleventh Lamp",
+        "premise": "Skerrow's harbour wall has ten lamps, but the council has paid to light eleven since 1987. Auditor Nell Prior comes to find out why.",
+        "mood": "dark",
+        "total_episodes": 4,
+        "outlines": [
+          "Nell Prior counts ten lamps by day and eleven after midnight, the last one far out at sea. The 1987 order for it was signed by her own mother, who said she had never been to Skerrow.",
+          "The harbour log shows the Linnet, lost in 1987 with Daniel Hale aboard, docking on every spring tide. The eleventh lamp marks the only safe channel. Tonight's entry is already written, and the ink is wet.",
+          "Nell watches Daniel Hale row in alive, leave money and collect a letter. Tom admits they faked the drowning. The next letter is in her mother's handwriting, two days old, and Ruth has been dead for six years.",
+          "Tom forged Ruth's letters so his brother would keep coming home. Daniel is Nell's father. Nell meets him on the steps and signs off eleven lamps. Then the new keeper counts twelve."
+        ],
+        "live": false,
+        "voice": "bm_george",
+        "next_episode": 2,
+        "summaries": [
+          "Nell Prior counts ten lamps by day and eleven after midnight, the last one far out at sea. The 1987 order for it was signed by her own mother, who said she had never been to Skerrow."
+        ],
+        "started_at": "2026-12-29T23:15:42+00:00"
+      }
     },
     {
       "slot": 2,
@@ -21,5 +40,20 @@
       "arc": null
     }
   ],
-  "history": []
+  "history": [
+    {
+      "slot": 1,
+      "series": "The Gloam Coast",
+      "arc_title": "The Eleventh Lamp",
+      "arc_source": "builtin",
+      "part": 1,
+      "total_parts": 4,
+      "title": "Ten on the wall",
+      "voice": "bm_george",
+      "mood": "dark",
+      "duration": 75.53,
+      "publish_at": "2026-12-30T18:56:00+00:00",
+      "live": false
+    }
+  ]
 }
