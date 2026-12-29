@@ -5,8 +5,17 @@
   "errors": [],
   "rewards": [],
   "pipeline": {
-    "status": "never_run",
-    "last_run": null
+    "status": "ok",
+    "mode": "dry_run",
+    "last_run": "2026-12-29T23:11:45+00:00",
+    "next_publish": [
+      "2026-12-30T19:00:00+00:00"
+    ],
+    "daily_slots": 1,
+    "fps": 30,
+    "episodes_ready": 7,
+    "voice": "bm_george",
+    "mood": "dark"
   },
   "summary": {
     "followers": null,
@@ -20,7 +29,7 @@
     "average_views": null,
     "daily_views": [],
     "last_reading": null,
-    "episodes_made": 0,
+    "episodes_made": 1,
     "spend_month_gbp": 0,
     "spend_total_gbp": 0,
     "follower_goal": 10000,
@@ -28,5 +37,5 @@
     "eligible": false,
     "net_by_month": []
   },
-  "updated_at": "2026-12-29T23:04:45+00:00"
+  "updated_at": "2026-12-29T23:11:46+00:00"
 }

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "source": "headlines",
+  "pacing": {
+    "target_duration_s": [
+      72,
+      80
+    ],
+    "minimum_duration_s": 65.0,
+    "words_per_episode": [
+      180,
+      215
+    ],
+    "shot_length_s": [
+      2.5,
+      4.0
+    ],
+    "structure": [
+      "0-2s: the strangest fact of the episode, stated flatly",
+      "2-12s: where we are and who is asking",
+      "12-45s: one clue every 8 to 10 seconds, each changing the last",
+      "45-62s: the wrong answer, then the detail that breaks it",
+      "final 15s: tension pulse, then an unanswered question"
+    ]
+  },
+  "hook": {
+    "window_s": [
+      0.0,
+      2.0
+    ],
+    "max_words": 9,
+    "rules": [
+      "Open mid-event. No greeting, no channel name, no 'in this video'.",
+      "The first line must contain a concrete object, number or place.",
+      "On-screen hook text appears on frame one."
+    ],
+    "patterns": [
+      "An ordinary thing that is wrong by exactly one detail",
+      "A number that should not exist",
+      "Someone doing a routine job after they should have stopped"
+    ]
+  },
+  "captions": {
+    "safe_zone": {
+      "x_min": 80,
+      "x_max": 900,
+      "y_min": 220,
+      "y_max": 1460
+    },
+    "max_words_per_group": 4,
+    "style": "bold capitals, word-synced, current word in sodium orange"
+  },
+  "posting_windows": {
+    "0": [
+      "19:00",
+      "12:30",
+      "08:00"
+    ],
+    "1": [
+      "19:00",
+      "12:30",
+      "08:00"
+    ],
+    "2": [
+      "19:00",
+      "12:30",
+      "08:00"
+    ],
+    "3": [
+      "19:00",
+      "12:30",
+      "08:00"
+    ],
+    "4": [
+      "18:30",
+      "13:00",
+      "08:00"
+    ],
+    "5": [
+      "19:00",
+      "11:00",
+      "15:00"
+    ],
+    "6": [
+      "19:00",
+      "09:30",
+      "14:30"
+    ]
+  },
+  "trend_notes": [
+    "Serialised stories hold viewers best when each part ends on a new question.",
+    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
+    "In the news: Brands Need a Foundational Narrative, Not Just a TikTok Strategy — LBB - LBB - Little Black Book",
+    "In the news: The Vogue Business TikTok Trend Tracker - Vogue",
+    "In the news: BBC joins microdrama trend, announcing new series with 31 two-minute episodes - The Independent",
+    "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify"
+  ],
+  "generated_at": "2026-12-29T23:08:19+00:00"
+}
