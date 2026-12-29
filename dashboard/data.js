@@ -1,11 +1,11 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-29T23:21:52+00:00",
+ "generated_at": "2026-12-29T23:28:30+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "dry_run",
-  "last_run": "2026-12-29T23:20:48+00:00",
+  "last_run": "2026-12-29T23:28:29+00:00",
   "next_publish": [
-   "2026-12-30T18:56:00+00:00"
+   "2026-12-30T19:04:00+00:00"
   ],
   "daily_slots": 1,
   "fps": 30,
@@ -73,13 +73,13 @@ window.DASHBOARD_DATA = {
    "voice": "bm_george",
    "mood": "dark",
    "duration": 75.53,
-   "publish_at": "2026-12-30T18:56:00+00:00",
+   "publish_at": "2026-12-30T19:04:00+00:00",
    "live": false
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-29T23:15:42+00:00",
+  "generated_at": "2026-12-29T23:24:18+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
