@@ -1,0 +1,112 @@
+{
+  "slot": 1,
+  "order": 2,
+  "title": "The Wrong Tide",
+  "premise": "The Marrow Sands tide table has had one wrong line every year since 1961. Proofreader Asha Venn finds out who pays to keep it wrong.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "One wrong line",
+      "hook_text": "Once a year, this village lies.",
+      "summary": "Asha Venn finds one deliberately wrong line in the Marrow Sands tide table, repeated every year since 1961 and paid for by post. She corrects next year's edition, then goes to the beach on the day and sees lanterns walking out across the sand.",
+      "caption": "One line in this tide table has been wrong since 1961. Somebody pays for it.",
+      "beats": [
+        {"text": "Once a year, the village of Marrow Sands lies about the sea.", "scene": "sea", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Asha Venn found the lie at her desk, proofreading a tide table.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Seven hundred lines were right, and one was exactly wrong.", "scene": "document", "object": "none", "label": "HIGH 05:40", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "It promised high water on the morning of the lowest tide of the year.", "scene": "document", "object": "none", "label": "SHOULD BE LOW", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She corrected it, because that was her job.", "scene": "clue", "object": "book", "label": "NEXT YEAR", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Then she checked last year's table, and the year before that.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "The same mistake was in every edition, back to nineteen sixty-one.", "scene": "board", "object": "none", "label": "SINCE 1961", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "In the accounts she found a payment, five pounds, every single January.", "scene": "clue", "object": "letter", "label": "FIVE POUNDS", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "There was never a name, only a note.", "scene": "clue", "object": "letter", "label": "", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "Leave the line as it is.", "scene": "document", "object": "none", "label": "LEAVE IT", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "This year's lowest tide was nine days away, so Asha bought a train ticket.", "scene": "station", "object": "none", "label": "MARROW SANDS", "figures": 1, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "At twenty to six that morning, every curtain in the village was closed.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "The table on the harbour wall said the beach was under water.", "scene": "harbour", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "But the sea had gone out for more than a mile.", "scene": "map", "object": "none", "label": "ONE MILE OUT", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "And on the wet sand, moving away from her, were lanterns.", "scene": "clue", "object": "lantern", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She counted thirteen people, walking in single file, towards nothing.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "none"},
+        {"text": "An hour later the lanterns came back, and she counted them again.", "scene": "clock", "object": "none", "label": "06:40", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "There were twelve.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"}
+      ]
+    },
+    {
+      "title": "Thirteen out",
+      "hook_text": "Thirteen walked out. Twelve came back.",
+      "summary": "Nobody in Marrow Sands admits to the walk. Asha finds twelve sets of returning footprints and a register in the chapel: one name for every year since 1961, sixty-odd people, none ever reported missing. One of them turns up alive, running a bakery.",
+      "caption": "Thirteen people walked onto the sands. Nobody will say who the thirteenth was.",
+      "beats": [
+        {"text": "Thirteen people walked out to sea, and nobody will say who didn't come home.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "push_in", "sfx": "impact"},
+        {"text": "Asha Venn asked at the pub, the shop, and the harbour office.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "Each of them told her the same thing: the tide was in, love.", "scene": "document", "object": "none", "label": "TIDE WAS IN", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "It was printed on the wall, so it had to be true.", "scene": "harbour", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "She had forty minutes before the real sea came back.", "scene": "clock", "object": "none", "label": "07:10", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "The footprints ran straight out from the slipway, thirteen pairs of boots.", "scene": "map", "object": "none", "label": "13 PAIRS", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "At an iron post they stopped, and twelve pairs turned round.", "scene": "map", "object": "none", "label": "THE POST", "figures": 0, "camera": "pan_left", "sfx": "impact"},
+        {"text": "The last pair kept going, smaller than the others, and not hurrying.", "scene": "sea", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Back on land, the chapel was the only door left unlocked.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Inside was a register, with one name for every year since nineteen sixty-one.", "scene": "clue", "object": "book", "label": "ONE A YEAR", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "This year's name was still wet.", "scene": "document", "object": "none", "label": "THIS YEAR", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "She photographed every page and spent the night looking them up.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "Not one of them had ever been reported missing.", "scene": "board", "object": "none", "label": "NOT MISSING", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "They had jobs, and rent books, and then, one October, nothing.", "scene": "document", "object": "none", "label": "OCTOBER", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "All except the name for nineteen eighty-eight.", "scene": "clue", "object": "photograph", "label": "1988", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Asha found his face in a newspaper, printed four years after he walked into the sea.", "scene": "clue", "object": "photograph", "label": "FOUR YEARS ON", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "He was ninety miles away, under a different name, and he had just won a prize for bread.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"}
+      ]
+    },
+    {
+      "title": "The far side",
+      "hook_text": "He drowned in 1988. He sells bread.",
+      "summary": "The baker explains: once a year the sands can be crossed to an old railway halt, and the village walks one person who needs to vanish to safety. The wrong tide keeps strangers off the beach. Asha realises she has corrected next year's line.",
+      "caption": "The sea was never taking them. The village was letting them go.",
+      "beats": [
+        {"text": "The baker had been dead for nearly forty years, and he offered her a bun.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Asha Venn put the page from the chapel register on his counter.", "scene": "clue", "object": "letter", "label": "1988", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "He read his old name, turned the shop sign to closed, and pulled up a chair.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Look at the map, he said, not at the beach.", "scene": "map", "object": "none", "label": "THE BAY", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Across the bay from Marrow Sands is a railway halt that nobody uses.", "scene": "station", "object": "none", "label": "FAR HALT", "figures": 0, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "By road it is forty miles, past every town where someone might know you.", "scene": "map", "object": "none", "label": "40 MILES", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "On one morning a year, you can walk there in an hour.", "scene": "clock", "object": "none", "label": "05:40", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "He had owed money to a man who did not forgive it.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Twelve neighbours walked him to the iron post, and pointed at the light on the other side.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "none"},
+        {"text": "The register was not a list of the dead.", "scene": "clue", "object": "book", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "It was a list of people who got away.", "scene": "document", "object": "none", "label": "GOT AWAY", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "And the wrong tide, said Asha.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Nobody follows you across a beach, he told her, if they think it is under water.", "scene": "sea", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "That was when she remembered the proof on her desk.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Next year's table had already gone to print, and she had fixed the mistake.", "scene": "document", "object": "none", "label": "LOW 05:52", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Four thousand copies, all telling the truth.", "scene": "board", "object": "none", "label": "4,000 COPIES", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "The baker had stopped smiling.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Someone rang last week, he said, asking when the sands would be dry.", "scene": "clue", "object": "phone", "label": "LAST WEEK", "figures": 0, "camera": "push_in", "sfx": "impact"}
+      ]
+    },
+    {
+      "title": "Leave the line",
+      "hook_text": "4,000 copies. One had to be wrong.",
+      "summary": "A year on, a man with a photograph and a correct tide table comes to Marrow Sands. Asha pastes a false table on the harbour wall and tells him the tide is in. The thirteenth walker crosses safely. Asha keeps the error from then on, until the yearly note asks for two lines.",
+      "caption": "She printed the truth. Now she has to make it wrong again.",
+      "beats": [
+        {"text": "Four thousand tide tables were right, and one woman's life depended on them being wrong.", "scene": "document", "object": "none", "label": "LOW 05:52", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "A year later, Asha Venn was back in Marrow Sands before dawn.", "scene": "station", "object": "none", "label": "MARROW SANDS", "figures": 1, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "She had bought back every copy she could find.", "scene": "clue", "object": "box", "label": "3,999 COPIES", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "The last one was in the pocket of a man at the harbour wall.", "scene": "harbour", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "He was showing people a photograph, and nobody was looking at it.", "scene": "clue", "object": "photograph", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Behind the chapel, thirteen lanterns were waiting to be lit.", "scene": "clue", "object": "lantern", "label": "", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Low water in twenty minutes, the man said, and he tapped his page.", "scene": "clock", "object": "none", "label": "05:32", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Asha pointed at the table on the wall, which she had pasted up that night.", "scene": "document", "object": "none", "label": "HIGH 05:52", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "She worked for the printer, she said, and his copy was a misprint.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "It was too dark to see the water, so he asked the woman from the shop.", "scene": "street", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "The tide was in, love, she told him.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "ping"},
+        {"text": "He sat in his car and waited for a sea that was a mile away.", "scene": "sea", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "By sunrise, twelve people were home, and one was on a train.", "scene": "station", "object": "none", "label": "FAR HALT", "figures": 1, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "Asha runs the printing works now.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Every edition has one mistake in it, and she checks it twice.", "scene": "document", "object": "none", "label": "HIGH 06:15", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Every January the five pounds arrives, with the same note.", "scene": "clue", "object": "letter", "label": "FIVE POUNDS", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "This year, there was a ten pound note in the envelope.", "scene": "clue", "object": "letter", "label": "TEN POUNDS", "figures": 0, "camera": "pull_out", "sfx": "impact"},
+        {"text": "Leave two lines as they are.", "scene": "document", "object": "none", "label": "TWO LINES", "figures": 0, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}

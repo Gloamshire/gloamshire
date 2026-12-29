@@ -21,7 +21,7 @@ In **Settings > Secrets and variables > Actions**:
 
 | Name | Type | What it does |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Secret | Writes new stories and researches trends. Without it, the built-in story is used. |
+| `ANTHROPIC_API_KEY` | Secret | Optional and paid. Writes new stories once `stories/` runs out, and researches trends. Without it, everything is free. |
 | `SCHEDULER_UPLOAD_URL` | Secret | https address that receives finished videos. Setting it turns posting on. |
 | `SCHEDULER_API_KEY` | Secret | Optional bearer token for that address. |
 | `DAILY_SLOTS` | Variable | Episodes a day, 1 to 3. Default 1. |

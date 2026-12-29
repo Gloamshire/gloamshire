@@ -3,7 +3,7 @@
 Runs on GitHub Actions. Settings (environment variables):
   DAILY_SLOTS           1 to 3 episodes a day, one per series slot (default 1)
   VIDEO_FPS             24 to 60 (default 30)
-  ANTHROPIC_API_KEY     writes new story arcs; without it the built-in arc is used
+  ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
   SCHEDULER_UPLOAD_URL  https endpoint that receives finished videos; unset = dry run
   SCHEDULER_API_KEY     optional bearer token for that endpoint
 """
@@ -40,7 +40,8 @@ from common import (
 LONDON = ZoneInfo("Europe/London")
 STATE_PATH = ROOT / "series_state.json"
 BRIEF_PATH = ROOT / "style_brief.json"
-BUILTIN_ARC_PATH = ROOT / "stories" / "the_eleventh_lamp.json"
+STORIES_DIR = ROOT / "stories"
+EXAMPLE_STORY_PATH = STORIES_DIR / "the_eleventh_lamp.json"
 OUTPUT_DIR = ROOT / "output"
 
 WIDTH, HEIGHT = 1080, 1920
@@ -168,7 +169,7 @@ EPISODE_SCHEMA = object_schema({
 
 
 def system_prompt(brief):
-    example = read_json(BUILTIN_ARC_PATH, {})["episodes"][0]
+    example = read_json(EXAMPLE_STORY_PATH, {})["episodes"][0]
     return f"""You write Gloamshire: short serialised mysteries set in an invented British county, \
 narrated over simple layered animation on TikTok.
 
@@ -255,8 +256,26 @@ def validate_episode(episode):
         beat["figures"] = max(0, min(3, int(beat["figures"])))
 
 
-def builtin_arc(live):
-    story = read_json(BUILTIN_ARC_PATH, {})
+def library(slot_number):
+    """Stories saved in the stories folder for one slot, in running order. These cost nothing to use."""
+    stories = [read_json(path, {}) for path in STORIES_DIR.glob("*.json")]
+    return sorted((s for s in stories if s["slot"] == slot_number), key=lambda s: s["order"])
+
+
+def unused_stories(slot_number, state, live_only=False):
+    used = {item["arc_title"] for item in state["history"] if item["live"] or not live_only}
+    return [story for story in library(slot_number) if story["title"] not in used]
+
+
+def episodes_ready(slot, state):
+    """How many saved episodes are left before a slot runs out of new material."""
+    arc = slot["arc"]
+    current = arc["total_episodes"] - arc["next_episode"] + 1 if arc else 0
+    waiting = [s for s in unused_stories(slot["slot"], state) if not arc or s["title"] != arc["title"]]
+    return max(0, current) + sum(len(story["episodes"]) for story in waiting)
+
+
+def builtin_arc(story, live):
     return {
         "source": "builtin",
         "title": story["title"],
@@ -289,25 +308,26 @@ Titles already used: {json.dumps(used, ensure_ascii=False)}. Make this one diffe
 def ensure_arc(slot, series, state, brief, live):
     """Return the slot's current arc, starting a new one when needed.
 
-    Slot 1 opens with the built-in story. When the channel goes live after test runs,
-    a new arc starts at Part 1, so viewers never join a story halfway through.
+    Saved stories come first because they are free; Claude writes one only when they run
+    out and a key is set. When the channel goes live after test runs, a new arc starts at
+    Part 1, so viewers never join a story halfway through.
     """
     arc = slot["arc"]
     unfinished = arc and arc["next_episode"] <= arc["total_episodes"]
     if unfinished and (arc["live"] or not live):
         return arc
 
-    has_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
-    first_ever = state["arcs_started"] == 0 and slot["slot"] == 1
-    if first_ever:
-        arc = builtin_arc(live)
-    elif has_key:
+    fresh = unused_stories(slot["slot"], state)
+    # Stories that only ever ran as tests can still be posted for real.
+    replay = unused_stories(slot["slot"], state, live_only=True) if live else library(slot["slot"])
+    if fresh:
+        arc = builtin_arc(fresh[0], live)
+    elif os.environ.get("ANTHROPIC_API_KEY"):
         arc = claude_arc(series, state, brief, live)
+    elif replay:
+        arc = builtin_arc(replay[0], live)
     else:
-        posted = any(item["live"] and item["arc_source"] == "builtin" for item in state["history"])
-        if live and posted:
-            raise RuntimeError("The built-in story has already been posted. Add ANTHROPIC_API_KEY to write new ones")
-        arc = builtin_arc(live)
+        raise RuntimeError(f"No unposted stories left for {series['name']}. Add a file to the stories folder")
 
     arc["voice"] = VOICES[state["arcs_started"] % len(VOICES)]
     arc["next_episode"] = 1
@@ -321,7 +341,10 @@ def ensure_arc(slot, series, state, brief, live):
 def write_episode(arc, series, brief):
     part = arc["next_episode"]
     if arc["source"] == "builtin":
-        episode = read_json(BUILTIN_ARC_PATH, {})["episodes"][part - 1]
+        story = next((s for n in (1, 2, 3) for s in library(n) if s["title"] == arc["title"]), None)
+        if story is None:
+            raise RuntimeError(f"The story file for {arc['title']} is missing")
+        episode = story["episodes"][part - 1]
     else:
         plan = "\n".join(f"Part {i}: {text}" for i, text in enumerate(arc["outlines"], 1))
         so_far = "\n".join(f"Part {i}: {text}" for i, text in enumerate(arc["summaries"], 1)) or "Nothing yet."
@@ -886,6 +909,7 @@ def main():
         "next_publish": [moment.isoformat() for moment in times],
         "daily_slots": slots_wanted,
         "fps": fps,
+        "episodes_ready": sum(episodes_ready(slot, state) for slot in state["slots"] if slot["status"] == "active"),
         "voice": active[0]["voice"] if active else None,
         "mood": active[0]["mood"] if active else None,
     }

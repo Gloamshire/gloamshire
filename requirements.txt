@@ -1,6 +1,13 @@
-# Installed on GitHub Actions only. CPU torch is installed first, in the workflow.
-anthropic>=1.0,<2
+# Installed on GitHub Actions only.
+# Kokoro 0.9.4 dates from April 2025. Newer torch releases removed torch.jit.script,
+# which spaCy's dependencies import, so torch and transformers stay on that era's versions.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+transformers>=4.50,<5
+huggingface_hub<1
+spacy>=3.8,<3.9
 kokoro==0.9.4
-numpy
+numpy>=2,<3
+anthropic>=1.0,<2
 playwright
 requests

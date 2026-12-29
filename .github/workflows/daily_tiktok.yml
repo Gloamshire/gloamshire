@@ -79,9 +79,10 @@ jobs:
       - name: Install Python packages
         if: env.MAKE_VIDEO == 'true'
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt
+          pip check || true
           python -m spacy download en_core_web_sm
+          python -c "from kokoro import KPipeline; print('Kokoro imports')"
           python -m playwright install --with-deps chromium
 
       - name: Restore Kokoro voice weights

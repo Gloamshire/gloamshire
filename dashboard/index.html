@@ -199,6 +199,7 @@
     ["Last run", pipeline.last_run ? when.format(new Date(pipeline.last_run)) : "Never"],
     ["Voice", VOICES[pipeline.voice] || "Not set yet"],
     ["Mood", capital(pipeline.mood)],
+    ["New episodes left", pipeline.episodes_ready === undefined ? "Not counted yet" : String(pipeline.episodes_ready)],
     ["API spend this month", pounds.format(summary.spend_month_gbp) + " (estimate)"],
     ["API spend in total", pounds.format(summary.spend_total_gbp) + " (estimate)"],
   ];
