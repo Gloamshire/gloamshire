@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Gloamshire: a street lamp whose light is a keyhole">
+  <!-- Circle-safe: every meaningful shape sits inside r=430 of the centre (540,540). -->
+  <defs>
+    <radialGradient id="halo" cx="540" cy="470" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9F1C" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#FF9F1C" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="#0A0F14"/>
+  <rect width="1080" height="1080" fill="url(#halo)"/>
+
+  <!-- Hills of the county -->
+  <path d="M0 800 Q220 690 430 770 T820 740 T1080 790 V1080 H0Z" fill="#16232B"/>
+  <path d="M0 890 Q260 800 540 872 T1080 850 V1080 H0Z" fill="#0F181E"/>
+
+  <!-- Lamp head -->
+  <circle cx="540" cy="455" r="250" fill="#FF9F1C"/>
+  <circle cx="540" cy="455" r="292" fill="none" stroke="#F3EEE2" stroke-width="16"/>
+
+  <!-- Keyhole, opening into the post -->
+  <path d="M540 325 a82 82 0 0 1 44 151 L612 640 H468 L496 476 A82 82 0 0 1 540 325Z" fill="#0A0F14"/>
+
+  <!-- Post and collar -->
+  <rect x="452" y="742" width="176" height="30" rx="8" fill="#F3EEE2"/>
+  <rect x="512" y="772" width="56" height="186" fill="#F3EEE2"/>
+</svg>

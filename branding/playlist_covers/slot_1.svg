@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440" role="img" aria-label="The Gloam Coast playlist cover">
+  <!-- 3:4 grid ratio. Title and lamp also survive a centred square crop (y 180 to 1260). -->
+  <defs>
+    <linearGradient id="beam" x1="700" y1="0" x2="-60" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9F1C" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1440" fill="#0A0F14"/>
+
+  <!-- Beam and lighthouse -->
+  <path d="M742 360 L-60 170 V560Z" fill="url(#beam)"/>
+  <path d="M686 820 L712 420 H812 L838 820Z" fill="#F3EEE2"/>
+  <path d="M702 560 L707 490 H817 L822 560Z M693 700 L698 630 H826 L831 700Z" fill="#E4443B"/>
+  <rect x="696" y="398" width="132" height="22" fill="#16232B"/>
+  <rect x="722" y="322" width="80" height="76" fill="#FF9F1C"/>
+  <path d="M708 322 L762 262 L816 322Z" fill="#F3EEE2"/>
+
+  <!-- Cliff and sea -->
+  <path d="M480 1440 L560 900 L640 812 L920 806 L1080 850 V1440Z" fill="#16232B"/>
+  <g fill="none" stroke="#4FD1B5" stroke-width="8" stroke-linecap="round">
+    <path d="M40 880 q50 -34 100 0 t100 0 t100 0 t100 0"/>
+    <path d="M90 940 q50 -34 100 0 t100 0 t100 0" opacity=".55"/>
+  </g>
+
+  <g font-family="Outfit, 'Century Gothic', Futura, sans-serif" fill="#F3EEE2">
+    <text x="84" y="1090" font-size="138" font-weight="800" letter-spacing="-3">The Gloam</text>
+    <text x="84" y="1220" font-size="138" font-weight="800" letter-spacing="-3">Coast</text>
+  </g>
+</svg>

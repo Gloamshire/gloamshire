@@ -1,0 +1,185 @@
+name: Daily TikTok episode
+
+on:
+  schedule:
+    - cron: "55 5 * * *"
+  workflow_dispatch:
+    inputs:
+      stats_only:
+        description: "Only save the figures below (no new video)"
+        type: boolean
+        default: false
+      followers:
+        description: "Followers"
+      lifetime_views:
+        description: "Lifetime views"
+      views_30d:
+        description: "Views, last 30 days"
+      completion_rate:
+        description: "Completion rate (%)"
+      qualified_views_30d:
+        description: "Qualified views, last 30 days"
+      videos_posted:
+        description: "Videos posted"
+      top_arc:
+        description: "Best-performing story arc"
+      rewards_gbp:
+        description: "Creator Rewards this month (£)"
+
+# One run at a time, so two runs never write the story state together.
+concurrency:
+  group: daily-tiktok
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    env:
+      MAKE_VIDEO: ${{ inputs.stats_only != true }}
+      DAILY_SLOTS: ${{ vars.DAILY_SLOTS || '1' }}
+      VIDEO_FPS: ${{ vars.VIDEO_FPS || '30' }}
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check the code
+        run: |
+          python -m py_compile common.py export_branding.py research_trends.py pipeline.py update_metrics.py
+          python common.py
+          node --check renderer/scenes.js
+          node --check renderer/player.js
+
+      - name: Install ffmpeg, espeak-ng and the brand font
+        if: env.MAKE_VIDEO == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          mkdir -p ~/.local/share/fonts dashboard/assets
+          if [ ! -s dashboard/assets/outfit.ttf ]; then
+            curl -fsSL --retry 3 -o dashboard/assets/outfit.ttf \
+              "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
+          fi
+          cp dashboard/assets/outfit.ttf ~/.local/share/fonts/Outfit.ttf
+          fc-cache -f
+          fc-list | grep -i outfit
+
+      - name: Install Python packages
+        if: env.MAKE_VIDEO == 'true'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt
+          python -m spacy download en_core_web_sm
+          python -m playwright install --with-deps chromium
+
+      - name: Restore Kokoro voice weights
+        if: env.MAKE_VIDEO == 'true'
+        uses: actions/cache@v6
+        with:
+          path: .cache/huggingface
+          key: kokoro-82m-v1
+
+      - name: Export branding PNGs
+        if: env.MAKE_VIDEO == 'true'
+        run: python export_branding.py
+
+      - name: Research trends
+        if: env.MAKE_VIDEO == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python research_trends.py
+
+      - name: Make today's episode
+        if: env.MAKE_VIDEO == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCHEDULER_UPLOAD_URL: ${{ secrets.SCHEDULER_UPLOAD_URL }}
+          SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+        run: python pipeline.py
+
+      # The dashboard and error log are updated even when the episode failed.
+      - name: Rebuild the dashboard
+        if: always()
+        env:
+          STAT_FOLLOWERS: ${{ inputs.followers }}
+          STAT_LIFETIME_VIEWS: ${{ inputs.lifetime_views }}
+          STAT_VIEWS_30D: ${{ inputs.views_30d }}
+          STAT_COMPLETION_RATE: ${{ inputs.completion_rate }}
+          STAT_QUALIFIED_VIEWS_30D: ${{ inputs.qualified_views_30d }}
+          STAT_VIDEOS_POSTED: ${{ inputs.videos_posted }}
+          STAT_TOP_ARC: ${{ inputs.top_arc }}
+          STAT_REWARDS_GBP: ${{ inputs.rewards_gbp }}
+        run: python update_metrics.py
+
+      - name: Check whether posting is on
+        id: posting
+        if: always()
+        env:
+          SCHEDULER_UPLOAD_URL: ${{ secrets.SCHEDULER_UPLOAD_URL }}
+        run: |
+          if [ -z "$SCHEDULER_UPLOAD_URL" ]; then echo "dry_run=true" >> "$GITHUB_OUTPUT"; else echo "dry_run=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload the test video
+        if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dry-run-episode
+          path: output/*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Upload the preview sheet and post text
+        if: always() && env.MAKE_VIDEO == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: |
+            output/*.jpg
+            output/*.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Save results to main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in branding/*.png branding/playlist_covers/*.png dashboard/assets dashboard/data.js series_state.json style_brief.json metrics.json; do
+            if [ -e "$file" ]; then git add "$file"; fi
+          done
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -q -m "Daily update $(date -u +%F)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+
+      - name: Package the dashboard
+        if: always()
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dashboard
+
+  pages:
+    needs: build
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

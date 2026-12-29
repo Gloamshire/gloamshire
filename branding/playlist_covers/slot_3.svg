@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440" role="img" aria-label="Harrow Wood playlist cover">
+  <rect width="1080" height="1440" fill="#0A0F14"/>
+
+  <!-- Moon behind the trees -->
+  <circle cx="540" cy="520" r="300" fill="#F3EEE2"/>
+
+  <!-- Far trunks -->
+  <g fill="#8FA6AE">
+    <rect x="330" y="180" width="26" height="780"/>
+    <rect x="470" y="180" width="20" height="780"/>
+    <rect x="700" y="180" width="28" height="780"/>
+  </g>
+
+  <!-- Near trunks and branches -->
+  <g fill="#0A0F14">
+    <path d="M196 960 L214 120 H282 L304 960Z"/>
+    <path d="M790 960 L806 120 H880 L902 960Z"/>
+    <path d="M270 420 L430 300 L438 316 L276 470Z"/>
+    <path d="M812 380 L640 262 L632 278 L808 430Z"/>
+  </g>
+  <path d="M0 960 Q270 880 540 930 T1080 910 V1440 H0Z" fill="#16232B"/>
+
+  <!-- Standing figure with a torch -->
+  <path d="M520 930 L528 760 Q530 716 556 716 T586 760 L596 930Z" fill="#0A0F14"/>
+  <circle cx="557" cy="682" r="30" fill="#0A0F14"/>
+  <circle cx="606" cy="812" r="18" fill="#FF9F1C"/>
+
+  <g font-family="Outfit, 'Century Gothic', Futura, sans-serif" fill="#F3EEE2">
+    <text x="84" y="1110" font-size="138" font-weight="800" letter-spacing="-3">Harrow</text>
+    <text x="84" y="1240" font-size="138" font-weight="800" letter-spacing="-3">Wood</text>
+  </g>
+</svg>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0F14">
+<title>Gloamshire dashboard</title>
+<link rel="icon" href="assets/profile_photo.png">
+<style>
+  @font-face { font-family: Outfit; src: url("assets/outfit.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root {
+    color-scheme: dark;
+    --page: #0A0F14; --surface: #121C23; --raised: #1B2932; --line: #2A3B46;
+    --text: #F3EEE2; --muted: #A9BAC1; --accent: #FF9F1C; --track: #4A3414;
+    --good: #4FD1B5; --bad: #FF7A70;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.5 Outfit, system-ui, "Segoe UI", sans-serif; }
+  main, header { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 16px; }
+  .banner { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 14px; background: var(--surface); }
+  .mode { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 14px 0 0; color: var(--muted); }
+  .mode strong { color: var(--text); font-weight: 600; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  h2 { margin: 40px 0 12px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+  p { margin: 0; max-width: 68ch; }
+  .muted { color: var(--muted); }
+  .card { background: var(--surface); border-radius: 14px; padding: 18px; min-width: 0; }
+  .card + .card { margin-top: 12px; }
+  .next { font-size: clamp(34px, 9vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: 2px 0 8px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .facts div, .stat { min-width: 0; }
+  dt, .stat .name { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  dl { margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { background: var(--surface); border-radius: 14px; padding: 14px 16px; }
+  .stat .value { font-size: 28px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .stat .value.empty { color: var(--muted); font-size: 18px; font-weight: 500; line-height: 34px; }
+  .stat .note { font-size: 14px; color: var(--muted); }
+  .up { color: var(--good); } .down { color: var(--bad); }
+  .parts { display: flex; gap: 4px; margin: 14px 0 8px; }
+  .parts span { flex: 1; height: 10px; border-radius: 5px; background: var(--track); }
+  .parts span.done { background: var(--accent); }
+  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+  .slots .card { margin: 0; }
+  .state { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .meter { margin-top: 16px; }
+  .meter-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .meter-track { height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; margin-top: 6px; }
+  .meter-fill { height: 100%; background: var(--accent); border-radius: 6px; }
+  .money { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+  .money .card { margin: 0; }
+  .big { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; margin: 4px 0; }
+  label { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  input { width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid #56707D; border-radius: 8px; background: var(--page); color: var(--text); font: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { fill: var(--muted); font: 400 12px Outfit, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .bar { fill: var(--accent); }
+  .hit { fill: transparent; } .hit:focus { outline: none; }
+  .hit:hover + .bar, .hit:focus + .bar { fill: #FFC062; }
+  #tip { position: absolute; pointer-events: none; padding: 8px 12px; border-radius: 8px; background: var(--raised); border: 1px solid var(--line); font-size: 14px; white-space: nowrap; opacity: 0; transform: translate(-50%, -100%); }
+  #tip strong { display: block; font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 8px 8px 0; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  details { margin-top: 12px; } summary { cursor: pointer; min-height: 32px; color: var(--muted); }
+  ul { margin: 0; padding-left: 20px; } li + li { margin-top: 8px; }
+  li { overflow-wrap: anywhere; }
+  .log { list-style: none; padding: 0; }
+  .log li { padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+  .log li:first-child { border-top: 0; padding-top: 0; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 12px; }
+  footer { max-width: 1040px; margin: 40px auto; padding: 0 16px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gloamshire dashboard</h1>
+  <img class="banner" src="assets/channel_banner.png" alt="Gloamshire. Fictional British mysteries, told in parts." width="1500" height="500">
+  <p class="mode"><strong id="mode"></strong><span id="mode-note"></span></p>
+</header>
+
+<main>
+  <section aria-labelledby="h-next">
+    <h2 id="h-next">Next episode</h2>
+    <div class="card">
+      <p class="next" id="next"></p>
+      <p class="muted" id="next-note"></p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-story">
+    <h2 id="h-story">Story arcs</h2>
+    <div class="card" id="arc"></div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <section aria-labelledby="h-audience">
+    <h2 id="h-audience">Audience</h2>
+    <div class="stats" id="stats"></div>
+    <div class="card" style="margin-top:12px">
+      <h3>Daily views, last 30 days</h3>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rewards">
+    <h2 id="h-rewards">Creator Rewards</h2>
+    <div class="card">
+      <p id="rewards-state"></p>
+      <div id="meters"></div>
+    </div>
+    <div class="money">
+      <div class="card">
+        <h3>Earnings estimator</h3>
+        <p class="muted">Your own guess, not a forecast. £0.40 per 1,000 qualified views is only a starting figure.</p>
+        <label for="est-views">Views a month</label><input id="est-views" type="number" inputmode="numeric" min="0" step="1000">
+        <label for="est-share">Share that qualifies (%)</label><input id="est-share" type="number" inputmode="decimal" min="0" max="100" step="1">
+        <label for="est-rpm">Pay per 1,000 qualified views (£)</label><input id="est-rpm" type="number" inputmode="decimal" min="0" step="0.05">
+        <p class="big" id="est-total" aria-live="polite"></p>
+        <p class="muted" id="est-note"></p>
+      </div>
+      <div class="card">
+        <h3>Net profit</h3>
+        <p class="big" id="net"></p>
+        <p class="muted" id="net-note"></p>
+        <div class="scroll" id="net-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="h-trends">
+      <h2 id="h-trends">Trend notes</h2>
+      <div class="card"><ul id="trends"></ul><p class="muted" id="trend-source" style="margin-top:14px;font-size:14px"></p></div>
+    </section>
+    <section aria-labelledby="h-errors">
+      <h2 id="h-errors">Error log</h2>
+      <div class="card"><ul class="log" id="errors"></ul></div>
+    </section>
+  </div>
+</main>
+<footer id="footer"></footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const data = window.DASHBOARD_DATA;
+  const $ = (id) => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined && text !== null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  if (!data) {
+    $("next").textContent = "No data yet";
+    $("next-note").textContent = "Run the workflow on GitHub to fill this page.";
+    return;
+  }
+
+  const { pipeline, summary, slots, brief, errors } = data;
+  const number = new Intl.NumberFormat("en-GB");
+  const compact = new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 });
+  const pounds = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+  const london = (options) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", ...options });
+  const when = london({ weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const dayName = (iso) => london({ day: "numeric", month: "short" }).format(new Date(iso + "T12:00:00Z"));
+  const short = (n) => (n < 10000 ? number.format(n) : compact.format(n));
+  const live = pipeline.mode === "live";
+  const VOICES = { bm_george: "George (bm_george)", bm_lewis: "Lewis (bm_lewis)" };
+  const capital = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "Not set yet");
+
+  /* ---- status ---- */
+  $("mode").textContent = live ? "Live" : "Test mode";
+  $("mode-note").textContent = live
+    ? "Finished episodes go to your scheduler."
+    : "Episodes are made and saved on GitHub. Nothing is posted.";
+
+  const ahead = (pipeline.next_publish || []).map((t) => new Date(t)).filter((t) => t > new Date());
+  $("next").textContent = ahead.length ? when.format(ahead[0]) : "Waiting for the next run";
+  $("next-note").textContent = ahead.length
+    ? (live ? "London time." : "London time. This is when it would go out if posting were on.") +
+      (ahead.length > 1 ? " Then " + ahead.slice(1).map((t) => when.format(t)).join(", ") + "." : "")
+    : "The build starts every day at 05:55 UTC.";
+
+  const status = { ok: "Working", error: "Last run failed", never_run: "Not run yet" }[pipeline.status] || pipeline.status;
+  const facts = [
+    ["Pipeline", status],
+    ["Last run", pipeline.last_run ? when.format(new Date(pipeline.last_run)) : "Never"],
+    ["Voice", VOICES[pipeline.voice] || "Not set yet"],
+    ["Mood", capital(pipeline.mood)],
+    ["API spend this month", pounds.format(summary.spend_month_gbp) + " (estimate)"],
+    ["API spend in total", pounds.format(summary.spend_total_gbp) + " (estimate)"],
+  ];
+  for (const [name, value] of facts) {
+    const row = make("div");
+    row.append(make("dt", name), make("dd", value));
+    $("facts").append(row);
+  }
+
+  /* ---- arcs ---- */
+  const active = slots.filter((s) => s.status === "active");
+  const others = slots.filter((s) => s.status !== "active");
+  active.forEach((slot, index) => {
+    const box = index ? make("div", null, "card") : $("arc");
+    if (index) { box.style.marginTop = "12px"; $("arc").after(box); }
+    if (!slot.arc) {
+      box.append(make("h3", slot.series), make("p", "The first story starts with the next run.", "muted"));
+      return;
+    }
+    const done = slot.arc.next_episode - 1;
+    box.append(make("h3", `${slot.arc.title} (${slot.series})`), make("p", slot.arc.premise, "muted"));
+    const bar = make("div", null, "parts");
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", `${done} of ${slot.arc.total_episodes} parts made`);
+    for (let i = 0; i < slot.arc.total_episodes; i++) bar.append(make("span", null, i < done ? "done" : ""));
+    box.append(bar, make("p", done < slot.arc.total_episodes
+      ? `${done} of ${slot.arc.total_episodes} parts made. Part ${done + 1} is next.`
+      : `All ${done} parts made. A new story starts with the next run.`));
+  });
+  for (const slot of others) {
+    const card = make("div", null, "card");
+    card.append(make("h3", slot.series), make("p", `Slot ${slot.slot} is set up and ready to switch on.`, "muted"), make("span", "Paused", "state"));
+    $("slots").append(card);
+  }
+
+  /* ---- audience ---- */
+  const stat = (name, value, note, noteClass) => {
+    const box = make("div", null, "stat");
+    const missing = value === null || value === undefined;
+    box.append(make("div", name, "name"), make("div", missing ? "No reading yet" : value, missing ? "value empty" : "value"));
+    if (note) box.append(make("div", note, "note" + (noteClass ? " " + noteClass : "")));
+    $("stats").append(box);
+  };
+  const shown = (n) => (n === null || n === undefined ? null : short(n));
+  const gain = summary.followers_gain_7d;
+  stat("Followers", shown(summary.followers),
+    gain === null ? (summary.followers === null ? null : "7-day change needs a week of readings")
+      : `${gain >= 0 ? "▲ +" : "▼ "}${number.format(gain)} in 7 days`, gain === null ? "" : gain >= 0 ? "up" : "down");
+  stat("Lifetime views", shown(summary.lifetime_views));
+  stat("Views, last 30 days", shown(summary.views_30d));
+  stat("Average views per episode", shown(summary.average_views));
+  stat("Completion rate", summary.completion_rate === null ? null : `${summary.completion_rate}%`);
+  stat("Top story arc", summary.top_arc);
+
+  function drawChart() {
+    const box = $("chart");
+    const bars = summary.daily_views;
+    if (!bars.length) {
+      box.append(make("p", "Bars appear once there are two readings. Enter your TikTok Studio figures in the Run workflow form on GitHub.", "muted"));
+      return;
+    }
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attributes) => {
+      const node = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    };
+    const W = Math.max(300, box.clientWidth), H = 220, left = 44, bottom = 26, top = 14;
+    const peak = Math.max(...bars.map((b) => b.views), 1);
+    const unit = Math.pow(10, Math.floor(Math.log10(peak)));
+    const step = [0.5, 1, 2.5, 5].map((k) => k * unit).find((s) => peak / s <= 4) || unit * 5;
+    const max = Math.max(1, Math.ceil(peak / step) * step);
+    const y = (v) => H - bottom - (v / max) * (H - bottom - top);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "Bar chart of views gained at each reading" });
+    for (let v = 0; v <= max + 1e-9; v += step) {
+      svg.append(el("path", { d: `M${left} ${y(v)}H${W}`, stroke: v ? "#24333D" : "#56707D", "stroke-width": 1 }));
+      const tick = el("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" });
+      tick.textContent = peak >= 10000 ? compact.format(v) : number.format(v);
+      svg.append(tick);
+    }
+    const tip = make("div"); tip.id = "tip";
+    const slot = (W - left) / 30;
+    const lastDay = Date.parse(data.generated_at.slice(0, 10) + "T00:00:00Z");
+    bars.forEach((bar) => {
+      const ago = Math.round((lastDay - Date.parse(bar.date + "T00:00:00Z")) / 864e5);
+      const position = Math.min(29, Math.max(0, 29 - ago));
+      const w = Math.min(24, slot - 2), x = left + position * slot + (slot - w) / 2, h = y(0) - y(bar.views), r = Math.min(4, h, w / 2);
+      const hit = el("rect", { x: left + position * slot, y: top, width: slot, height: H - bottom - top, class: "hit", tabindex: 0, role: "img",
+        "aria-label": `${dayName(bar.date)}: ${number.format(bar.views)} views` });
+      const mark = el("path", { class: "bar", "pointer-events": "none",
+        d: h > 0 ? `M${x} ${y(0)}V${y(0) - h + r}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}V${y(0)}Z` : "" });
+      const show = () => {
+        tip.replaceChildren(make("strong", number.format(bar.views) + " views"), make("span", `${dayName(bar.date)}, since ${dayName(bar.since)}`, "muted"));
+        tip.style.left = `${Math.min(W - 80, Math.max(80, x + w / 2))}px`;
+        tip.style.top = `${Math.max(46, y(bar.views) - 8)}px`;
+        tip.style.opacity = 1;
+      };
+      const hide = () => { tip.style.opacity = 0; };
+      hit.addEventListener("pointerenter", show); hit.addEventListener("focus", show);
+      hit.addEventListener("pointerleave", hide); hit.addEventListener("blur", hide);
+      svg.append(hit, mark);
+    });
+    [[29, 0, "start"], [0, 29, "end"]].forEach(([ago, position, anchor]) => {
+      const label = el("text", { x: position ? W : left, y: H - 6, "text-anchor": anchor });
+      label.textContent = dayName(new Date(lastDay - ago * 864e5).toISOString().slice(0, 10));
+      svg.append(label);
+    });
+    box.append(svg, tip);
+    const details = make("details"); details.append(make("summary", "Show as a table"));
+    const wrap = make("div", null, "scroll"); wrap.append(table(["Reading", "Views gained"], bars.map((b) => [dayName(b.date), number.format(b.views)])));
+    details.append(wrap); box.append(details);
+  }
+  function table(heads, rows) {
+    const node = make("table"), head = make("tr");
+    heads.forEach((h) => { const th = make("th", h); th.scope = "col"; head.append(th); });
+    const thead = make("thead"); thead.append(head); const body = make("tbody");
+    rows.forEach((row) => { const tr = make("tr"); row.forEach((c) => tr.append(make("td", c))); body.append(tr); });
+    node.append(thead, body);
+    return node;
+  }
+  drawChart();
+
+  /* ---- rewards ---- */
+  $("rewards-state").textContent = summary.eligible
+    ? "Both thresholds reached. Apply in TikTok Studio, then record what you're paid."
+    : "Earnings are £0.00 until the channel reaches both thresholds and TikTok accepts it.";
+  for (const [name, value, goal] of [["Followers", summary.followers, summary.follower_goal], ["Views in 30 days", summary.views_30d, summary.view_goal]]) {
+    const amount = value || 0, share = Math.min(100, (amount / goal) * 100);
+    const box = make("div", null, "meter"), head = make("div", null, "meter-head");
+    head.append(make("strong", name), make("span", `${number.format(amount)} of ${number.format(goal)}`, "muted"));
+    const track = make("div", null, "meter-track"), fill = make("div", null, "meter-fill");
+    track.setAttribute("role", "meter"); track.setAttribute("aria-label", name);
+    track.setAttribute("aria-valuemin", 0); track.setAttribute("aria-valuemax", goal); track.setAttribute("aria-valuenow", Math.min(amount, goal));
+    fill.style.width = `${share}%`;
+    track.append(fill); box.append(head, track); $("meters").append(box);
+  }
+
+  const fields = { "est-views": summary.views_30d || 100000, "est-share": 50, "est-rpm": 0.4 };
+  const saved = (() => { try { return JSON.parse(localStorage.getItem("estimator")) || {}; } catch { return {}; } })();
+  const estimate = () => {
+    const value = (id) => Math.max(0, Number($(id).value) || 0);
+    const qualified = value("est-views") * Math.min(100, value("est-share")) / 100;
+    const gross = (qualified / 1000) * value("est-rpm");
+    $("est-total").textContent = `${pounds.format(gross)} a month`;
+    $("est-note").textContent = `${number.format(Math.round(qualified))} qualified views. ` +
+      (summary.eligible ? "" : "Not payable yet: the channel isn't in Creator Rewards. ") +
+      `After this month's API spend: ${pounds.format(gross - summary.spend_month_gbp)}.`;
+    try { localStorage.setItem("estimator", JSON.stringify(Object.fromEntries(Object.keys(fields).map((id) => [id, $(id).value])))); } catch { /* private mode */ }
+  };
+  for (const [id, value] of Object.entries(fields)) {
+    $(id).value = saved[id] || value;
+    $(id).addEventListener("input", estimate);
+  }
+  estimate();
+
+  const net = summary.net_by_month.reduce((sum, row) => sum + row.net, 0);
+  $("net").textContent = pounds.format(net);
+  $("net-note").textContent = "Recorded rewards minus estimated API spend. Rewards are £0.00 until you enter a payment.";
+  if (summary.net_by_month.length) {
+    $("net-table").append(table(["Month", "Rewards", "API", "Net"], summary.net_by_month.map((r) => [
+      london({ month: "short", year: "numeric" }).format(new Date(r.month + "-15T12:00:00Z")), pounds.format(r.rewards), pounds.format(r.spend), pounds.format(r.net)])));
+  }
+
+  /* ---- notes and errors ---- */
+  brief.trend_notes.forEach((note) => $("trends").append(make("li", note)));
+  $("trend-source").textContent = {
+    claude_web_search: "Researched by Claude from the web and refreshed weekly.",
+    headlines: "Built-in notes, plus current headlines.",
+    fallback: "Built-in notes. Live research wasn't available on the last run.",
+  }[brief.source] || "";
+  if (!errors.length) $("errors").append(make("li", "No errors recorded.", "muted"));
+  errors.forEach((e) => {
+    const row = make("li");
+    row.append(make("strong", capital(e.stage.replace(/_/g, " "))), make("div", e.message), make("div", when.format(new Date(e.at)), "muted"));
+    $("errors").append(row);
+  });
+  $("footer").textContent = `Updated ${when.format(new Date(data.generated_at))}, London time.` +
+    (summary.last_reading ? ` Audience figures last entered ${dayName(summary.last_reading)}.` : "");
+})();
+</script>
+</body>
+</html>

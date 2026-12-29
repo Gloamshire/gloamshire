@@ -1,0 +1,6 @@
+# Installed on GitHub Actions only. CPU torch is installed first, in the workflow.
+anthropic>=1.0,<2
+kokoro==0.9.4
+numpy
+playwright
+requests

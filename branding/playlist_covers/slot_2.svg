@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440" role="img" aria-label="The Night Line playlist cover">
+  <defs>
+    <radialGradient id="lamp" cx="540" cy="520" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9F1C" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FF9F1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1440" fill="#0A0F14"/>
+
+  <!-- Tunnel mouth -->
+  <path d="M170 940 V560 A370 370 0 0 1 910 560 V940Z" fill="#16232B"/>
+  <path d="M240 940 V560 A300 300 0 0 1 840 560 V940Z" fill="#070B0F"/>
+  <rect x="120" y="200" width="840" height="740" fill="url(#lamp)"/>
+
+  <!-- Train face -->
+  <path d="M390 900 V520 Q390 430 540 430 T690 520 V900Z" fill="#0F181E"/>
+  <rect x="436" y="506" width="208" height="110" rx="14" fill="#F3EEE2"/>
+  <rect x="534" y="506" width="12" height="110" fill="#0F181E"/>
+  <circle cx="452" cy="760" r="34" fill="#FF9F1C"/>
+  <circle cx="628" cy="760" r="34" fill="#FF9F1C"/>
+  <rect x="480" y="664" width="120" height="34" rx="6" fill="#E4443B"/>
+
+  <!-- Rails -->
+  <g stroke="#8FA6AE" stroke-width="12" stroke-linecap="round">
+    <path d="M440 900 L360 960"/>
+    <path d="M640 900 L720 960"/>
+  </g>
+
+  <g font-family="Outfit, 'Century Gothic', Futura, sans-serif" fill="#F3EEE2">
+    <text x="84" y="1100" font-size="138" font-weight="800" letter-spacing="-3">The Night</text>
+    <text x="84" y="1230" font-size="138" font-weight="800" letter-spacing="-3">Line</text>
+  </g>
+</svg>
