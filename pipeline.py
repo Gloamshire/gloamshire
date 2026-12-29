@@ -708,16 +708,18 @@ def loudness(path):
 def mix_audio(voice_path, mood, shots, duration, end_card_start, work):
     filters = music_filters(mood, duration) + sound_filters(shots, end_card_start) + [
         "[0:a]aresample=48000,highpass=f=70,acompressor=threshold=0.12:ratio=3:attack=8:release=140:makeup=2,"
-        f"aformat=channel_layouts=stereo,apad,atrim=0:{duration:.3f},asplit=2[voice][key]",
-        "[music][key]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=380,asplit=2[ducked][musicout]",
+        f"aformat=channel_layouts=stereo,apad,atrim=0:{duration:.3f},asplit=3[voice][key][voiceout]",
+        "[music][key]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=380,volume=-10dB,asplit=2[ducked][musicout]",
         f"[voice][ducked][effects]amix=inputs=3:normalize=0:duration=longest,atrim=0:{duration:.3f},"
         f"afade=t=out:st={duration - 0.7:.3f}:d=0.7[mix]",
     ]
     premix = work / "premix.wav"
-    run_ffmpeg(["-i", str(voice_path), "-filter_complex", ";".join(filters), "-map", "[mix]", "-c:a", "pcm_f32le", str(premix), "-map", "[musicout]", str(work / "music.wav")])
-    voice_level, _ = loudness(voice_path)
+    run_ffmpeg(["-i", str(voice_path), "-filter_complex", ";".join(filters), "-map", "[mix]", "-c:a", "pcm_f32le", str(premix), "-map", "[musicout]", str(work / "music.wav"), "-map", "[voiceout]", str(work / "voice_mixed.wav")])
+    voice_level, _ = loudness(work / "voice_mixed.wav")
     music_level, _ = loudness(work / "music.wav")
     print(f"Before the final mix: voice {voice_level} LUFS, ducked music {music_level} LUFS")
+    if music_level > voice_level - 12:
+        raise RuntimeError(f"The music is only {voice_level - music_level:.1f} dB below the voice; it should be at least 12")
 
     # Two passes: measure first, then normalise with the measured values.
     target = "loudnorm=I=-14:TP=-1.5:LRA=11"
