@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import posting
-from common import METRICS_PATH, ROOT, load_metrics, log_error, read_json, write_json
+from common import episode_label, METRICS_PATH, ROOT, load_metrics, log_error, read_json, write_json
 
 LONDON = ZoneInfo("Europe/London")
 DATA_JS_PATH = ROOT / "dashboard" / "data.js"
@@ -86,7 +86,7 @@ def record_results(metrics, state, results, now):
     """Keep one row per episode, replaced by newer figures. Older rows stay when Buffer stops listing them."""
     rows = {row["episode"]: row for row in metrics.get("episodes", [])}
     for item in state["history"]:
-        name = f"{item['arc_title']}, part {item['part']} of {item['total_parts']}"
+        name = episode_label(item["arc_title"], item["part"], item["total_parts"])
         found = next((post for post in results if name in post["text"]), None) if item["live"] else None
         if not found:
             continue
@@ -95,6 +95,7 @@ def record_results(metrics, state, results, now):
             "episode": name,
             "arc": item["arc_title"],
             "part": item["part"],
+            "total_parts": item["total_parts"],
             "mood": item["mood"],
             "posted_at": found["sentAt"],
             "views": round(figure("views")),

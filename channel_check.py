@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import posting
-from common import ROOT, read_json, redact, write_json
+from common import ROOT, episode_label, read_json, redact, write_json
 
 LONDON = ZoneInfo("Europe/London")
 DASHBOARD = "https://gloamshire.github.io/gloamshire/data.js"
@@ -28,7 +28,7 @@ NOT_ALLOWED = re.compile(
 
 
 def label(item):
-    return f"{item['arc_title']}, part {item['part']} of {item['total_parts']}"
+    return episode_label(item["arc_title"], item["part"], item["total_parts"])
 
 
 # ---------------------------------------------------------------- the check
@@ -65,7 +65,7 @@ def assess(now, history, posts, retried, slots):
     made = sum((slot, today) in booked for slot in started)
     if afternoon and (made < len(started) or not started):
         problems.append(f"{made} of today's {len(started) or len(slots)} episodes were made")
-    # Seven a day fill Buffer's queue, so tomorrow is only complete after the night build. Today always should be.
+    # Tomorrow may still be waiting for a free place in Buffer's queue. Today never should be.
     return problems, resend, afternoon and made < len(started)
 
 
@@ -149,7 +149,7 @@ def check(path):
         try:
             videos = {post["id"]: post["text"] for post in posting.posts(channel, ["sent"])}
             for comment in posting.open_comments(channel)[:MAX_REPLIES]:
-                part = re.search(r"([^.!?]+, part \d+ of \d+)\.", videos.get(comment.get("postId"), ""))
+                part = re.search(r"([^.!?\n]+, (?:part \d+ of \d+|the whole story))\.", videos.get(comment.get("postId"), ""))
                 comments.append({"id": comment["id"], "video": part.group(1).strip() if part else "unknown", "text": comment["text"][:300]})
         except posting.PostingError as error:
             problems.append(f"Comments could not be read: {error}")

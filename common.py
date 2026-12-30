@@ -23,6 +23,11 @@ USD_TO_GBP = float(os.environ.get("USD_TO_GBP") or 0.76)
 FENCE_PATTERN = re.compile(r"^\s*```[a-zA-Z0-9_-]*\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL)
 
 
+def episode_label(title, part, total):
+    """How a caption, the dashboard and the checks name one video."""
+    return f"{title}, the whole story" if total == 1 else f"{title}, part {part} of {total}"
+
+
 def read_json(path, default):
     path = Path(path)
     if not path.exists():

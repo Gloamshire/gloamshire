@@ -1,7 +1,7 @@
 """Write, voice, animate, mix and schedule the day's Gloamshire episodes.
 
 Runs on GitHub Actions. Settings (environment variables):
-  DAILY_SLOTS           1 to 7 episodes a day, one per series slot (default 1)
+  DAILY_SLOTS           1 to 7 episodes a day, one per slot (default 1). A story still running in a higher slot is finished first
   TODAY_AT              optional London times such as "15:30,22:30" for stories with nothing out today
   VIDEO_FPS             24 to 60 (default 30)
   ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
@@ -33,6 +33,7 @@ from common import (
     METRICS_PATH,
     ROOT,
     add_api_spend,
+    episode_label,
     extract_text,
     load_metrics,
     log_error,
@@ -59,9 +60,10 @@ SHOT_LENGTH = (2.5, 4.0)
 END_CARD_SECONDS = 3.8   # long enough to read the question
 HOOK_TIMES = (2.0, 4.6)  # the first on-screen hook gives way to the second, which then clears
 FACT_SECONDS = 5.5
-MIN_GAP = timedelta(hours=1, minutes=45)  # seven a day don't fit between morning and night any further apart
+MIN_GAP = timedelta(hours=1, minutes=45)  # only this tight while extra stories finish; four a day are over 3.5 hours apart
 JITTER_MINUTES = 7
 DAYS_AHEAD = 2      # finished episodes are kept for today and up to this many days after it
+SINGLE_SLOTS = (1, 2)  # these take complete one-video mysteries; the others take stories in parts
 MAX_WAITING = 10    # what Buffer's free plan holds
 JSON_ATTEMPTS = 3
 
@@ -126,18 +128,24 @@ def day_times(day, count, windows):
     return [moment + timedelta(minutes=random.randint(-JITTER_MINUTES, JITTER_MINUTES)) for moment in chosen]
 
 
-def plan_posts(now, slots, windows, history, today_at=()):
+def plan_posts(now, slots, windows, history, today_at=(), left=None):
     """Every episode still missing from today to DAYS_AHEAD, as (slot number, time), soonest first.
 
     Running a build again only fills gaps, so it never adds an extra episode.
+    `left` limits a slot that is only finishing its story to the parts that remain.
     """
+    left = dict(left or {})
     booked = [(item["slot"], datetime.fromisoformat(item["publish_at"]).astimezone(LONDON)) for item in history if item["live"]]
     today_at = list(today_at)
     planned = []
     for offset in range(DAYS_AHEAD + 1):
         day = (now + timedelta(days=offset)).date()
         times = day_times(day, len(slots), windows)
-        for slot, moment in zip(slots, times):
+        # Whole stories and stories in parts swap posting times daily, so their results can be compared.
+        order = slots[2:4] + slots[:2] + slots[4:] if len(slots) >= 4 and day.toordinal() % 2 else slots
+        for slot, moment in zip(order, times):
+            if left.get(slot, 1) < 1:
+                continue
             if any(number == slot and other.date() == day for number, other in booked):
                 continue
             if offset == 0 and today_at:
@@ -152,6 +160,8 @@ def plan_posts(now, slots, windows, history, today_at=()):
             if sum(other > now for _, other in booked) >= MAX_WAITING:
                 return sorted(planned, key=lambda item: item[1])
             planned.append((slot, moment))
+            if slot in left:
+                left[slot] -= 1
             booked.append((slot, moment))
     return sorted(planned, key=lambda item: item[1])
 
@@ -377,6 +387,8 @@ def ensure_arc(slot, series, state, brief, live):
 
     # Stories that only ever ran as tests still count as unused once posting is on.
     fresh = unused_stories(state, live_only=live)
+    # Each slot takes its own kind of story first, and the other kind rather than nothing.
+    fresh.sort(key=lambda story: (len(story["episodes"]) == 1) != (slot["slot"] in SINGLE_SLOTS))
     replay = [] if live else library()
     if fresh:
         arc = builtin_arc(fresh[0], live)
@@ -865,11 +877,11 @@ def check_video(path, fps):
 # ---------------------------------------------------------------- publish
 
 def part_label(arc, part):
-    return f"{arc['title']}, part {part} of {arc['total_episodes']}"
+    return episode_label(arc["title"], part, arc["total_episodes"])
 
 
 def post_caption(arc, part, episode):
-    follow = "Follow for the next mystery." if part == arc["total_episodes"] else f"Follow for part {part + 1} tomorrow."
+    follow = "Follow for a new mystery every day." if part == arc["total_episodes"] else f"Follow for part {part + 1} tomorrow."
     question = f" {episode['question']}" if episode.get("question") else ""
     fact = f"Original fiction, with one true fact: {episode['fact']}" if episode.get("fact") else "Original fiction."
     return (
@@ -908,7 +920,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
     part = arc["next_episode"]
     episode = write_episode(arc, series, brief)
     last = part == arc["total_episodes"]
-    print(f"{series['name']}: {arc['title']}, part {part} of {arc['total_episodes']} ({arc['voice']}, {arc['mood']})")
+    print(f"{series['name']}: {part_label(arc, part)} ({arc['voice']}, {arc['mood']})")
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     slug = re.sub(r"[^a-z0-9]+", "-", arc["title"].lower()).strip("-")
@@ -923,9 +935,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
         hooks, fact = stack_hooks(episode, shots), fact_card(episode, sentences)
         sounds = [("whoosh", hook["start"]) for hook in hooks[1:]] + ([("ping", fact["start"])] if fact else [])
         data = {
-            "arc_title": arc["title"],
-            "part": part,
-            "total_parts": arc["total_episodes"],
+            "label": part_label(arc, part),
             "mood": arc["mood"],
             "duration": duration,
             "hooks": hooks,
@@ -989,6 +999,16 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
     write_json(STATE_PATH, state)
 
 
+def finishing(state, slots_wanted, live):
+    """Slots above the daily number that still owe viewers the rest of a story: {slot: parts left}."""
+    return {
+        slot["slot"]: slot["arc"]["total_episodes"] - slot["arc"]["next_episode"] + 1
+        for slot in state["slots"]
+        if slot["slot"] > slots_wanted and slot["arc"] and (slot["arc"]["live"] or not live)
+        and slot["arc"]["next_episode"] <= slot["arc"]["total_episodes"]
+    }
+
+
 def main():
     slots_wanted = env_int("DAILY_SLOTS", 1, 1, len(SERIES))
     fps = env_int("VIDEO_FPS", 30, 24, 60)
@@ -998,13 +1018,14 @@ def main():
         raise RuntimeError("style_brief.json is missing; run research_trends.py first")
 
     state = load_state()
+    left = finishing(state, slots_wanted, live)
     for slot in state["slots"]:
-        slot["status"] = "active" if slot["slot"] <= slots_wanted else "paused"
+        slot["status"] = "active" if slot["slot"] <= slots_wanted or slot["slot"] in left else "paused"
     write_json(STATE_PATH, state)
 
     now = datetime.now(LONDON)
     today_at = [text.strip() for text in os.environ.get("TODAY_AT", "").split(",") if text.strip()]
-    jobs = plan_posts(now, list(range(1, slots_wanted + 1)), brief["posting_windows"], state["history"], today_at)
+    jobs = plan_posts(now, list(range(1, slots_wanted + 1)) + sorted(left), brief["posting_windows"], state["history"], today_at, left)
     if not live:  # a test makes one episode per story
         jobs = [job for number, job in enumerate(jobs) if job[0] not in {slot for slot, _ in jobs[:number]}]
     if not jobs:

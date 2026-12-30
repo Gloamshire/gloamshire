@@ -3,7 +3,7 @@ name: Daily TikTok episode
 on:
   schedule:
     - cron: "50 7 * * *"
-    # Seven a day don't fit in Buffer's queue two days ahead, so it is topped up as posts go out.
+    # Buffer's queue holds ten posts, so it is topped up as they go out.
     - cron: "50 14 * * *"
     - cron: "50 22 * * *"
   workflow_dispatch:

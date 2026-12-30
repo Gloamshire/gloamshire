@@ -26,7 +26,7 @@ def check_story(story, made=frozenset()):
         return
     if story["slot"] not in (1, 2, 3) or not isinstance(story["order"], int):
         yield "slot or order is not allowed"
-    if story["mood"] not in pipeline.MOODS or not 1 <= len(story["title"]) <= 32 or not 4 <= len(story["episodes"]) <= 6:
+    if story["mood"] not in pipeline.MOODS or not 1 <= len(story["title"]) <= 32 or len(story["episodes"]) not in (1, 4, 5, 6):
         yield "the mood, title or number of parts is not allowed"
     if not 40 <= len(story["premise"]) <= 260:
         yield "the premise must be 40 to 260 characters"
@@ -92,7 +92,9 @@ def main():
         sys.exit("\n".join(problems))
 
     left = pipeline.episodes_ready(state, live=True)
-    print(f"Stories checked: {len(seen)}. Next running order: {max(s['order'] for _, s in seen) + 1}. Episodes left to post: {left}")
+    whole = sum(len(story["episodes"]) == 1 for story in pipeline.unused_stories(state, live_only=True))
+    print(f"Stories checked: {len(seen)}. Next running order: {max(s['order'] for _, s in seen) + 1}. Episodes left to post: {left}. "
+          f"Whole stories left: {whole}. Parts left: {left - whole}")
     if "--at-least" in sys.argv and left < int(sys.argv[sys.argv.index("--at-least") + 1]):
         sys.exit(f"Only {left} new episodes are left. Add more stories before they run out")
 

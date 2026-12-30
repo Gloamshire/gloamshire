@@ -1,12 +1,15 @@
 # Writing Gloamshire stories
 
-Each `.json` file here is one story. The channel runs seven stories side by side and posts one new part of each every day. When one ends, the next unused story starts, in `order`. No story is reused.
+Each `.json` file here is one story. The channel posts four videos a day: two **whole stories**, each told in one video, and the next parts of two **stories in parts**. Unused stories of each kind start in `order`. No story is reused.
+
+Most viewers are strangers who see one video by chance, so every video must work alone. Whole stories are there to be watched to the end and shared. Stories in parts give people a reason to follow.
 
 ## The channel
 
 Short serialised mysteries set in an invented British county, narrated over simple layered animation.
 
 - **Voice:** a dry, calm British narrator. Short declarative sentences. British spelling. Concrete objects, numbers and places. Trust the listener. No rhetorical build-up and no "little did she know". Dry humour is welcome.
+- **A whole story** has one mystery, two or three clues, a satisfying answer, and one last line that makes people want to watch again. State the puzzle in the first sentence, reveal the answer in the last quarter, and never write "to be continued". Use at most three named characters. Funny, touching and eerie all work: vary them.
 - **Shape:** one ordinary professional (so far an auditor, a proofreader, a postwoman and a museum volunteer) meets one impossible fact, follows it by checking things, and finds a human reason for it.
 - **Solution:** rational, and fairly clued before it is revealed. Decide the whole solution before writing Part 1.
 - **The three E's, in every part:** *entertain* (the mystery and its dry humour), *educate* (one true fact that fits the scene) and *engage* (one question the viewer will want to answer).
@@ -43,10 +46,10 @@ Read every story already here first. A new one needs a different profession, pla
 
 Copy the layout of [inside_the_beech.json](inside_the_beech.json). The file name is the title in lower case with underscores.
 
-- `slot` is always 1 (any of the seven daily places can take any story) and `order` is one more than the highest `order` here.
+- `slot` is always 1 (the pipeline chooses the place) and `order` is one more than the highest `order` here.
 - `title`: at most 32 characters. `mood`: `dark`, `tense` or `curious`; vary it.
 - `premise`: one or two sentences. It appears on the public dashboard, so it must not give away the solution.
-- `episodes`: 4 parts. Each has `title`, `hook_text`, `hook_second`, `summary`, `caption`, `question`, `fact`, `fact_beat` and `beats`.
+- `episodes`: exactly 1 for a whole story, or 4 for a story in parts. Each has `title`, `hook_text`, `hook_second`, `summary`, `caption`, `question`, `fact`, `fact_beat` and `beats`.
 - `hook_text`: on-screen words for the first two seconds, at most 9 words, different from beat 1.
 - `hook_second`: replaces `hook_text` on screen from two to about five seconds, at most 9 words. It raises the stakes or opens a second question, and never gives away the answer.
 - `question`: shown on the end card and in the caption, 2 to 10 words and at most 60 characters. Ask what the viewer thinks or would do, so that anyone could answer. Never write "comment below" or similar.
@@ -58,7 +61,7 @@ Copy the layout of [inside_the_beech.json](inside_the_beech.json). The file name
 
 18 to 20 a part, 195 to 215 words in total. One beat is one sentence of 3 to 17 words.
 
-- Beat 1 states the strangest concrete fact. Give a new clue about every 10 seconds. Parts 1 to 3 end on a new question.
+- Beat 1 states the strangest concrete fact. Give a new clue about every 10 seconds. Parts 1 to 3 of a story in parts end on a new question.
 - Write years and times as spoken in `text` ("nineteen eighty-seven", "ten past midnight"). Use digits in `label` and `hook_text`.
 - `scene`: `harbour` (wall with lamps), `sea` (boat and distant lamp), `street`, `room` (window and desk), `corridor` (door opening), `map` (route being drawn), `clue` (close-up of `object`), `board` (pinned evidence), `figure` (silhouettes in an archway), `clock`, `woods`, `station` (`label` is the sign), `document` (page with `label` highlighted).
 - `object`: `key`, `letter`, `photograph`, `watch`, `lantern`, `ticket`, `book`, `phone` or `box` for `clue`; otherwise `none`.

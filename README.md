@@ -1,6 +1,6 @@
 # Gloamshire
 
-Fictional British mysteries, told in parts. Seven stories run side by side, with a new part of each every day, made entirely on GitHub Actions.
+Fictional British mysteries, made entirely on GitHub Actions. Four videos a day: two are whole stories in one video, and two are the next parts of longer stories.
 
 The stories are original fiction. Scripts, narration and animation are made with AI, and every post carries TikTok's AI-generated label, which TikTok requires for realistic AI voices.
 
@@ -17,7 +17,7 @@ Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached t
 
 ## Automatic posting
 
-`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts, which is about a day and a half at seven a day.
+`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts, which is two days or more at four a day.
 
 1. Connect the TikTok account to Buffer.
 2. In Buffer, open **Settings > API** and create a key with every permission ticked.
@@ -51,7 +51,7 @@ In **Settings > Secrets and variables > Actions**:
 | `TIKTOK_CHANNEL` | Variable | TikTok username. Only needed when Buffer has more than one TikTok channel. |
 | `SCHEDULER_UPLOAD_URL` | Secret | Instead of Buffer: an https address that receives finished videos. |
 | `SCHEDULER_API_KEY` | Secret | Optional bearer token for that address. |
-| `DAILY_SLOTS` | Variable | Stories running side by side, 1 to 7, with one part of each a day. Default 1, set to 7. |
+| `DAILY_SLOTS` | Variable | Videos a day, 1 to 7. Slots 1 and 2 take whole stories, the others take stories in parts. Default 1, set to 4. |
 | `VIDEO_FPS` | Variable | 24 to 60. Default 30. |
 
 That address receives a multipart form: `video`, `caption`, `publish_at`, `timezone`, `is_aigc=true`, `playlist` and `idempotency_key`. Most scheduling apps need a small adapter to accept this.

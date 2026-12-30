@@ -237,13 +237,17 @@
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", `${done} of ${slot.arc.total_episodes} parts made`);
     for (let i = 0; i < slot.arc.total_episodes; i++) bar.append(make("span", null, i < done ? "done" : ""));
+    if (slot.arc.total_episodes === 1) {
+      box.append(make("p", done ? "Made. It is a whole story in one video, so the next build starts another." : "A whole story in one video. It is made next."));
+      return;
+    }
     box.append(bar, make("p", done < slot.arc.total_episodes
       ? `${done} of ${slot.arc.total_episodes} parts made. Part ${done + 1} is next.`
       : `All ${done} parts made. A new story starts with the next run.`));
   });
   for (const slot of others) {
     const card = make("div", null, "card");
-    card.append(make("h3", `Story ${slot.slot}`), make("p", "Not running. Raise DAILY_SLOTS on GitHub to post more stories a day.", "muted"), make("span", "Paused", "state"));
+    card.append(make("h3", `Story ${slot.slot}`), make("p", "Not in use. The channel posts four videos a day.", "muted"), make("span", "Paused", "state"));
     $("slots").append(card);
   }
 

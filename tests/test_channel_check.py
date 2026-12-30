@@ -44,6 +44,9 @@ def main():
     assert check(early, [episode(1, NOW)], [post("scheduled")], []) == ([], [], False), "nothing is expected before the morning build"
     assert check(NOW - timedelta(minutes=35), both, [post("sending")], [])[0] == [], "a post gets 20 minutes to go out"
 
+    single = {**episode(1, NOW - timedelta(minutes=40)), "arc_title": "The Test", "total_parts": 1}
+    assert channel_check.label(single) == "The Test, the whole story"
+
     states = channel_check.episode_states(NOW, [*both, episode(3, NOW, live=False)], [post("sent")])
     assert [item["state"] for item in states] == ["sent", "not in Buffer", "not in Buffer"], "only live episodes, with Buffer's own word for each"
     assert channel_check.episode_states(early, [today], [post("scheduled")])[0]["state"] == "scheduled"

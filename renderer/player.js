@@ -169,7 +169,7 @@
     activeGroup = -1;
     makeGrain();
     const tag = $("tag");
-    tag.textContent = `${data.arc_title}, part ${data.part} of ${data.total_parts} `;
+    tag.textContent = `${data.label} `;
     const note = document.createElement("span");
     note.textContent = "(fiction)";
     tag.append(note);
