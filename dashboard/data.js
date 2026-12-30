@@ -1,16 +1,19 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T16:50:19+00:00",
+ "generated_at": "2026-12-30T17:05:52+00:00",
  "pipeline": {
-  "status": "error",
+  "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T16:50:19+00:00",
+  "last_run": "2026-12-30T17:05:51+00:00",
   "next_publish": [
    "2026-12-30T19:02:00+00:00",
-   "2026-12-31T18:54:00+00:00"
+   "2026-12-30T22:32:00+00:00",
+   "2026-12-31T13:51:00+00:00",
+   "2026-12-31T18:54:00+00:00",
+   "2026-12-31T22:24:00+00:00"
   ],
   "daily_slots": 3,
   "fps": 30,
-  "episodes_ready": 22,
+  "episodes_ready": 19,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -22,11 +25,11 @@ window.DASHBOARD_DATA = {
   "qualified_views_30d": null,
   "completion_rate": null,
   "top_arc": null,
-  "videos_posted": 2,
+  "videos_posted": 5,
   "average_views": null,
   "daily_views": [],
   "last_reading": null,
-  "episodes_made": 4,
+  "episodes_made": 7,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -79,16 +82,72 @@ window.DASHBOARD_DATA = {
    "slot": 2,
    "series": "The Night Line",
    "status": "active",
-   "arc": null
+   "arc": {
+    "title": "The Wrong Tide",
+    "premise": "The Marrow Sands tide table has had one wrong line every year since 1961. Proofreader Asha Venn finds out who pays to keep it wrong.",
+    "mood": "curious",
+    "voice": "bm_george",
+    "next_episode": 3,
+    "total_episodes": 4
+   }
   },
   {
    "slot": 3,
    "series": "Harrow Wood",
    "status": "active",
-   "arc": null
+   "arc": {
+    "title": "Number Nine",
+    "premise": "Number nine, Cliff Row fell into the sea in 1979, but it still gets a letter every month. Postwoman Priya Locke finds out what the numbers inside are counting.",
+    "mood": "tense",
+    "voice": "bm_lewis",
+    "next_episode": 2,
+    "total_episodes": 4
+   }
   }
  ],
  "recent": [
+  {
+   "slot": 3,
+   "series": "Harrow Wood",
+   "arc_title": "Number Nine",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 4,
+   "title": "No such house",
+   "voice": "bm_lewis",
+   "mood": "tense",
+   "duration": 73.7,
+   "publish_at": "2026-12-31T22:24:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 2,
+   "series": "The Night Line",
+   "arc_title": "The Wrong Tide",
+   "arc_source": "builtin",
+   "part": 2,
+   "total_parts": 4,
+   "title": "Thirteen out",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 73.2,
+   "publish_at": "2026-12-31T13:51:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 2,
+   "series": "The Night Line",
+   "arc_title": "The Wrong Tide",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 4,
+   "title": "One wrong line",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 74.63,
+   "publish_at": "2026-12-30T22:32:00+00:00",
+   "live": true
+  },
   {
    "slot": 1,
    "series": "The Gloam Coast",
@@ -130,25 +189,11 @@ window.DASHBOARD_DATA = {
    "duration": 74.17,
    "publish_at": "2026-12-30T18:57:00+00:00",
    "live": false
-  },
-  {
-   "slot": 1,
-   "series": "The Gloam Coast",
-   "arc_title": "The Eleventh Lamp",
-   "arc_source": "builtin",
-   "part": 1,
-   "total_parts": 4,
-   "title": "Ten on the wall",
-   "voice": "bm_george",
-   "mood": "dark",
-   "duration": 75.53,
-   "publish_at": "2026-12-30T19:04:00+00:00",
-   "live": false
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-30T16:50:19+00:00",
+  "generated_at": "2026-12-30T16:54:14+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
