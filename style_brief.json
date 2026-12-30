@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "headlines",
+  "source": "fallback",
   "pacing": {
     "target_duration_s": [
       72,
@@ -89,11 +89,7 @@
   },
   "trend_notes": [
     "Serialised stories hold viewers best when each part ends on a new question.",
-    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
-    "In the news: Brands Need a Foundational Narrative, Not Just a TikTok Strategy — LBB - LBB - Little Black Book",
-    "In the news: The Vogue Business TikTok Trend Tracker - Vogue",
-    "In the news: BBC joins microdrama trend, announcing new series with 31 two-minute episodes - The Independent",
-    "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify"
+    "Evening posts suit a mystery audience in the UK. Check against your own analytics."
   ],
-  "generated_at": "2026-12-29T23:24:18+00:00"
+  "generated_at": "2026-12-30T00:12:23+00:00"
 }
