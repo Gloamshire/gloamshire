@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-29T23:28:30+00:00",
+ "generated_at": "2026-12-30T00:09:23+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "dry_run",
