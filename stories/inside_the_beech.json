@@ -8,8 +8,12 @@
     {
       "title": "Nine inches in",
       "hook_text": "A key, deep inside a living tree.",
+      "hook_second": "Someone nailed it there on purpose.",
       "summary": "Tree surgeon Dana Mott's saw hits a key nailed nine inches inside a beech in Edmund Lathom's orchard. Its tag says J.L. Tree rings date the nail to 1972, and a neighbour says Jude Lathom robbed his own father.",
       "caption": "Her saw struck metal, nine inches inside a beech. Somebody put it there.",
+      "question": "Why would you nail a key to a tree?",
+      "fact": "Dating wood by its rings has a name: dendrochronology.",
+      "fact_beat": 10,
       "beats": [
         {"text": "Her saw bit into a key, nine inches inside a beech tree.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
         {"text": "Dana Mott was a tree surgeon, and she had met nails before.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -36,8 +40,12 @@
     {
       "title": "Spring wood",
       "hook_text": "He was blamed. The tree disagrees.",
+      "hook_second": "It kept his alibi for 54 years.",
       "summary": "In October 1972 the pickers' wages vanished from an unforced box, and Jude, who held the spare key, was sent away. The rings show his key was nailed to the beech that spring. Edmund asks if the nail is still in it.",
       "caption": "A son was thrown out for theft. The tree was keeping his alibi.",
+      "question": "How did Edmund know about the nail?",
+      "fact": "Trees grow taller from the tips, so a nail stays at the same height.",
+      "fact_beat": 11,
       "beats": [
         {"text": "For fifty-four years, one family has called its son a thief.", "scene": "board", "object": "none", "label": "THIEF", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Mrs Penrose told Dana Mott the rest.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "none"},
@@ -64,8 +72,12 @@
     {
       "title": "The biscuit tin",
       "hook_text": "He knew about the nail. How?",
+      "hook_second": "He has kept a tin since 1972.",
       "summary": "Edmund admits he nailed up Jude's key, then took the wages with their father's. He has never spent them. He has had Jude's address for thirty years, and the slice of beech vanishes from Dana's truck.",
       "caption": "One brother has kept a secret, and a tin, for more than fifty years.",
+      "question": "Could you forgive Edmund?",
+      "fact": "Bank of England £1 notes stopped being legal tender in 1988.",
+      "fact_beat": 10,
       "beats": [
         {"text": "Only one man alive could have known about that nail.", "scene": "clue", "object": "key", "label": "THE NAIL", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Edmund Lathom was waiting at his kitchen table when Dana arrived.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "none"},
@@ -92,8 +104,12 @@
     {
       "title": "The other face",
       "hook_text": "The evidence burned. She had one more.",
+      "hook_second": "He forgot how a saw works.",
       "summary": "Edmund burns the slice, but the saw had cut through the nail, so the standing trunk still holds the other half. Dana takes it to Jude, who comes home. That night Edmund cancels her work on six more beeches.",
       "caption": "He burned the proof. He forgot that a cut has two sides.",
+      "question": "Why cancel the other six trees?",
+      "fact": "Experts can count a living tree's rings from a core about as thin as a pencil.",
+      "fact_beat": 8,
       "beats": [
         {"text": "Edmund Lathom stood by a bonfire, watching fifty-four rings turn black.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
         {"text": "Dana Mott did not shout, because every cut has two faces.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "none"},

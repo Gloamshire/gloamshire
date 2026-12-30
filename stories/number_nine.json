@@ -64,8 +64,12 @@
     {
       "title": "Safe for a century",
       "hook_text": "He said it was safe for a century.",
+      "hook_second": "Now he counts what's left of it.",
       "summary": "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter.",
       "caption": "A surveyor gave this cliff a hundred years. It lasted four.",
+      "question": "Would you want to know the number?",
+      "fact": "Yorkshire's Holderness coast loses about two metres a year, among the fastest in Europe.",
+      "fact_beat": 10,
       "beats": [
         {"text": "In nineteen seventy-five, a man with a tape promised this cliff a hundred years.", "scene": "document", "object": "none", "label": "100 YEARS", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "It lasted four.", "scene": "sea", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "ping"},
@@ -92,8 +96,12 @@
     {
       "title": "The last number",
       "hook_text": "Five homes. One storm. Nine feet left.",
+      "hook_second": "One neighbour refuses to leave.",
       "summary": "Edda hid the letters because the council would have emptied the row. With nine feet left and a storm coming, Priya gets everyone out by asking them to sign for a parcel. Number eight falls with nobody inside. Then the cards start coming to Priya's own house.",
       "caption": "She knew the street was falling, and she told nobody.",
+      "question": "Who is sending the cards now?",
+      "fact": "More than 20 villages on Yorkshire's Holderness coast have been lost to the sea.",
+      "fact_beat": 5,
       "beats": [
         {"text": "Edda Crane could prove her street was falling, and she had told nobody.", "scene": "clue", "object": "box", "label": "500 LETTERS", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "If they see the number, she said, they empty the row.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},

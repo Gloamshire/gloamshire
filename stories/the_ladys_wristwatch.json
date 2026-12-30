@@ -8,8 +8,12 @@
     {
       "title": "Under the lace",
       "hook_text": "Painted in 1788. Now look at her wrist.",
+      "hook_second": "The restorer is getting the blame.",
       "summary": "Restorer Imogen Sayle cleans a 1788 portrait of Lady Honor Ashby before its sale. A painted lace cuff comes away and reveals a wristwatch. A photograph from two days earlier shows no watch, and Imogen is suspected of swapping the picture.",
       "caption": "The portrait was due to be sold on Friday. Then the restorer cleaned one sleeve.",
+      "question": "Who would you suspect first?",
+      "fact": "Wristwatches only became common after the First World War.",
+      "fact_beat": 10,
       "beats": [
         {"text": "A lady painted in seventeen eighty-eight is wearing a wristwatch.", "scene": "clue", "object": "watch", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Imogen Sayle found it on a Wednesday, while cleaning the portrait.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
@@ -36,8 +40,12 @@
     {
       "title": "The cork",
       "hook_text": "A champagne cork may save her job.",
+      "hook_second": "The dent it left has vanished.",
       "summary": "Tests show the portrait is a copy painted no earlier than the 1920s. A champagne cork dented the real painting in 1969, and family photographs show the dent vanishing between 1975 and 1977. The accounts for 1976 mention a B. Rowe.",
       "caption": "The insurers think she swapped a portrait. A champagne cork says otherwise.",
+      "question": "Where would you hide a famous painting?",
+      "fact": "Titanium white paint, sold from the 1920s, has caught real forgers out.",
+      "fact_beat": 4,
       "beats": [
         {"text": "A restorer is accused of swapping a portrait, and she has two days.", "scene": "board", "object": "none", "label": "SWAPPED?", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Imogen Sayle began with the paint under the mysterious wristwatch.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -64,8 +72,12 @@
     {
       "title": "A favour or a lie",
       "hook_text": "The forger wanted to be caught.",
+      "hook_second": "She left the proof on the wrist.",
       "summary": "B.R. is Bridie Rowe, who copied the portrait in 1976 as a student. She hid the watch under soft paint so that anyone preparing the copy for sale would find it. The woman who took away the real painting called Rupert Ashby by a pet name.",
       "caption": "She copied a masterpiece, then made sure someone would catch her.",
+      "question": "Is an honest copy still a fake?",
+      "fact": "Museum restorers use paints that can be safely removed again later.",
+      "fact_beat": 12,
       "beats": [
         {"text": "The woman who faked Lady Honor wanted very much to be caught.", "scene": "clue", "object": "watch", "label": "B.R.", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Imogen Sayle found her in a picture framing shop in Hexley.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -92,8 +104,12 @@
     {
       "title": "The cheap print",
       "hook_text": "It hung over a gas fire for fifty years.",
+      "hook_second": "Everyone said it was a cheap print.",
       "summary": "Aunt Constance bought the portrait to pay for the roof, and her so-called cheap print is the original. Proud Rupert let nobody know. Imogen is cleared, but Bridie asks her to look closely at another lady's wrist.",
       "caption": "The real painting was never far away. Someone had been calling it a print.",
+      "question": "Would you have told the family?",
+      "fact": "Restorers light a painting from one side to find dents. It is called raking light.",
+      "fact_beat": 5,
       "beats": [
         {"text": "Only Aunt Connie ever called Rupert Ashby by that name.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
         {"text": "She was eighty-eight, and lived in a bungalow behind the garage.", "scene": "street", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "whoosh"},

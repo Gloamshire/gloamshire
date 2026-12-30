@@ -36,8 +36,12 @@
     {
       "title": "High Tarn",
       "hook_text": "Someone is filling it. By hand.",
+      "hook_second": "There are six nights of water left.",
       "summary": "Ros follows the channel to High Tarn and finds a freshly greased sluice wheel. One old key was never returned: it belongs to Walter Binns, who was in charge of moving the village graves.",
       "caption": "Somebody is topping up a reservoir at night, and they are running out of water.",
+      "question": "What do you think Walter is hiding?",
+      "fact": "Derbyshire's Ladybower Reservoir really does cover two villages, Derwent and Ashopton.",
+      "fact_beat": 11,
       "beats": [
         {"text": "Somebody has been filling a reservoir by hand, at night, for twelve nights.", "scene": "sea", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
         {"text": "Ros Kettley followed the wet channel uphill to High Tarn.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "tilt_up", "sfx": "whoosh"},
@@ -63,8 +67,12 @@
     {
       "title": "Thirty-three feet",
       "hook_text": "The water fell. A stone came up.",
+      "hook_second": "An old man begged them to wait.",
       "summary": "Walter admits opening the sluice and asks for five more nights, but no rain comes. When the water drops, a headstone rises from the old churchyard. It is the same stone June Lumb visits on the hill.",
       "caption": "The tarn has run dry. Now whatever is down there is coming up.",
+      "question": "Which grave is the real one?",
+      "fact": "When Ladybower Reservoir runs very low, the ruins of Derwent village reappear.",
+      "fact_beat": 11,
       "beats": [
         {"text": "An old man asked Ros Kettley to wait for the rain.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
         {"text": "Walter Binns was at the sluice wheel at midnight, and he did not run.", "scene": "clock", "object": "none", "label": "00:00", "figures": 0, "camera": "push_in", "sfx": "none"},
@@ -91,8 +99,12 @@
     {
       "title": "Also stayed",
       "hook_text": "One man. Two headstones. One promise.",
+      "hook_second": "His widow made sure nobody knew.",
       "summary": "Frank Lumb never left: his widow refused to have him moved, and Walter secretly agreed, putting a copy stone on the hill. June lets her father stay, the rain returns, and Walter's notebook shows sixteen others who were never moved.",
       "caption": "Why an old man spent his nights keeping the water up.",
+      "question": "Should Walter name the other sixteen?",
+      "fact": "Before Derwent village was flooded, its graves were moved to nearby Bamford.",
+      "fact_beat": 8,
       "beats": [
         {"text": "For fifty-eight years, June Lumb took flowers to an empty grave.", "scene": "clue", "object": "photograph", "label": "EMPTY", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Walter told them both, sitting on an upturned boat.", "scene": "harbour", "object": "none", "label": "", "figures": 3, "camera": "pan_right", "sfx": "none"},

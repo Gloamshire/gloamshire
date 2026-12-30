@@ -8,8 +8,12 @@
     {
       "title": "Twenty-nine yards",
       "hook_text": "This wall is walking. Nobody minds.",
+      "hook_second": "The owner losing land won't talk.",
       "summary": "Surveyor Martin Sorrel finds a dry stone wall 29 yards from its official line. Agnes Thorne is losing the land and does not complain, and frost shows the wall has moved one yard at a time.",
       "caption": "A stone wall is not where it should be, and the loser says nothing.",
+      "question": "Who moves a wall one yard at a time?",
+      "fact": "Buried walls and ditches can show up as stripes in the grass above them.",
+      "fact_beat": 14,
       "beats": [
         {"text": "A stone wall at Hawkrigg is twenty-nine yards from where it should be.", "scene": "map", "object": "none", "label": "29 YARDS", "figures": 0, "camera": "pan_right", "sfx": "impact"},
         {"text": "Martin Sorrel surveyed boundaries for the county, and he measured it three times.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
@@ -36,8 +40,12 @@
     {
       "title": "The wrong thief",
       "hook_text": "He blamed the man who gained. Wrong.",
+      "hook_second": "Follow the tracks in the mud.",
       "summary": "Martin suspects Peter Garside of creeping the wall forward. But the moss shows it is rebuilt each winter, and the barrow tracks lead from Agnes Thorne's yard: the person losing the land is the one moving it.",
       "caption": "The tracks should lead to the man who gains. They don't.",
+      "question": "Why would you give away your own land?",
+      "fact": "Dry stone walls use no mortar. Weight and careful stacking hold them up.",
+      "fact_beat": 4,
       "beats": [
         {"text": "Somebody rebuilds a sixty-yard wall every winter, and moves it one yard.", "scene": "woods", "object": "none", "label": "EVERY WINTER", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Martin Sorrel had a suspect, the man who got the grass.", "scene": "board", "object": "none", "label": "P. GARSIDE", "figures": 0, "camera": "push_in", "sfx": "none"},
@@ -63,8 +71,12 @@
     {
       "title": "The old map",
       "hook_text": "The official plan was wrong all along.",
+      "hook_second": "The wall had moved before. In secret.",
       "summary": "Agnes will not explain. In the county library, a 1955 map shows the wall 40 yards from the official line: it was moved before the 1970 plan was drawn, and Agnes has been putting it back. Martin's report could undo her work.",
       "caption": "An older map turns the whole quarrel upside down.",
+      "question": "Would you tell on your own father?",
+      "fact": "An acre began as the land one team of oxen could plough in a day.",
+      "fact_beat": 9,
       "beats": [
         {"text": "The official plan of Hawkrigg is wrong, and it has been since it was drawn.", "scene": "document", "object": "none", "label": "PLAN 1970", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Agnes Thorne would not say why, so Martin Sorrel went to the library.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -91,8 +103,12 @@
     {
       "title": "A yard a winter",
       "hook_text": "She held the lamp. She was eleven.",
+      "hook_second": "Now she's 75, and still paying it back.",
       "summary": "Agnes held the lamp while her father stole the land, and after he died she began returning it, without calling him a thief. Peter learns the truth and they finish the wall together. In spring, Peter's own top wall starts to move.",
       "caption": "Why a woman spent twenty-nine winters giving away her own field.",
+      "question": "Should Agnes have told Peter sooner?",
+      "fact": "Most Land Registry plans show the general position of a boundary, not the exact line.",
+      "fact_beat": 10,
       "beats": [
         {"text": "Agnes Thorne helped to steal half an acre when she was eleven.", "scene": "clue", "object": "lantern", "label": "AGE 11", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "She held the lamp while her father carried the stones.", "scene": "woods", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},

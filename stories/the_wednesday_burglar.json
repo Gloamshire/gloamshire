@@ -8,8 +8,12 @@
     {
       "title": "The stopwatch",
       "hook_text": "This burglar is 69. He brings sandwiches.",
+      "hook_second": "He has never taken a thing.",
       "summary": "Traffic warden Lorna Pugh watches Keith Ambler rehearse getting into Cawdle town hall every Wednesday, with a stopwatch, gloves and a plan marked with a cross on the back stairs.",
       "caption": "Every Wednesday he practises a break-in, on double yellow lines.",
+      "question": "What would you practise stealing?",
+      "fact": "Britain's first traffic wardens began work in London in September 1960.",
+      "fact_beat": 7,
       "beats": [
         {"text": "Every Wednesday at nine, a pensioner practises breaking into the town hall.", "scene": "street", "object": "none", "label": "WEDNESDAY", "figures": 1, "camera": "push_in", "sfx": "impact"},
         {"text": "Lorna Pugh noticed because he practised on double yellow lines.", "scene": "street", "object": "none", "label": "NO PARKING", "figures": 1, "camera": "pan_right", "sfx": "whoosh"},
@@ -36,8 +40,12 @@
     {
       "title": "Behind the plate",
       "hook_text": "There is nothing in there worth stealing.",
+      "hook_second": "It has been sealed since 1977.",
       "summary": "The cross marks a time capsule sealed in 1977 and due to be opened on Saturday. It holds nothing valuable, but Keith was the mason's apprentice who sealed it.",
       "caption": "He wants to get into a sealed tin before Saturday. Why?",
+      "question": "What would you put in a time capsule?",
+      "fact": "A real time capsule left Earth in 1977: the golden records on the Voyager probes.",
+      "fact_beat": 10,
       "beats": [
         {"text": "The thing he wants to steal is worth almost nothing.", "scene": "clue", "object": "box", "label": "WORTHLESS?", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Lorna Pugh climbed the back stairs of Cawdle town hall on Monday.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "tilt_up", "sfx": "none"},
@@ -64,8 +72,12 @@
     {
       "title": "Read aloud",
       "hook_text": "One letter. Read aloud. On the radio.",
+      "hook_second": "He wrote it when he was 19.",
       "summary": "Keith put his own letter in the tin, insulting Joan Firth, who had said she would one day be mayor. She now is, will read everything aloud on Saturday, and has been his wife for 45 years.",
       "caption": "At nineteen he wrote something unkind. On Saturday the mayor reads it out.",
+      "question": "What did you write at nineteen?",
+      "fact": "England's first woman mayor was elected in Aldeburgh, Suffolk, in 1908.",
+      "fact_beat": 11,
       "beats": [
         {"text": "On Saturday, the mayor will read out an insult to herself.", "scene": "document", "object": "none", "label": "SATURDAY", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "That Wednesday, Lorna Pugh was waiting on the back stairs for him.", "scene": "corridor", "object": "none", "label": "", "figures": 2, "camera": "tilt_up", "sfx": "none"},
@@ -92,8 +104,12 @@
     {
       "title": "Three screws",
       "hook_text": "Fifty-year-old screws should not turn so easily.",
+      "hook_second": "Someone has opened it before him.",
       "summary": "Keith gets his letter and refits the plate with only three screws. Joan opens the capsule without trouble, then hands him the fourth screw and a copy of his letter, which she read before she married him.",
       "caption": "He got the letter out in time. Or so he thought.",
+      "question": "Would you read the hat part aloud?",
+      "fact": "Brass never rusts. Only iron and steel do.",
+      "fact_beat": 7,
       "beats": [
         {"text": "The screws had sat for fifty years, and they turned like new.", "scene": "clue", "object": "box", "label": "TOO EASY?", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Keith Ambler was too frightened to wonder about that.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},

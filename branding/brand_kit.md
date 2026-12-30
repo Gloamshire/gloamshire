@@ -81,5 +81,6 @@ Sodium is the colour of the old orange street lamps. Use it for one thing per fr
 
 ## Honesty rules
 
+- Every video shows one real fact, marked "TRUE FACT" and checked first. Everything else is fiction.
 - Every caption says the story is fiction, and every upload has TikTok's AI-generated setting on.
 - No real people, real cases, real missing persons or real addresses.

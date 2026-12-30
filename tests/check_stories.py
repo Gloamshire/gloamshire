@@ -19,8 +19,8 @@ NOT_ALLOWED = re.compile(r"https?:|www\.|[@#<>{}\[\]]|\.(com|co\.uk|net|org)\b",
 COPIED_WORDS = 10  # this many words in a row must not appear in two stories
 
 
-def check_story(story):
-    """Yield everything wrong with one story."""
+def check_story(story, made=frozenset()):
+    """Yield everything wrong with one story. `made` holds the parts already turned into videos."""
     if set(story) != STORY_FIELDS:
         yield f"the fields must be exactly {sorted(STORY_FIELDS)}"
         return
@@ -33,7 +33,9 @@ def check_story(story):
     if NOT_ALLOWED.search(story["title"] + " " + story["premise"]):
         yield "the title or premise has a link, @name, hashtag or code in it"
     for part, episode in enumerate(story["episodes"], 1):
-        if set(episode) != EPISODE_FIELDS or any(set(beat) != BEAT_FIELDS for beat in episode["beats"]):
+        # Only parts that were made before these fields existed may leave them out.
+        fields = set(episode) | (set(pipeline.EXTRAS) if (story["title"], part) in made else set())
+        if fields != EPISODE_FIELDS | set(pipeline.EXTRAS) or any(set(beat) != BEAT_FIELDS for beat in episode["beats"]):
             yield f"part {part}: a field is missing or unknown"
             continue
         try:
@@ -41,6 +43,7 @@ def check_story(story):
         except (ValueError, KeyError, TypeError) as error:
             yield f"part {part}: {error}"
         words = [episode[key] for key in ("title", "hook_text", "summary", "caption")]
+        words += [str(episode.get(key, "")) for key in pipeline.EXTRAS]
         if NOT_ALLOWED.search(" ".join(words + [f"{beat['text']} {beat['label']}" for beat in episode["beats"]])):
             yield f"part {part}: there is a link, @name, hashtag or code in it"
         if not 20 <= len(episode["caption"]) <= 160:
@@ -62,11 +65,13 @@ def phrases(story):
 
 
 def main():
-    problems, seen = [], []
+    problems, seen, facts = [], [], {}
+    state = pipeline.load_state()
+    made = {(item["arc_title"], item["part"]) for item in state["history"] if item["live"]}
     for path in sorted(pipeline.STORIES_DIR.glob("*.json")):
         try:
             story = read_json(path, {})
-            found = list(check_story(story))
+            found = list(check_story(story, made))
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             problems.append(f"{path.name}: could not be read ({type(error).__name__}: {error})")
             continue
@@ -78,11 +83,14 @@ def main():
                 problems.append(f"{path.name}: the title or running order is already used by {name}")
             if copied := phrases(story) & phrases(other):
                 problems.append(f"{path.name}: repeats a passage from {name}: '{min(copied)}'")
+        for part, fact in enumerate((episode.get("fact", "").lower() for episode in story["episodes"]), 1):
+            if fact and fact in facts:
+                problems.append(f"{path.name} part {part}: the fact is already used by {facts[fact]}")
+            facts[fact] = path.name
         seen.append((path.name, story))
     if problems:
         sys.exit("\n".join(problems))
 
-    state = pipeline.load_state()
     left = pipeline.episodes_ready(state, live=True)
     print(f"Stories checked: {len(seen)}. Next running order: {max(s['order'] for _, s in seen) + 1}. Episodes left to post: {left}")
     if "--at-least" in sys.argv and left < int(sys.argv[sys.argv.index("--at-least") + 1]):

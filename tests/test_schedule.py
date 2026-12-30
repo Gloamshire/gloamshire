@@ -83,7 +83,30 @@ def main():
     assert pipeline.story_look("The Red Coat") == 0, "parts 1 and 2 were made with a yellow lead"
 
     caption = pipeline.post_caption({"title": "The Test", "total_episodes": 4}, 1, {"caption": "A caption."})
-    assert "The Test, part 1 of 4." in caption and " AI" not in caption, caption
+    assert "The Test, part 1 of 4." in caption and " AI" not in caption and "Original fiction.\n" in caption, caption
+
+    # Every part still to be made opens on stacked hooks, teaches one fact and ends on a question.
+    made = {(item["arc_title"], item["part"]) for item in pipeline.load_state()["history"] if item["live"]}
+    waiting = [(story, part, episode) for story in pipeline.library() for part, episode in enumerate(story["episodes"], 1)
+               if (story["title"], part) not in made]
+    assert waiting, "nothing left to check"
+    for story, part, episode in waiting:
+        name = f"{story['title']} part {part}"
+        beats = episode["beats"]
+        sentences = [{"index": i, "start": i * 3.5, "end": i * 3.5 + 3.2, "words": [{"start": i * 3.5}]} for i in range(len(beats))]
+        shots = pipeline.build_shots(beats, sentences, len(beats) * 3.5 + 3, 1)
+        first, second = pipeline.stack_hooks(episode, shots)
+        assert shots[0]["sfx"] == "impact" and first["start"] == 0 and first["end"] == second["start"] < second["end"] < 5, name
+        fact = pipeline.fact_card(episode, sentences)
+        assert second["end"] < fact["start"] < fact["end"] <= sentences[-1]["end"], f"{name}: the fact overlaps the hooks or end card"
+        caption = pipeline.post_caption({"title": story["title"], "total_episodes": 4}, part, episode)
+        assert episode["question"] in caption and f"one true fact: {episode['fact']}" in caption and len(caption) < 600, caption
+    for change in ({"question": "Tell me."}, {"fact_beat": 2}, {"hook_second": episode["hook_text"]}, {"fact": "Short."}):
+        try:
+            pipeline.validate_episode({**episode, **change})
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {change}")
 
     # Stories starting together must be different ones.
     slots = seven

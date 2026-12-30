@@ -8,8 +8,12 @@
     {
       "title": "Thirty-eight loans",
       "hook_text": "38 people borrowed it. Nobody read it.",
+      "hook_second": "They all swear it was brilliant.",
       "summary": "Mobile librarian Bev Anstey finds that an obscure 1962 novel was borrowed 38 times this year, all by people in the village of Stannet. Its pages are still joined, so nobody can have read it, yet the borrowers praise it.",
       "caption": "The most popular book on the library van has never been read.",
+      "question": "Have you ever pretended to have read a book?",
+      "fact": "Many old books were sold with their pages still joined. Readers cut them open.",
+      "fact_beat": 10,
       "beats": [
         {"text": "The most popular book on the library van has never been read.", "scene": "clue", "object": "book", "label": "38 LOANS", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Bev Anstey took over the van in the autumn.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -36,8 +40,12 @@
     {
       "title": "The author",
       "hook_text": "29 slips of paper on one mantelpiece.",
+      "hook_second": "Only the oldest one is honest.",
       "summary": "The author is Winifred Oake, 91, who lives in Stannet. Each January the county tells her how often her book was borrowed. The first slip, in 1998, said nought, and every one since says more than thirty.",
       "caption": "The author still lives in the village. She is very proud of her figures.",
+      "question": "Would you tell her?",
+      "fact": "UK authors really are paid a little each time a library lends their book.",
+      "fact_beat": 6,
       "beats": [
         {"text": "The author of the unread book lives ninety yards from the van.", "scene": "clue", "object": "book", "label": "W. OAKE", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Bev Anstey took large print westerns to her door each week.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
@@ -64,8 +72,12 @@
     {
       "title": "The rota",
       "hook_text": "The whole village is in on it.",
+      "hook_second": "Then one person opened the book.",
       "summary": "The postmistress shows Bev the rota: since 1998 every house has borrowed the novel in turn so that Winifred believes she is read. Bev slits the pages at last and finds a note from the author inviting the reader to tea.",
       "caption": "For twenty-eight years, a village has been taking turns. Then the librarian reads it.",
+      "question": "How much did Miss Oake really know?",
+      "fact": "A book whose page folds were never slit is called unopened, not uncut.",
+      "fact_beat": 12,
       "beats": [
         {"text": "Stannet has been fooling one old woman for twenty-eight years.", "scene": "board", "object": "none", "label": "THE ROTA", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "The woman from the post office, Mrs Cattermole, explained it to Bev.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
@@ -92,8 +104,12 @@
     {
       "title": "Tea on Thursdays",
       "hook_text": "She knew. She was waiting for something else.",
+      "hook_second": "28 years of Thursdays.",
       "summary": "Winifred always knew the village was not reading her book, and watched them carry it past with gratitude. She left the note to learn whether anyone would get curious. Then Bev finds another slip in a different unopened book.",
       "caption": "She always knew they weren't reading it. She had a different question.",
+      "question": "Would you knock on that door?",
+      "fact": "One of Britain's first mobile libraries, in 1858, was a van pulled by a horse.",
+      "fact_beat": 12,
       "beats": [
         {"text": "Of course I know, said Miss Oake, and poured the tea.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
         {"text": "Bev Anstey had knocked at once, although it was nearly midnight.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},

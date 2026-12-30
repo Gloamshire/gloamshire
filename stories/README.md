@@ -9,6 +9,8 @@ Short serialised mysteries set in an invented British county, narrated over simp
 - **Voice:** a dry, calm British narrator. Short declarative sentences. British spelling. Concrete objects, numbers and places. Trust the listener. No rhetorical build-up and no "little did she know". Dry humour is welcome.
 - **Shape:** one ordinary professional (so far an auditor, a proofreader, a postwoman and a museum volunteer) meets one impossible fact, follows it by checking things, and finds a human reason for it.
 - **Solution:** rational, and fairly clued before it is revealed. Decide the whole solution before writing Part 1.
+- **The three E's, in every part:** *entertain* (the mystery and its dry humour), *educate* (one true fact that fits the scene) and *engage* (one question the viewer will want to answer).
+- **Stacked hooks, in every part:** the first five seconds carry four hooks at once: a striking first picture, `hook_text`, the spoken first sentence, then `hook_second`. Each must add something the others don't say.
 - **Ending:** the last part answers everything, then leaves one small unsettling detail.
 
 ## What viewers like
@@ -19,11 +21,19 @@ If [LESSONS.md](LESSONS.md) exists, read it: it says what the channel's own figu
 
 These posts go out without a person reading them first.
 
-- Everything is invented: people, villages, companies, events. No real people, real cases, real missing persons, real brands, real addresses or real small places. No news or politics.
+- Everything in the story is invented (only `fact` is real): people, villages, companies, events. No real people, real cases, real missing persons, real brands, real addresses or real small places. No news or politics.
 - Suitable for ages 13 and up: no gore, abuse, self-harm, sexual content, hate or slurs, drugs, or weapons used on anyone. No instructions for anything dangerous or illegal.
 - Nobody's nationality, ethnicity, religion, disability or illness is the twist or the threat.
 - Original work: no borrowed plots, characters, titles or lines, and no song lyrics or quotations.
 - No links, @names, hashtags, prices, giveaways, or requests to like, follow or comment.
+
+### The true fact
+
+`fact` is shown to viewers as "TRUE FACT", so a wrong one is worse than a dull one.
+
+- Confirm it with a web search, in at least two reliable sources, before using it. If you can't, use a different fact.
+- Choose something that will still be true in years: nature, history, crafts, language, how everyday things work. It may name a real place or a historical figure, but no living person, company, crime, tragedy or politics, and no health, legal or money advice.
+- It must fit the sentence at `fact_beat`, must not give away the solution, and must not have been used by another story.
 
 ## Variety
 
@@ -31,13 +41,17 @@ Read every story already here first. A new one needs a different profession, pla
 
 ## File format
 
-Copy the layout of [number_nine.json](number_nine.json). The file name is the title in lower case with underscores.
+Copy the layout of [inside_the_beech.json](inside_the_beech.json). The file name is the title in lower case with underscores.
 
 - `slot` is always 1 (any of the seven daily places can take any story) and `order` is one more than the highest `order` here.
 - `title`: at most 32 characters. `mood`: `dark`, `tense` or `curious`; vary it.
 - `premise`: one or two sentences. It appears on the public dashboard, so it must not give away the solution.
-- `episodes`: 4 parts. Each has `title`, `hook_text`, `summary`, `caption` and `beats`.
+- `episodes`: 4 parts. Each has `title`, `hook_text`, `hook_second`, `summary`, `caption`, `question`, `fact`, `fact_beat` and `beats`.
 - `hook_text`: on-screen words for the first two seconds, at most 9 words, different from beat 1.
+- `hook_second`: replaces `hook_text` on screen from two to about five seconds, at most 9 words. It raises the stakes or opens a second question, and never gives away the answer.
+- `question`: shown on the end card and in the caption, 2 to 10 words and at most 60 characters. Ask what the viewer thinks or would do, so that anyone could answer. Never write "comment below" or similar.
+- `fact`: 5 to 18 words, at most 100 characters, ending with a full stop. See "The true fact" above.
+- `fact_beat`: the number of the beat where the fact appears, from 4 to three before the last.
 - `caption`: one or two sentences that don't spoil the part. The pipeline adds the part number, the follow line and the hashtags.
 
 ### Beats

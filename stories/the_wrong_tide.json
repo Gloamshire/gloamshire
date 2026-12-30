@@ -85,8 +85,12 @@
     {
       "title": "Leave the line",
       "hook_text": "4,000 copies. One had to be wrong.",
+      "hook_second": "If he reads the right one, she's caught.",
       "summary": "A year on, a man with a photograph and a correct tide table comes to Marrow Sands. Asha pastes a false table on the harbour wall and tells him the tide is in. The thirteenth walker crosses safely. Asha keeps the error from then on, until the yearly note asks for two lines.",
       "caption": "She printed the truth. Now she has to make it wrong again.",
+      "question": "Was Asha right to print a lie?",
+      "fact": "Most of the UK gets two high tides a day, about 12 hours 25 minutes apart.",
+      "fact_beat": 7,
       "beats": [
         {"text": "Four thousand tide tables were right, and one woman's life depended on them being wrong.", "scene": "document", "object": "none", "label": "LOW 05:52", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "A year later, Asha Venn was back in Marrow Sands before dawn.", "scene": "station", "object": "none", "label": "MARROW SANDS", "figures": 1, "camera": "pan_right", "sfx": "whoosh"},

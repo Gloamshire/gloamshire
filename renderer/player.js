@@ -129,19 +129,30 @@
 
   function updateOverlays(t) {
     const hook = $("hook");
-    const hookEnd = episode.hook_end;
-    const hookVisible = t < hookEnd;
-    hook.style.display = hookVisible ? "block" : "none";
-    if (hookVisible) {
-      hook.style.transform = `scale(${(1.08 - 0.08 * easeOut(t / 0.25)).toFixed(4)})`;
-      hook.style.opacity = clamp((hookEnd - t) / 0.15).toFixed(3);
+    const line = episode.hooks.findIndex((h) => t >= h.start && t < h.end);
+    hook.style.display = line >= 0 ? "block" : "none";
+    if (line >= 0) {
+      const { text, start, end: until } = episode.hooks[line];
+      if (hook.textContent !== text) hook.textContent = text;
+      hook.className = line > 0 ? "second" : "";
+      hook.style.transform = `scale(${(1.08 - 0.08 * easeOut((t - start) / 0.25)).toFixed(4)})`;
+      hook.style.opacity = clamp((until - t) / 0.15).toFixed(3);
+    }
+
+    const fact = episode.fact;
+    const factVisible = Boolean(fact) && t >= fact.start && t < fact.end;
+    $("fact").style.display = factVisible ? "block" : "none";
+    if (factVisible) {
+      const shown = Math.min(easeOut((t - fact.start) / 0.35), clamp((fact.end - t) / 0.25));
+      $("fact").style.opacity = shown.toFixed(3);
+      $("fact").style.transform = `translateX(${(-60 * (1 - shown)).toFixed(2)}px)`;
     }
 
     const end = episode.end_card;
     const endProgress = easeOut((t - end.start) / 0.45);
     $("end").style.opacity = endProgress.toFixed(3);
     $("end").style.transform = `translateY(${(40 * (1 - endProgress)).toFixed(2)}px)`;
-    $("dim").style.opacity = (0.72 * endProgress).toFixed(3);
+    $("dim").style.opacity = (0.8 * endProgress).toFixed(3);
 
     const shot = episode.shots[activeShot];
     const local = t - shot.start;
@@ -162,7 +173,9 @@
     const note = document.createElement("span");
     note.textContent = "(fiction)";
     tag.append(note);
-    $("hook").textContent = data.hook_text;
+    $("hook").textContent = data.hooks[0].text;
+    $("fact").querySelector("span").textContent = data.fact ? data.fact.text : "";
+    $("end").querySelector(".question").textContent = data.end_card.question;
     $("end").querySelector(".big").textContent = data.end_card.big;
     $("end").querySelector(".small").textContent = data.end_card.small;
     await document.fonts.load('800 90px "Outfit"');

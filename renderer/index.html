@@ -30,6 +30,13 @@
     text-wrap: balance; transform-origin: 0 0;
     -webkit-text-stroke: 14px #0A0F14; paint-order: stroke fill;
   }
+  #hook.second { color: #FF9F1C; }
+  #fact {
+    position: absolute; left: 80px; top: 296px; width: 820px; padding: 26px 34px 30px;
+    background: #F3EEE2; color: #0A0F14; border-radius: 18px; border-left: 16px solid #FF9F1C;
+    font-size: 50px; font-weight: 600; line-height: 1.2; text-wrap: balance; display: none;
+  }
+  #fact b { display: block; margin-bottom: 8px; font-size: 34px; font-weight: 800; letter-spacing: .06em; color: #9A4B00; }
   #caption {
     position: absolute; left: 80px; top: 1170px; width: 820px; height: 280px; padding: 0 24px;
     display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
@@ -39,11 +46,13 @@
   }
   #caption span { display: inline-block; white-space: nowrap; }
   #end {
-    position: absolute; left: 80px; top: 640px; width: 820px;
+    position: absolute; left: 80px; top: 470px; width: 820px;
     opacity: 0; font-weight: 800; line-height: 1.02; letter-spacing: -.02em;
   }
-  #end .big { font-size: 128px; text-wrap: balance; }
-  #end .small { margin-top: 28px; font-size: 48px; font-weight: 500; letter-spacing: 0; color: #FF9F1C; }
+  #end .question { font-size: 112px; text-wrap: balance; margin-bottom: 64px; }
+  #end .question:empty { display: none; }
+  #end .big { font-size: 72px; letter-spacing: -.01em; color: #FF9F1C; text-wrap: balance; }
+  #end .small { margin-top: 16px; font-size: 48px; font-weight: 500; letter-spacing: 0; }
   #dim { position: absolute; inset: 0; background: #0A0F14; opacity: 0; }
 </style>
 </head>
@@ -55,8 +64,9 @@
   <div id="dim"></div>
   <div id="tag"></div>
   <div id="hook"></div>
+  <div id="fact"><b>TRUE FACT</b><span></span></div>
   <div id="caption"></div>
-  <div id="end"><div class="big"></div><div class="small"></div></div>
+  <div id="end"><div class="question"></div><div class="big"></div><div class="small"></div></div>
   <script src="scenes.js"></script>
   <script src="player.js"></script>
 </body>

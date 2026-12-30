@@ -46,7 +46,7 @@ LONDON = ZoneInfo("Europe/London")
 STATE_PATH = ROOT / "series_state.json"
 BRIEF_PATH = ROOT / "style_brief.json"
 STORIES_DIR = ROOT / "stories"
-EXAMPLE_STORY_PATH = STORIES_DIR / "the_eleventh_lamp.json"
+EXAMPLE_STORY_PATH = STORIES_DIR / "inside_the_beech.json"
 OUTPUT_DIR = ROOT / "output"
 
 WIDTH, HEIGHT = 1080, 1920
@@ -56,7 +56,9 @@ VOICES = ("bm_george", "bm_lewis")
 MIN_DURATION = 65.0
 TARGET_DURATION = (72.0, 80.0)
 SHOT_LENGTH = (2.5, 4.0)
-END_CARD_SECONDS = 2.8
+END_CARD_SECONDS = 3.8   # long enough to read the question
+HOOK_TIMES = (2.0, 4.6)  # the first on-screen hook gives way to the second, which then clears
+FACT_SECONDS = 5.5
 MIN_GAP = timedelta(hours=1, minutes=45)  # seven a day don't fit between morning and night any further apart
 JITTER_MINUTES = 7
 DAYS_AHEAD = 2      # finished episodes are kept for today and up to this many days after it
@@ -179,8 +181,12 @@ ARC_SCHEMA = object_schema({
 EPISODE_SCHEMA = object_schema({
     "title": text_field(40),
     "hook_text": text_field(48),
+    "hook_second": text_field(48),
     "summary": text_field(400),
     "caption": text_field(120),
+    "question": text_field(60),
+    "fact": text_field(100),
+    "fact_beat": {"type": "integer"},
     "beats": {
         "type": "array",
         "items": object_schema({
@@ -212,6 +218,9 @@ Episode rules:
 - {brief['pacing']['words_per_episode'][0]} to {brief['pacing']['words_per_episode'][1]} spoken words in 17 to 22 beats. One beat is one sentence of 3 to 17 words.
 - Beat 1 is the hook. It states the strangest concrete fact and opens mid-event.
 - hook_text is on-screen text for the first two seconds: at most {brief['hook']['max_words']} words, and not a copy of beat 1.
+- hook_second replaces hook_text on screen at two seconds: at most {brief['hook']['max_words']} words that raise the stakes or open a second question, without giving away the answer.
+- fact: one real, well-established fact that fits the sentence at beat number fact_beat (4 or later). At most 18 words. Only state what you are certain is true.
+- question: at most 10 words asking what the viewer thinks or would do. It is shown at the end. Never ask for comments, likes or follows.
 - A new clue about every 10 seconds. End on a new question, except in the final part, which answers everything and leaves one small unsettling detail.
 - Spell out years and times as they are spoken ("nineteen eighty-seven", "ten past midnight").
 
@@ -263,6 +272,26 @@ def validate_arc(arc):
         raise ValueError("unknown mood")
 
 
+EXTRAS = ("hook_second", "question", "fact", "fact_beat")
+
+
+def validate_extras(episode):
+    """The second hook, the closing question and the true fact. Parts made before 31 December 2026 have none."""
+    if not any(key in episode for key in EXTRAS):
+        return
+    if missing := [key for key in EXTRAS if key not in episode]:
+        raise ValueError(f"{missing[0]} is missing")
+    second, question, fact = (" ".join(episode[key].split()) for key in EXTRAS[:3])
+    if not 1 <= len(second.split()) <= 9 or second.lower() == episode["hook_text"].lower():
+        raise ValueError("hook_second must be 1 to 9 words and different from hook_text")
+    if not question.endswith("?") or not 2 <= len(question.split()) <= 10 or len(question) > 60:
+        raise ValueError("question must be 2 to 10 words, at most 60 characters, and end with a question mark")
+    if not 5 <= len(fact.split()) <= 18 or len(fact) > 100 or fact[-1] != ".":
+        raise ValueError("fact must be 5 to 18 words, at most 100 characters, and end with a full stop")
+    if type(episode["fact_beat"]) is not int or not 4 <= episode["fact_beat"] <= len(episode["beats"]) - 3:
+        raise ValueError("fact_beat must be a beat number from 4 to three before the last")
+
+
 def validate_episode(episode):
     beats = episode["beats"]
     words = sum(len(beat["text"].split()) for beat in beats)
@@ -272,6 +301,7 @@ def validate_episode(episode):
         raise ValueError(f"there are {len(beats)} beats; use 17 to 22")
     if not 1 <= len(episode["hook_text"].split()) <= 9:
         raise ValueError("hook_text must be 1 to 9 words")
+    validate_extras(episode)
     for number, beat in enumerate(beats, 1):
         length = len(beat["text"].split())
         if not 1 <= length <= 20:
@@ -545,6 +575,23 @@ def cut_points(sentences, duration):
     return cuts[::-1]
 
 
+def stack_hooks(episode, shots):
+    """Everything that opens a video: picture and sound on frame one, then two lines of on-screen text."""
+    shots[0]["sfx"] = "impact"
+    first, second = HOOK_TIMES
+    hooks = [{"text": episode["hook_text"], "start": 0.0, "end": first}]
+    if episode.get("hook_second"):
+        hooks.append({"text": episode["hook_second"], "start": first, "end": second})
+    return hooks
+
+
+def fact_card(episode, sentences):
+    if not episode.get("fact"):
+        return None
+    start = sentences[episode["fact_beat"] - 1]["start"]
+    return {"text": episode["fact"], "start": start, "end": min(start + FACT_SECONDS, sentences[-1]["end"])}
+
+
 def story_look(title):
     """Neighbouring stories get different lead characters, and a story keeps its own from part to part."""
     return next((story["order"] for story in library() if story["title"] == title), 0) % 4
@@ -722,9 +769,9 @@ SOUND_SOURCES = {
 }
 
 
-def sound_filters(shots, end_card_start):
+def sound_filters(shots, end_card_start, extra=()):
     events = [(shot["sfx"], shot["start"]) for shot in shots if shot["sfx"] != "none"]
-    events.append(("whoosh", end_card_start))
+    events += [("whoosh", end_card_start), *extra]
     parts, labels = [], []
     for i, (name, moment) in enumerate(events):
         lead = 0.3 if name == "whoosh" else 0.0  # a whoosh peaks on the cut
@@ -742,8 +789,8 @@ def loudness(path):
     return float(measured["input_i"]), float(measured["input_tp"])
 
 
-def mix_audio(voice_path, mood, shots, duration, end_card_start, work):
-    filters = music_filters(mood, duration) + sound_filters(shots, end_card_start) + [
+def mix_audio(voice_path, mood, shots, duration, end_card_start, work, extra=()):
+    filters = music_filters(mood, duration) + sound_filters(shots, end_card_start, extra) + [
         "[0:a]aresample=48000,highpass=f=70,acompressor=threshold=0.12:ratio=3:attack=8:release=140:makeup=2,"
         f"aformat=channel_layouts=stereo,apad,atrim=0:{duration:.3f},asplit=3[voice][key][voiceout]",
         "[music][key]sidechaincompress=threshold=0.025:ratio=9:attack=15:release=380,volume=-10dB,asplit=2[ducked][musicout]",
@@ -823,9 +870,11 @@ def part_label(arc, part):
 
 def post_caption(arc, part, episode):
     follow = "Follow for the next mystery." if part == arc["total_episodes"] else f"Follow for part {part + 1} tomorrow."
+    question = f" {episode['question']}" if episode.get("question") else ""
+    fact = f"Original fiction, with one true fact: {episode['fact']}" if episode.get("fact") else "Original fiction."
     return (
-        f"{episode['caption']} {part_label(arc, part)}. {follow} "
-        "Original fiction.\n"
+        f"{episode['caption']}{question} {part_label(arc, part)}. {follow}\n"
+        f"{fact}\n"
         "#mystery #storytime #fiction #animatedstory #uktiktok"
     )
 
@@ -871,24 +920,27 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
         sentences, duration, speed = record_voice(episode["beats"], arc["voice"], voice_path)
         shots = build_shots(episode["beats"], sentences, duration, seed=state["arcs_started"] * 10 + part, look=story_look(arc["title"]))
         end_card_start = sentences[-1]["end"] + 0.35
+        hooks, fact = stack_hooks(episode, shots), fact_card(episode, sentences)
+        sounds = [("whoosh", hook["start"]) for hook in hooks[1:]] + ([("ping", fact["start"])] if fact else [])
         data = {
             "arc_title": arc["title"],
             "part": part,
             "total_parts": arc["total_episodes"],
             "mood": arc["mood"],
             "duration": duration,
-            "hook_text": episode["hook_text"],
-            "hook_end": 2.0,
+            "hooks": hooks,
+            "fact": fact,
             "shots": shots,
             "groups": caption_groups(sentences),
             "end_card": {
                 "start": end_card_start,
+                "question": episode.get("question", ""),
                 "big": "New mystery tomorrow" if last else f"Part {part + 1} tomorrow",
                 "small": f"Follow @{posting.handle(channel) if channel else posting.DEFAULT_HANDLE}",
             },
         }
         frames = render_frames(data, fps, work)
-        audio = mix_audio(voice_path, arc["mood"], shots, duration, end_card_start, work)
+        audio = mix_audio(voice_path, arc["mood"], shots, duration, end_card_start, work, sounds)
         encode_video(frames, audio, fps, duration, video)
         actual = check_video(video, fps)
 

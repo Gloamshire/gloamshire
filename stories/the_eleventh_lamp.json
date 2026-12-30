@@ -88,8 +88,12 @@
     {
       "title": "All accounted for",
       "hook_text": "She died. The letters kept coming.",
+      "hook_second": "Someone kept posting them for 6 years.",
       "summary": "Tom forged Ruth's letters so his brother would keep coming home. Daniel is Nell's father. Nell meets him on the steps and signs off eleven lamps. Then the new keeper counts twelve.",
       "caption": "For six years, a dead woman has been writing love letters.",
+      "question": "Would you have told Daniel the truth?",
+      "fact": "Spring tides have nothing to do with spring. They come about twice a month.",
+      "fact_beat": 6,
       "beats": [
         {"text": "For six years, a dead woman has been writing love letters.", "scene": "clue", "object": "letter", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Nell put the envelope down in front of Tom Hale, and waited.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},

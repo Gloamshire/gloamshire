@@ -62,8 +62,12 @@
     {
       "title": "One pound a year",
       "hook_text": "This harbour costs one pound. And Mary.",
+      "hook_second": "Mary died in 1953. She still attends.",
       "summary": "The 1952 lease gives the village its harbour for a pound a year, as long as Mary Quill stands on the quay at noon every ninth of August. She died that winter, and the village has been playing her ever since. Now the estate knows, and it wants to meet her.",
       "caption": "A dead woman holds the lease on this harbour. She has to turn up.",
+      "question": "Is it cheating if nobody ever asked?",
+      "fact": "Some English leases really do charge a rent of one peppercorn a year.",
+      "fact_beat": 4,
       "beats": [
         {"text": "This harbour belongs to a dead woman, for as long as she keeps turning up.", "scene": "harbour", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
         {"text": "Jean Astley, the harbourmaster, unlocked the safe and showed Owen the lease.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "whoosh"},
@@ -89,8 +93,12 @@
     {
       "title": "Which Mary",
       "hook_text": "Wanted: one woman, aged 154.",
+      "hook_second": "Or they lose the whole harbour.",
       "summary": "The lease never says which Mary Quill. A year later the estate's lawyers ask for her on the quay, and sixty-three people have changed their names. The harbour is safe. Then the museum is given a photograph from 1911 of the same coat, with a button missing that was only lost in 1968.",
       "caption": "They had one year to find a woman aged 154.",
+      "question": "So who is the woman in 1911?",
+      "fact": "In the UK, adults can change their name with a deed poll they write themselves.",
+      "fact_beat": 8,
       "beats": [
         {"text": "This village had one year to find a woman aged a hundred and fifty-four.", "scene": "street", "object": "none", "label": "", "figures": 3, "camera": "pan_right", "sfx": "impact"},
         {"text": "Owen Tarr read the lease until he could say it in his sleep.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
