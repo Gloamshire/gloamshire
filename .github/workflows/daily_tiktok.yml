@@ -67,11 +67,12 @@ jobs:
           node --check renderer/scenes.js
           node --check renderer/player.js
 
-      - name: Check the requests against Buffer's schema
+      - name: Check the stories and Buffer's schema
         if: inputs.check_posting == true
         run: |
           pip install -q "graphql-core>=3.2,<3.3"
           python tests/check_buffer_schema.py
+          python tests/check_stories.py
 
       # A failure here is reported at the end, so today's episode is still made.
       - name: Check the TikTok connection and yesterday's post
