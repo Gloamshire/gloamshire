@@ -1,0 +1,67 @@
+name: Add new stories
+
+# The scheduled story writer pushes to a claude/ branch. This moves its new story files to main,
+# and nothing else: a branch that touches any other file, or fails a check, is refused.
+on:
+  push:
+    branches: ["claude/**"]
+
+concurrency:
+  group: add-stories
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Take only new story files from the branch
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          git fetch -q origin "$COMMIT"
+          base=$(git merge-base HEAD "$COMMIT")
+          git diff --no-renames --name-status "$base" "$COMMIT" > "$RUNNER_TEMP/changes"
+          cat "$RUNNER_TEMP/changes"
+          if grep -vqE '^A[[:space:]]stories/[a-z0-9_]+\.json$' "$RUNNER_TEMP/changes"; then
+            echo "::error::Refused: the branch changes something other than new story files."
+            exit 1
+          fi
+          if [ "$(wc -l < "$RUNNER_TEMP/changes")" -gt 3 ]; then
+            echo "::error::Refused: more than three stories at once."
+            exit 1
+          fi
+          cut -f2 "$RUNNER_TEMP/changes" | while read -r file; do
+            mode=$(git ls-tree "$COMMIT" -- "$file" | cut -d' ' -f1)
+            if [ "$mode" != "100644" ]; then echo "::error::Refused: $file is not a plain file."; exit 1; fi
+            if [ -e "$file" ] && ! git diff --quiet HEAD "$COMMIT" -- "$file"; then
+              echo "::error::Refused: $file already exists and is different."; exit 1
+            fi
+            git checkout -q "$COMMIT" -- "$file"
+          done
+
+      # These are main's checks, not the branch's.
+      - name: Check the stories
+        run: python tests/check_stories.py
+
+      - name: Add them to main
+        run: |
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Add new stories"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          git show --stat --format=%s HEAD

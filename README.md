@@ -26,6 +26,10 @@ Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached t
 
 The first live episode is Part 1 of the first story in `stories/` that hasn't been posted. To stop posting, delete the secret. If a post fails, the next day's run fails too and GitHub emails the repository owner.
 
+## New stories
+
+A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 4 episodes are left, the daily run fails so that GitHub emails the owner.
+
 ## Settings
 
 In **Settings > Secrets and variables > Actions**:

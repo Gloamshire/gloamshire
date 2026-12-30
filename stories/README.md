@@ -1,0 +1,57 @@
+# Writing Gloamshire stories
+
+Each `.json` file here is one story. The pipeline posts one episode a day, in `order`, and never reuses a story.
+
+## The channel
+
+Short serialised mysteries set in an invented British county, narrated over simple layered animation.
+
+- **Voice:** a dry, calm British narrator. Short declarative sentences. British spelling. Concrete objects, numbers and places. Trust the listener. No rhetorical build-up and no "little did she know". Dry humour is welcome.
+- **Shape:** one ordinary professional (so far an auditor, a proofreader, a postwoman and a museum volunteer) meets one impossible fact, follows it by checking things, and finds a human reason for it.
+- **Solution:** rational, and fairly clued before it is revealed. Decide the whole solution before writing Part 1.
+- **Ending:** the last part answers everything, then leaves one small unsettling detail.
+
+## Hard rules
+
+These posts go out without a person reading them first.
+
+- Everything is invented: people, villages, companies, events. No real people, real cases, real missing persons, real brands, real addresses or real small places. No news or politics.
+- Suitable for ages 13 and up: no gore, abuse, self-harm, sexual content, hate or slurs, drugs, or weapons used on anyone. No instructions for anything dangerous or illegal.
+- Nobody's nationality, ethnicity, religion, disability or illness is the twist or the threat.
+- Original work: no borrowed plots, characters, titles or lines, and no song lyrics or quotations.
+- No links, @names, hashtags, prices, giveaways, or requests to like, follow or comment.
+
+## Variety
+
+Read every story already here first. A new one needs a different profession, place, central object and *mechanism*. Used so far: a faked drowning, a secret escape route, a countdown that is a measurement, and a role passed from person to person. Vary the final image too: "there was one more than there should be" has been used.
+
+## File format
+
+Copy the layout of [number_nine.json](number_nine.json). The file name is the title in lower case with underscores.
+
+- `slot` is 1 and `order` is one more than the highest `order` here.
+- `title`: at most 32 characters. `mood`: `dark`, `tense` or `curious`; vary it.
+- `premise`: one or two sentences. It appears on the public dashboard, so it must not give away the solution.
+- `episodes`: 4 parts. Each has `title`, `hook_text`, `summary`, `caption` and `beats`.
+- `hook_text`: on-screen words for the first two seconds, at most 9 words, different from beat 1.
+- `caption`: one or two sentences that don't spoil the part. The pipeline adds the part number, the AI notice and the hashtags.
+
+### Beats
+
+18 to 20 a part, 195 to 215 words in total. One beat is one sentence of 3 to 17 words.
+
+- Beat 1 states the strangest concrete fact. Give a new clue about every 10 seconds. Parts 1 to 3 end on a new question.
+- Write years and times as spoken in `text` ("nineteen eighty-seven", "ten past midnight"). Use digits in `label` and `hook_text`.
+- `scene`: `harbour` (wall with lamps), `sea` (boat and distant lamp), `street`, `room` (window and desk), `corridor` (door opening), `map` (route being drawn), `clue` (close-up of `object`), `board` (pinned evidence), `figure` (silhouettes in an archway), `clock`, `woods`, `station` (`label` is the sign), `document` (page with `label` highlighted).
+- `object`: `key`, `letter`, `photograph`, `watch`, `lantern`, `ticket`, `book`, `phone` or `box` for `clue`; otherwise `none`.
+- `label`: capitals, at most 14 characters, or empty. For `clock` it must be a time such as `00:10`.
+- `figures`: 0 to 3 people in shot.
+- `camera`: `push_in`, `pull_out`, `pan_left`, `pan_right`, `tilt_up` or `tilt_down`.
+- `sfx`: `none`, `impact`, `whoosh` or `ping`. Use `impact` at most five times a part, for reveals.
+- Choose a scene that shows what the sentence says, and change it from beat to beat.
+
+## Before finishing
+
+1. Run `python tests/check_stories.py`.
+2. Reread all four parts in one go. Check that names, dates, ages, sums and who-knew-what agree, that no clue contradicts the solution, and that each part makes sense to someone who missed the last one.
+3. Check the hard rules line by line.

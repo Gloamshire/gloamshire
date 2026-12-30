@@ -202,6 +202,10 @@ jobs:
           echo "::error::TikTok posting needs attention. The reason is in the step 'Check the TikTok connection and yesterday's post'."
           exit 1
 
+      - name: Warn when stories are running out
+        if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'false'
+        run: python tests/check_stories.py --at-least 4
+
   pages:
     needs: build
     if: always() && needs.build.result != 'cancelled'
