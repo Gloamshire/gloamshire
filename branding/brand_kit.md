@@ -61,7 +61,7 @@ The table is for the logo, text and dashboard. Video scenes are lit like dusk, w
 | Tense | `#3A1747` to `#F0804A`, plum to sunset | `#7A3350` |
 | Curious | `#0E4450` to `#A8D8A8`, sea green | `#1F6F6A` |
 
-People wear coloured coats: yellow for the lead, then blue and purple. No large area of a video is near black.
+People wear coloured coats: yellow, purple, cream or blue, with a different lead colour for neighbouring stories. Red is kept for a red coat in the story. No large area of a video is near black.
 
 Sodium is the colour of the old orange street lamps. Use it for one thing per frame: the light source, or the word being spoken.
 

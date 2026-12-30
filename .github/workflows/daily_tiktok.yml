@@ -2,7 +2,7 @@ name: Daily TikTok episode
 
 on:
   schedule:
-    - cron: "55 5 * * *"
+    - cron: "50 7 * * *"
     # Seven a day don't fit in Buffer's queue two days ahead, so it is topped up as posts go out.
     - cron: "50 14 * * *"
     - cron: "50 22 * * *"

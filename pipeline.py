@@ -545,7 +545,14 @@ def cut_points(sentences, duration):
     return cuts[::-1]
 
 
-def build_shots(beats, sentences, duration, seed):
+def story_look(title):
+    """Neighbouring stories get different lead characters, and a story keeps its own from part to part."""
+    return next((story["order"] for story in library() if story["title"] == title), 0) % 4
+
+
+def build_shots(beats, sentences, duration, seed, look=0):
+    """One picture every 2.5 to 4 seconds. `look` picks the coat of the story's lead character."""
+    red_coat_story = any("red coat" in beat["text"].lower() for beat in beats)
     cuts = cut_points(sentences, duration)
     shots, previous, variant = [], None, 0
     for number, (start, end) in enumerate(zip(cuts, cuts[1:])):
@@ -564,6 +571,8 @@ def build_shots(beats, sentences, duration, seed):
             "object": beat["object"],
             "label": beat["label"].upper(),
             "figures": beat["figures"],
+            "look": look,
+            "red_coat": red_coat_story and bool(re.search(r"\bcoat\b", beat["text"], re.I)),
             "camera": "pull_out" if variant % 2 and beat["camera"] == "push_in" else beat["camera"],
             "sfx": beat["sfx"] if variant == 0 and on_the_beat else "none",
             "variant": variant,
@@ -860,7 +869,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
         work = Path(folder)
         voice_path = work / "voice.wav"
         sentences, duration, speed = record_voice(episode["beats"], arc["voice"], voice_path)
-        shots = build_shots(episode["beats"], sentences, duration, seed=state["arcs_started"] * 10 + part)
+        shots = build_shots(episode["beats"], sentences, duration, seed=state["arcs_started"] * 10 + part, look=story_look(arc["title"]))
         end_card_start = sentences[-1]["end"] + 0.35
         data = {
             "arc_title": arc["title"],

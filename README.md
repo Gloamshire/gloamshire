@@ -6,7 +6,7 @@ The stories are original fiction. Scripts, narration and animation are made with
 
 ## What runs each day
 
-At 05:55 UTC, and again at 14:50 and 22:50 to top up the queue as posts go out, `.github/workflows/daily_tiktok.yml`:
+At 07:50 UTC, and again at 14:50 and 22:50 to top up the queue as posts go out, `.github/workflows/daily_tiktok.yml`:
 
 1. exports the brand SVGs to PNG (`export_branding.py`)
 2. refreshes the style brief (`research_trends.py`)

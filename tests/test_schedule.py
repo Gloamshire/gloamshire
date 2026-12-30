@@ -73,6 +73,15 @@ def main():
     assert {(slot, moment.day) for slot, moment in jobs} == {(5, 31), (6, 31)}, jobs
     assert spaced([moment for _, moment in jobs] + [datetime.fromisoformat(item["publish_at"]) for item in queue])
 
+    # The narrator's red coat is red, everybody else's isn't, and the lead looks the same in every part.
+    for title, red in (("The Red Coat", 1), ("The Eleventh Lamp", 0)):
+        story = next(item for item in pipeline.library() if item["title"] == title)
+        beats = story["episodes"][2]["beats"]
+        sentences = [{"index": i, "start": i * 3.5, "end": i * 3.5 + 3.2, "words": [{"start": i * 3.5}]} for i in range(len(beats))]
+        shots = pipeline.build_shots(beats, sentences, len(beats) * 3.5 + 3, 1, pipeline.story_look(title))
+        assert any(shot["red_coat"] for shot in shots) == bool(red) and len({shot["look"] for shot in shots}) == 1, title
+    assert pipeline.story_look("The Red Coat") == 0, "parts 1 and 2 were made with a yellow lead"
+
     caption = pipeline.post_caption({"title": "The Test", "total_episodes": 4}, 1, {"caption": "A caption."})
     assert "The Test, part 1 of 4." in caption and " AI" not in caption, caption
 
