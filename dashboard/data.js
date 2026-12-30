@@ -1,24 +1,24 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T20:35:58+00:00",
+ "generated_at": "2026-12-30T20:54:31+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T19:53:40+00:00",
+  "last_run": "2026-12-30T20:54:30+00:00",
   "next_publish": [
-   "2026-12-30T20:47:00+00:00",
    "2026-12-30T22:32:00+00:00",
    "2026-12-31T06:38:00+00:00",
    "2026-12-31T13:51:00+00:00",
    "2026-12-31T18:54:00+00:00",
+   "2026-12-31T20:39:00+00:00",
    "2026-12-31T22:24:00+00:00",
    "2027-01-01T07:33:00+00:00",
    "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00"
   ],
-  "daily_slots": 7,
+  "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 29,
+  "episodes_ready": 31,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -31,11 +31,11 @@ window.DASHBOARD_DATA = {
   "completion_rate": null,
   "average_watched": null,
   "top_arc": null,
-  "videos_posted": 1,
+  "videos_posted": 2,
   "average_views": 0,
   "daily_views": [],
   "last_reading": "2026-12-30",
-  "episodes_made": 13,
+  "episodes_made": 14,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -132,24 +132,39 @@ window.DASHBOARD_DATA = {
     "premise": "In the driest summer for sixty years, every reservoir in the county is falling except one. Water engineer Ros Kettley finds out who is filling it at night.",
     "mood": "dark",
     "voice": "bm_lewis",
-    "next_episode": 2,
+    "next_episode": 3,
     "total_episodes": 4
    }
   },
   {
    "slot": 6,
    "series": "Lantern Hill",
-   "status": "active",
+   "status": "paused",
    "arc": null
   },
   {
    "slot": 7,
    "series": "The Lower Reach",
-   "status": "active",
+   "status": "paused",
    "arc": null
   }
  ],
  "episodes": [
+  {
+   "episode": "The Dry Summer, part 1 of 4",
+   "arc": "The Dry Summer",
+   "part": 1,
+   "total_parts": 4,
+   "mood": "dark",
+   "posted_at": "2026-12-30T20:48:44.105Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.01,
+   "updated_at": "2026-12-30T19:53:40.445Z"
+  },
   {
    "episode": "The Eleventh Lamp, part 1 of 4",
    "arc": "The Eleventh Lamp",
@@ -167,6 +182,20 @@ window.DASHBOARD_DATA = {
   }
  ],
  "recent": [
+  {
+   "slot": 5,
+   "series": "The Salt Road",
+   "arc_title": "The Dry Summer",
+   "arc_source": "builtin",
+   "part": 2,
+   "total_parts": 4,
+   "title": "High Tarn",
+   "voice": "bm_lewis",
+   "mood": "dark",
+   "duration": 73.57,
+   "publish_at": "2026-12-31T20:39:00+00:00",
+   "live": true
+  },
   {
    "slot": 5,
    "series": "The Salt Road",
@@ -236,25 +265,11 @@ window.DASHBOARD_DATA = {
    "duration": 73.45,
    "publish_at": "2027-01-01T17:30:00+00:00",
    "live": true
-  },
-  {
-   "slot": 2,
-   "series": "The Night Line",
-   "arc_title": "The Wrong Tide",
-   "arc_source": "builtin",
-   "part": 3,
-   "total_parts": 4,
-   "title": "The far side",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 75.08,
-   "publish_at": "2027-01-01T13:50:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "fallback",
-  "generated_at": "2026-12-30T19:51:04+00:00",
+  "generated_at": "2026-12-30T20:51:18+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics."

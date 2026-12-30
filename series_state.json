@@ -126,9 +126,10 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 2,
+        "next_episode": 3,
         "summaries": [
-          "Every reservoir in the county is falling except Elver Water. Ros Kettley finds no rain and no river feeding it, then hears water running in a channel that was shut in 1968."
+          "Every reservoir in the county is falling except Elver Water. Ros Kettley finds no rain and no river feeding it, then hears water running in a channel that was shut in 1968.",
+          "Ros follows the channel to High Tarn and finds a freshly greased sluice wheel. One old key was never returned: it belongs to Walter Binns, who was in charge of moving the village graves."
         ],
         "started_at": "2026-12-30T19:51:04+00:00"
       }
@@ -136,13 +137,13 @@
     {
       "slot": 6,
       "series": "Lantern Hill",
-      "status": "active",
+      "status": "paused",
       "arc": null
     },
     {
       "slot": 7,
       "series": "The Lower Reach",
-      "status": "active",
+      "status": "paused",
       "arc": null
     }
   ],
@@ -327,6 +328,20 @@
       "mood": "dark",
       "duration": 73.01,
       "publish_at": "2026-12-30T20:47:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 5,
+      "series": "The Salt Road",
+      "arc_title": "The Dry Summer",
+      "arc_source": "builtin",
+      "part": 2,
+      "total_parts": 4,
+      "title": "High Tarn",
+      "voice": "bm_lewis",
+      "mood": "dark",
+      "duration": 73.57,
+      "publish_at": "2026-12-31T20:39:00+00:00",
       "live": true
     }
   ]
