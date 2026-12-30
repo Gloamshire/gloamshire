@@ -20,10 +20,11 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 3,
+        "next_episode": 4,
         "summaries": [
           "Nell Prior counts ten lamps by day and eleven after midnight, the last one far out at sea. The 1987 order for it was signed by her own mother, who said she had never been to Skerrow.",
-          "The harbour log shows the Linnet, lost in 1987 with Daniel Hale aboard, docking on every spring tide. The eleventh lamp marks the only safe channel. Tonight's entry is already written, and the ink is wet."
+          "The harbour log shows the Linnet, lost in 1987 with Daniel Hale aboard, docking on every spring tide. The eleventh lamp marks the only safe channel. Tonight's entry is already written, and the ink is wet.",
+          "Nell watches Daniel Hale row in alive, leave money and collect a letter. Tom admits they faked the drowning. The next letter is in her mother's handwriting, two days old, and Ruth has been dead for six years."
         ],
         "started_at": "2026-12-30T00:32:41+00:00"
       }
@@ -46,10 +47,11 @@
         ],
         "live": true,
         "voice": "bm_george",
-        "next_episode": 3,
+        "next_episode": 4,
         "summaries": [
           "Asha Venn finds one deliberately wrong line in the Marrow Sands tide table, repeated every year since 1961 and paid for by post. She corrects next year's edition, then goes to the beach on the day and sees lanterns walking out across the sand.",
-          "Nobody in Marrow Sands admits to the walk. Asha finds twelve sets of returning footprints and a register in the chapel: one name for every year since 1961, sixty-odd people, none ever reported missing. One of them turns up alive, running a bakery."
+          "Nobody in Marrow Sands admits to the walk. Asha finds twelve sets of returning footprints and a register in the chapel: one name for every year since 1961, sixty-odd people, none ever reported missing. One of them turns up alive, running a bakery.",
+          "The baker explains: once a year the sands can be crossed to an old railway halt, and the village walks one person who needs to vanish to safety. The wrong tide keeps strangers off the beach. Asha realises she has corrected next year's line."
         ],
         "started_at": "2026-12-30T16:54:15+00:00"
       }
@@ -72,9 +74,10 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 2,
+        "next_episode": 3,
         "summaries": [
-          "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early."
+          "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early.",
+          "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over."
         ],
         "started_at": "2026-12-30T17:01:56+00:00"
       }
@@ -177,6 +180,48 @@
       "mood": "tense",
       "duration": 73.7,
       "publish_at": "2026-12-31T22:24:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 2,
+      "series": "The Night Line",
+      "arc_title": "The Wrong Tide",
+      "arc_source": "builtin",
+      "part": 3,
+      "total_parts": 4,
+      "title": "The far side",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 75.08,
+      "publish_at": "2027-01-01T13:50:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 1,
+      "series": "The Gloam Coast",
+      "arc_title": "The Eleventh Lamp",
+      "arc_source": "builtin",
+      "part": 3,
+      "total_parts": 4,
+      "title": "The drowned man",
+      "voice": "bm_lewis",
+      "mood": "dark",
+      "duration": 73.45,
+      "publish_at": "2027-01-01T17:30:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 3,
+      "series": "Harrow Wood",
+      "arc_title": "Number Nine",
+      "arc_source": "builtin",
+      "part": 2,
+      "total_parts": 4,
+      "title": "Nineteen feet",
+      "voice": "bm_lewis",
+      "mood": "tense",
+      "duration": 74.37,
+      "publish_at": "2027-01-01T21:19:00+00:00",
       "live": true
     }
   ]
