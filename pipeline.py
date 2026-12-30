@@ -4,8 +4,11 @@ Runs on GitHub Actions. Settings (environment variables):
   DAILY_SLOTS           1 to 3 episodes a day, one per series slot (default 1)
   VIDEO_FPS             24 to 60 (default 30)
   ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
-  SCHEDULER_UPLOAD_URL  https endpoint that receives finished videos; unset = dry run
+  BUFFER_API_KEY        posts to TikTok through Buffer (see posting.py)
+  SCHEDULER_UPLOAD_URL  instead of Buffer: an https endpoint that receives finished videos
   SCHEDULER_API_KEY     optional bearer token for that endpoint
+
+With neither BUFFER_API_KEY nor SCHEDULER_UPLOAD_URL set, the run is a test and nothing is posted.
 """
 
 import base64
@@ -24,6 +27,7 @@ from multiprocessing import get_context
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import posting
 from common import (
     METRICS_PATH,
     ROOT,
@@ -267,11 +271,11 @@ def unused_stories(slot_number, state, live_only=False):
     return [story for story in library(slot_number) if story["title"] not in used]
 
 
-def episodes_ready(slot, state):
+def episodes_ready(slot, state, live):
     """How many saved episodes are left before a slot runs out of new material."""
     arc = slot["arc"]
     current = arc["total_episodes"] - arc["next_episode"] + 1 if arc else 0
-    waiting = [s for s in unused_stories(slot["slot"], state) if not arc or s["title"] != arc["title"]]
+    waiting = [s for s in unused_stories(slot["slot"], state, live_only=live) if not arc or s["title"] != arc["title"]]
     return max(0, current) + sum(len(story["episodes"]) for story in waiting)
 
 
@@ -317,9 +321,9 @@ def ensure_arc(slot, series, state, brief, live):
     if unfinished and (arc["live"] or not live):
         return arc
 
-    fresh = unused_stories(slot["slot"], state)
-    # Stories that only ever ran as tests can still be posted for real.
-    replay = unused_stories(slot["slot"], state, live_only=True) if live else library(slot["slot"])
+    # Stories that only ever ran as tests still count as unused once posting is on.
+    fresh = unused_stories(slot["slot"], state, live_only=live)
+    replay = [] if live else library(slot["slot"])
     if fresh:
         arc = builtin_arc(fresh[0], live)
     elif os.environ.get("ANTHROPIC_API_KEY"):
@@ -743,7 +747,7 @@ def encode_video(frame_files, audio_path, fps, duration, target):
         "-vf", "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
         "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "6M", "-bufsize", "12M",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-        "-c:a", "aac", "-b:a", "192k", "-t", f"{duration:.3f}", "-movflags", "+faststart", str(target),
+        "-c:a", "aac", "-b:a", "128k", "-t", f"{duration:.3f}", "-movflags", "+faststart", str(target),
     ]
     process = subprocess.Popen(command, stdin=subprocess.PIPE)
     for path in frame_files:
@@ -780,9 +784,13 @@ def check_video(path, fps):
 
 # ---------------------------------------------------------------- publish
 
+def part_label(arc, part):
+    return f"{arc['title']}, part {part} of {arc['total_episodes']}"
+
+
 def post_caption(arc, part, episode):
     return (
-        f"{episode['caption']} {arc['title']}, part {part} of {arc['total_episodes']}. "
+        f"{episode['caption']} {part_label(arc, part)}. "
         "Original fiction. Animation and voice made with AI.\n"
         "#mystery #storytime #fiction #animatedstory #uktiktok"
     )
@@ -812,7 +820,7 @@ def upload(video, caption, publish_at, arc, part, series):
         raise RuntimeError(f"The scheduler replied with HTTP {reply.status_code}")
 
 
-def make_episode(slot, series, state, brief, publish_at, live, fps):
+def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
     arc = ensure_arc(slot, series, state, brief, live)
     part = arc["next_episode"]
     episode = write_episode(arc, series, brief)
@@ -842,7 +850,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps):
             "end_card": {
                 "start": end_card_start,
                 "big": "New mystery tomorrow" if last else f"Part {part + 1} tomorrow",
-                "small": "Follow @gloamshire",
+                "small": f"Follow @{posting.handle(channel) if channel else posting.DEFAULT_HANDLE}",
             },
         }
         frames = render_frames(data, fps, work)
@@ -865,8 +873,11 @@ def make_episode(slot, series, state, brief, publish_at, live, fps):
     })
     run_ffmpeg(["-i", str(video), "-vf", "fps=1/3,scale=270:-1,tile=7x4", "-frames:v", "1", "-q:v", "3", str(video.with_suffix(".preview.jpg"))])
 
-    if live:
+    if channel:
+        posting.schedule(channel, video, caption, publish_at, part_label(arc, part))
+    elif live:
         upload(video, caption, publish_at, arc, part, series)
+    if live:
         print(f"Scheduled for {publish_at:%a %d %b %H:%M} London time")
     else:
         print(f"Dry run: would publish {publish_at:%a %d %b %H:%M} London time")
@@ -895,7 +906,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps):
 def main():
     slots_wanted = env_int("DAILY_SLOTS", 1, 1, 3)
     fps = env_int("VIDEO_FPS", 30, 24, 60)
-    live = bool(os.environ.get("SCHEDULER_UPLOAD_URL"))
+    live = posting.enabled() or bool(os.environ.get("SCHEDULER_UPLOAD_URL"))
     brief = read_json(BRIEF_PATH, None)
     if brief is None:
         raise RuntimeError("style_brief.json is missing; run research_trends.py first")
@@ -909,10 +920,21 @@ def main():
     taken = {item["publish_at"][:10] for item in state["history"] if item["live"]}
     times = next_publish_times(now, slots_wanted, brief["posting_windows"], taken)
 
+    channel = None
+    if posting.enabled():
+        try:
+            channel = posting.connect()
+        except posting.PostingError as error:  # no point making a video that can't be posted
+            log_error("posting", error)
+            metrics = load_metrics()
+            metrics["pipeline"].update(status="error", mode="live", next_publish=[], last_run=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            write_json(METRICS_PATH, metrics)
+            return 1
+
     failed = False
     for slot, series, publish_at in zip(state["slots"], SERIES, times):
         try:
-            make_episode(slot, series, state, brief, publish_at, live, fps)
+            make_episode(slot, series, state, brief, publish_at, live, fps, channel)
         except Exception as error:  # one slot failing must not stop the others
             failed = True
             log_error(f"pipeline slot {slot['slot']}", f"{type(error).__name__}: {error}")
@@ -926,7 +948,7 @@ def main():
         "next_publish": [moment.isoformat() for moment in times],
         "daily_slots": slots_wanted,
         "fps": fps,
-        "episodes_ready": sum(episodes_ready(slot, state) for slot in state["slots"] if slot["status"] == "active"),
+        "episodes_ready": sum(episodes_ready(slot, state, live) for slot in state["slots"] if slot["status"] == "active"),
         "voice": active[0]["voice"] if active else None,
         "mood": active[0]["mood"] if active else None,
     }

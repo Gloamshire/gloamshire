@@ -13,7 +13,18 @@ At 05:55 UTC, `.github/workflows/daily_tiktok.yml`:
 3. writes, voices, animates, mixes and schedules the episode (`pipeline.py`)
 4. rebuilds the dashboard (`update_metrics.py`) and publishes it to GitHub Pages
 
-Without a scheduler, the run is a test: the finished MP4 is attached to the run for 3 days and nothing is posted.
+Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached to the run for 3 days and nothing is posted.
+
+## Automatic posting
+
+`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts and this uses one a day.
+
+1. Connect the TikTok account to Buffer.
+2. In Buffer, open **Settings > API** and create a key with every permission ticked.
+3. Save it here as the repository secret `BUFFER_API_KEY`.
+4. Run the workflow with "Only check the TikTok connection" ticked.
+
+The first live episode is Part 1 of the first story in `stories/` that hasn't been posted. To stop posting, delete the secret. If a post fails, the next day's run fails too and GitHub emails the repository owner.
 
 ## Settings
 
@@ -22,12 +33,14 @@ In **Settings > Secrets and variables > Actions**:
 | Name | Type | What it does |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Secret | Optional and paid. Writes new stories once `stories/` runs out, and researches trends. Without it, everything is free. |
-| `SCHEDULER_UPLOAD_URL` | Secret | https address that receives finished videos. Setting it turns posting on. |
+| `BUFFER_API_KEY` | Secret | Turns on posting to TikTok through Buffer. |
+| `TIKTOK_CHANNEL` | Variable | TikTok username. Only needed when Buffer has more than one TikTok channel. |
+| `SCHEDULER_UPLOAD_URL` | Secret | Instead of Buffer: an https address that receives finished videos. |
 | `SCHEDULER_API_KEY` | Secret | Optional bearer token for that address. |
 | `DAILY_SLOTS` | Variable | Episodes a day, 1 to 3. Default 1. |
 | `VIDEO_FPS` | Variable | 24 to 60. Default 30. |
 
-The scheduler receives a multipart form: `video`, `caption`, `publish_at`, `timezone`, `is_aigc=true`, `playlist` and `idempotency_key`. Most scheduling apps need a small adapter to accept this.
+That address receives a multipart form: `video`, `caption`, `publish_at`, `timezone`, `is_aigc=true`, `playlist` and `idempotency_key`. Most scheduling apps need a small adapter to accept this.
 
 ## Entering your TikTok figures
 

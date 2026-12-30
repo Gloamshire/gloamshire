@@ -183,7 +183,7 @@
   /* ---- status ---- */
   $("mode").textContent = live ? "Live" : "Test mode";
   $("mode-note").textContent = live
-    ? "Finished episodes go to your scheduler."
+    ? "Finished episodes are scheduled to post on TikTok."
     : "Episodes are made and saved on GitHub. Nothing is posted.";
 
   const ahead = (pipeline.next_publish || []).map((t) => new Date(t)).filter((t) => t > new Date());

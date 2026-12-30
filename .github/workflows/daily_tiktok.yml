@@ -9,6 +9,10 @@ on:
         description: "Only save the figures below (no new video)"
         type: boolean
         default: false
+      check_posting:
+        description: "Only check the TikTok connection (no new video)"
+        type: boolean
+        default: false
       followers:
         description: "Followers"
       lifetime_views:
@@ -41,7 +45,7 @@ jobs:
     permissions:
       contents: write
     env:
-      MAKE_VIDEO: ${{ inputs.stats_only != true }}
+      MAKE_VIDEO: ${{ inputs.stats_only != true && inputs.check_posting != true }}
       DAILY_SLOTS: ${{ vars.DAILY_SLOTS || '1' }}
       VIDEO_FPS: ${{ vars.VIDEO_FPS || '30' }}
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
@@ -57,10 +61,26 @@ jobs:
 
       - name: Check the code
         run: |
-          python -m py_compile common.py export_branding.py research_trends.py pipeline.py update_metrics.py
+          python -m py_compile common.py export_branding.py research_trends.py posting.py pipeline.py update_metrics.py
           python common.py
+          python tests/test_posting.py
           node --check renderer/scenes.js
           node --check renderer/player.js
+
+      - name: Check the requests against Buffer's schema
+        if: inputs.check_posting == true
+        run: |
+          pip install -q "graphql-core>=3.2,<3.3"
+          python tests/check_buffer_schema.py
+
+      # A failure here is reported at the end, so today's episode is still made.
+      - name: Check the TikTok connection and yesterday's post
+        id: tiktok
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
+        run: python posting.py
 
       - name: Install ffmpeg, espeak-ng and the brand font
         if: env.MAKE_VIDEO == 'true'
@@ -106,6 +126,8 @@ jobs:
         if: env.MAKE_VIDEO == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
           SCHEDULER_UPLOAD_URL: ${{ secrets.SCHEDULER_UPLOAD_URL }}
           SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
         run: python pipeline.py
@@ -128,12 +150,13 @@ jobs:
         id: posting
         if: always()
         env:
-          SCHEDULER_UPLOAD_URL: ${{ secrets.SCHEDULER_UPLOAD_URL }}
+          POSTING_ON: ${{ secrets.BUFFER_API_KEY != '' || secrets.SCHEDULER_UPLOAD_URL != '' }}
         run: |
-          if [ -z "$SCHEDULER_UPLOAD_URL" ]; then echo "dry_run=true" >> "$GITHUB_OUTPUT"; else echo "dry_run=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$POSTING_ON" != "true" ]; then echo "dry_run=true" >> "$GITHUB_OUTPUT"; else echo "dry_run=false" >> "$GITHUB_OUTPUT"; fi
 
+      # Also kept when a live run fails, so a finished video can still be posted by hand.
       - name: Upload the test video
-        if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'true'
+        if: always() && env.MAKE_VIDEO == 'true' && (steps.posting.outputs.dry_run == 'true' || failure())
         uses: actions/upload-artifact@v7
         with:
           name: dry-run-episode
@@ -170,6 +193,13 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dashboard
+
+      # Failing the run makes GitHub email the owner.
+      - name: Report a TikTok problem
+        if: always() && steps.tiktok.outcome == 'failure'
+        run: |
+          echo "::error::TikTok posting needs attention. The reason is in the step 'Check the TikTok connection and yesterday's post'."
+          exit 1
 
   pages:
     needs: build

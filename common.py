@@ -52,7 +52,7 @@ def load_metrics():
 def redact(message):
     """Remove anything that looks like a credential before it is stored or printed."""
     text = str(message)
-    for name in ("ANTHROPIC_API_KEY", "SCHEDULER_API_KEY", "SCHEDULER_UPLOAD_URL", "TIKTOK_ACCESS_TOKEN"):
+    for name in ("ANTHROPIC_API_KEY", "BUFFER_API_KEY", "SCHEDULER_API_KEY", "SCHEDULER_UPLOAD_URL", "TIKTOK_ACCESS_TOKEN"):
         secret = os.environ.get(name)
         if secret:
             text = text.replace(secret, f"[{name}]")
