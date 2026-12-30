@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "arcs_started": 5,
+  "arcs_started": 6,
   "slots": [
     {
       "slot": 1,
@@ -107,6 +107,43 @@
         ],
         "started_at": "2026-12-30T19:37:34+00:00"
       }
+    },
+    {
+      "slot": 5,
+      "series": "The Salt Road",
+      "status": "active",
+      "arc": {
+        "source": "builtin",
+        "title": "The Dry Summer",
+        "premise": "In the driest summer for sixty years, every reservoir in the county is falling except one. Water engineer Ros Kettley finds out who is filling it at night.",
+        "mood": "dark",
+        "total_episodes": 4,
+        "outlines": [
+          "Every reservoir in the county is falling except Elver Water. Ros Kettley finds no rain and no river feeding it, then hears water running in a channel that was shut in 1968.",
+          "Ros follows the channel to High Tarn and finds a freshly greased sluice wheel. One old key was never returned: it belongs to Walter Binns, who was in charge of moving the village graves.",
+          "Walter admits opening the sluice and asks for five more nights, but no rain comes. When the water drops, a headstone rises from the old churchyard. It is the same stone June Lumb visits on the hill.",
+          "Frank Lumb never left: his widow refused to have him moved, and Walter secretly agreed, putting a copy stone on the hill. June lets her father stay, the rain returns, and Walter's notebook shows sixteen others who were never moved."
+        ],
+        "live": true,
+        "voice": "bm_lewis",
+        "next_episode": 2,
+        "summaries": [
+          "Every reservoir in the county is falling except Elver Water. Ros Kettley finds no rain and no river feeding it, then hears water running in a channel that was shut in 1968."
+        ],
+        "started_at": "2026-12-30T19:51:04+00:00"
+      }
+    },
+    {
+      "slot": 6,
+      "series": "Lantern Hill",
+      "status": "active",
+      "arc": null
+    },
+    {
+      "slot": 7,
+      "series": "The Lower Reach",
+      "status": "active",
+      "arc": null
     }
   ],
   "history": [
@@ -276,6 +313,20 @@
       "mood": "curious",
       "duration": 73.37,
       "publish_at": "2027-01-01T07:33:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 5,
+      "series": "The Salt Road",
+      "arc_title": "The Dry Summer",
+      "arc_source": "builtin",
+      "part": 1,
+      "total_parts": 4,
+      "title": "The level that would not fall",
+      "voice": "bm_lewis",
+      "mood": "dark",
+      "duration": 73.01,
+      "publish_at": "2026-12-30T20:47:00+00:00",
       "live": true
     }
   ]

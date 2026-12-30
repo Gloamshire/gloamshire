@@ -1,10 +1,11 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T19:49:06+00:00",
+ "generated_at": "2026-12-30T19:53:41+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T19:46:01+00:00",
+  "last_run": "2026-12-30T19:53:40+00:00",
   "next_publish": [
+   "2026-12-30T20:47:00+00:00",
    "2026-12-30T22:32:00+00:00",
    "2026-12-31T06:38:00+00:00",
    "2026-12-31T13:51:00+00:00",
@@ -15,9 +16,9 @@ window.DASHBOARD_DATA = {
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00"
   ],
-  "daily_slots": 4,
+  "daily_slots": 7,
   "fps": 30,
-  "episodes_ready": 22,
+  "episodes_ready": 29,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -34,7 +35,7 @@ window.DASHBOARD_DATA = {
   "average_views": 0,
   "daily_views": [],
   "last_reading": "2026-12-30",
-  "episodes_made": 12,
+  "episodes_made": 13,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -121,6 +122,31 @@ window.DASHBOARD_DATA = {
     "next_episode": 3,
     "total_episodes": 4
    }
+  },
+  {
+   "slot": 5,
+   "series": "The Salt Road",
+   "status": "active",
+   "arc": {
+    "title": "The Dry Summer",
+    "premise": "In the driest summer for sixty years, every reservoir in the county is falling except one. Water engineer Ros Kettley finds out who is filling it at night.",
+    "mood": "dark",
+    "voice": "bm_lewis",
+    "next_episode": 2,
+    "total_episodes": 4
+   }
+  },
+  {
+   "slot": 6,
+   "series": "Lantern Hill",
+   "status": "active",
+   "arc": null
+  },
+  {
+   "slot": 7,
+   "series": "The Lower Reach",
+   "status": "active",
+   "arc": null
   }
  ],
  "episodes": [
@@ -140,6 +166,20 @@ window.DASHBOARD_DATA = {
   }
  ],
  "recent": [
+  {
+   "slot": 5,
+   "series": "The Salt Road",
+   "arc_title": "The Dry Summer",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 4,
+   "title": "The level that would not fall",
+   "voice": "bm_lewis",
+   "mood": "dark",
+   "duration": 73.01,
+   "publish_at": "2026-12-30T20:47:00+00:00",
+   "live": true
+  },
   {
    "slot": 4,
    "series": "Fallow Market",
@@ -209,32 +249,14 @@ window.DASHBOARD_DATA = {
    "duration": 75.08,
    "publish_at": "2027-01-01T13:50:00+00:00",
    "live": true
-  },
-  {
-   "slot": 3,
-   "series": "Harrow Wood",
-   "arc_title": "Number Nine",
-   "arc_source": "builtin",
-   "part": 1,
-   "total_parts": 4,
-   "title": "No such house",
-   "voice": "bm_lewis",
-   "mood": "tense",
-   "duration": 73.7,
-   "publish_at": "2026-12-31T22:24:00+00:00",
-   "live": true
   }
  ],
  "brief": {
-  "source": "headlines",
-  "generated_at": "2026-12-30T19:37:34+00:00",
+  "source": "fallback",
+  "generated_at": "2026-12-30T19:51:04+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
-   "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
-   "In the news: The Vogue Business TikTok Trend Tracker - Vogue",
-   "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify",
-   "In the news: 2026 TikTok News: The Definitive Timeline for Creators - Metricool",
-   "In the news: 31 brands winning Gen Z: consumer trends and insights 2026 - ContentGrip"
+   "Evening posts suit a mystery audience in the UK. Check against your own analytics."
   ],
   "hook_patterns": [
    "An ordinary thing that is wrong by exactly one detail",
