@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "arcs_started": 4,
+  "arcs_started": 5,
   "slots": [
     {
       "slot": 1,
@@ -80,6 +80,32 @@
           "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over."
         ],
         "started_at": "2026-12-30T17:01:56+00:00"
+      }
+    },
+    {
+      "slot": 4,
+      "series": "Fallow Market",
+      "status": "active",
+      "arc": {
+        "source": "builtin",
+        "title": "The Red Coat",
+        "premise": "The same woman in the same red coat appears in seventy years of photographs of Pell Harbour, and she never gets older. Museum volunteer Owen Tarr finds out what she is holding on to.",
+        "mood": "curious",
+        "total_episodes": 4,
+        "outlines": [
+          "Owen Tarr finds the same woman in a red coat in photographs of Pell Harbour from every summer since 1952, always at noon on the ninth of August. He goes to the quay on the day and she is there, posing for a man in a grey suit.",
+          "Owen measures the photographs and finds at least six different women sharing one coat. The name in the collar is Mary Quill, who died in January 1953. At her grave he realises the man in the grey suit has followed him.",
+          "The 1952 lease gives the village its harbour for a pound a year, as long as Mary Quill stands on the quay at noon every ninth of August. She died that winter, and the village has been playing her ever since. Now the estate knows, and it wants to meet her.",
+          "The lease never says which Mary Quill. A year later the estate's lawyers ask for her on the quay, and sixty-three people have changed their names. The harbour is safe. Then the museum is given a photograph from 1911 of the same coat, with a button missing that was only lost in 1968."
+        ],
+        "live": true,
+        "voice": "bm_george",
+        "next_episode": 3,
+        "summaries": [
+          "Owen Tarr finds the same woman in a red coat in photographs of Pell Harbour from every summer since 1952, always at noon on the ninth of August. He goes to the quay on the day and she is there, posing for a man in a grey suit.",
+          "Owen measures the photographs and finds at least six different women sharing one coat. The name in the collar is Mary Quill, who died in January 1953. At her grave he realises the man in the grey suit has followed him."
+        ],
+        "started_at": "2026-12-30T19:37:34+00:00"
       }
     }
   ],
@@ -222,6 +248,34 @@
       "mood": "tense",
       "duration": 74.37,
       "publish_at": "2027-01-01T21:19:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 4,
+      "series": "Fallow Market",
+      "arc_title": "The Red Coat",
+      "arc_source": "builtin",
+      "part": 1,
+      "total_parts": 4,
+      "title": "Never older",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 72.77,
+      "publish_at": "2026-12-31T06:38:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 4,
+      "series": "Fallow Market",
+      "arc_title": "The Red Coat",
+      "arc_source": "builtin",
+      "part": 2,
+      "total_parts": 4,
+      "title": "Four inches",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 73.37,
+      "publish_at": "2027-01-01T07:33:00+00:00",
       "live": true
     }
   ]

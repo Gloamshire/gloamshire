@@ -1,22 +1,23 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T19:34:28+00:00",
+ "generated_at": "2026-12-30T19:46:03+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T17:27:47+00:00",
+  "last_run": "2026-12-30T19:46:01+00:00",
   "next_publish": [
-   "2026-12-30T19:02:00+00:00",
    "2026-12-30T22:32:00+00:00",
+   "2026-12-31T06:38:00+00:00",
    "2026-12-31T13:51:00+00:00",
    "2026-12-31T18:54:00+00:00",
    "2026-12-31T22:24:00+00:00",
+   "2027-01-01T07:33:00+00:00",
    "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00"
   ],
-  "daily_slots": 3,
+  "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 16,
+  "episodes_ready": 22,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -33,7 +34,7 @@ window.DASHBOARD_DATA = {
   "average_views": 0,
   "daily_views": [],
   "last_reading": "2026-12-30",
-  "episodes_made": 10,
+  "episodes_made": 12,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -107,6 +108,19 @@ window.DASHBOARD_DATA = {
     "next_episode": 3,
     "total_episodes": 4
    }
+  },
+  {
+   "slot": 4,
+   "series": "Fallow Market",
+   "status": "active",
+   "arc": {
+    "title": "The Red Coat",
+    "premise": "The same woman in the same red coat appears in seventy years of photographs of Pell Harbour, and she never gets older. Museum volunteer Owen Tarr finds out what she is holding on to.",
+    "mood": "curious",
+    "voice": "bm_george",
+    "next_episode": 3,
+    "total_episodes": 4
+   }
   }
  ],
  "episodes": [
@@ -126,6 +140,34 @@ window.DASHBOARD_DATA = {
   }
  ],
  "recent": [
+  {
+   "slot": 4,
+   "series": "Fallow Market",
+   "arc_title": "The Red Coat",
+   "arc_source": "builtin",
+   "part": 2,
+   "total_parts": 4,
+   "title": "Four inches",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 73.37,
+   "publish_at": "2027-01-01T07:33:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 4,
+   "series": "Fallow Market",
+   "arc_title": "The Red Coat",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 4,
+   "title": "Never older",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 72.77,
+   "publish_at": "2026-12-31T06:38:00+00:00",
+   "live": true
+  },
   {
    "slot": 3,
    "series": "Harrow Wood",
@@ -181,39 +223,11 @@ window.DASHBOARD_DATA = {
    "duration": 73.7,
    "publish_at": "2026-12-31T22:24:00+00:00",
    "live": true
-  },
-  {
-   "slot": 2,
-   "series": "The Night Line",
-   "arc_title": "The Wrong Tide",
-   "arc_source": "builtin",
-   "part": 2,
-   "total_parts": 4,
-   "title": "Thirteen out",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 73.2,
-   "publish_at": "2026-12-31T13:51:00+00:00",
-   "live": true
-  },
-  {
-   "slot": 2,
-   "series": "The Night Line",
-   "arc_title": "The Wrong Tide",
-   "arc_source": "builtin",
-   "part": 1,
-   "total_parts": 4,
-   "title": "One wrong line",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 74.63,
-   "publish_at": "2026-12-30T22:32:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-30T17:16:40+00:00",
+  "generated_at": "2026-12-30T19:37:34+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
