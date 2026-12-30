@@ -16,7 +16,7 @@ request = urllib.request.Request(posting.API_URL, data=payload, headers={"Conten
 with urllib.request.urlopen(request, timeout=60) as reply:
     schema = build_client_schema(json.load(reply)["data"])
 
-REQUESTS = ("ORGANIZATIONS", "CHANNELS", "POSTS", "CREATE_POST", "PUBLISH_NOW", "COMMENTS", "REPLY")
+REQUESTS = ("ORGANIZATIONS", "CHANNELS", "POSTS", "RESULTS", "CREATE_POST", "PUBLISH_NOW", "COMMENTS", "REPLY")
 problems = []
 for name in REQUESTS:
     problems += [f"{name}: {error.message}" for error in validate(schema, parse(getattr(posting, name)))]
@@ -25,6 +25,7 @@ for name in REQUESTS:
 sent = []
 answers = {
     posting.POSTS: {"posts": {"edges": []}},
+    posting.RESULTS: {"posts": {"edges": []}},
     posting.CREATE_POST: {"createPost": {"__typename": "PostActionSuccess", "post": {"status": "scheduled"}}},
     posting.PUBLISH_NOW: {"publishPostNow": {"__typename": "PostActionSuccess"}},
     posting.COMMENTS: {"engagementInboxByChannelIds": {"edges": []}},
@@ -35,11 +36,12 @@ posting.upload = lambda channel, video: "asset1"
 channel = {"id": "ch1", "organizationId": "org1"}
 posting.schedule(channel, None, "caption", posting.datetime.now(posting.timezone.utc), "label")
 posting.failed_posts(channel)
+posting.results(channel)
 posting.publish_now("post1")
 posting.open_comments(channel)
 posting.reply("comment1", "Thank you.")
 sent.append((posting.CHANNELS, {"input": {"organizationId": "org1"}}))
-types = {posting.POSTS: "PostsInput", posting.CREATE_POST: "CreatePostInput", posting.CHANNELS: "ChannelsInput",
+types = {posting.POSTS: "PostsInput", posting.RESULTS: "PostsInput", posting.CREATE_POST: "CreatePostInput", posting.CHANNELS: "ChannelsInput",
          posting.PUBLISH_NOW: "PublishPostNowInput", posting.COMMENTS: "EngagementInboxByChannelIdsInput",
          posting.REPLY: "ReplyToEngagementInput"}
 for query, variables in sent:

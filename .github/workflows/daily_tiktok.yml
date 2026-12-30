@@ -68,6 +68,7 @@ jobs:
           python tests/test_posting.py
           python tests/test_channel_check.py
           python tests/test_schedule.py
+          python tests/test_metrics.py
           node --check renderer/scenes.js
           node --check renderer/player.js
 
@@ -142,6 +143,8 @@ jobs:
       - name: Rebuild the dashboard
         if: always()
         env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
           STAT_FOLLOWERS: ${{ inputs.followers }}
           STAT_LIFETIME_VIEWS: ${{ inputs.lifetime_views }}
           STAT_VIEWS_30D: ${{ inputs.views_30d }}
@@ -209,7 +212,7 @@ jobs:
 
       - name: Warn when stories are running out
         if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'false'
-        run: python tests/check_stories.py --at-least 9
+        run: python tests/check_stories.py --at-least 12
 
   pages:
     needs: build

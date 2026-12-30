@@ -1,0 +1,45 @@
+name: Save lessons
+
+# The weekly growth review pushes stories/LESSONS.md to a claude/lessons- branch.
+# This moves that one file to main and refuses a branch that changes anything else.
+on:
+  push:
+    branches: ["claude/lessons-**"]
+
+concurrency:
+  group: add-stories
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check the file and add it to main
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          git fetch -q origin "$COMMIT"
+          git diff --no-renames --name-status "$(git merge-base HEAD "$COMMIT")" "$COMMIT" > "$RUNNER_TEMP/changes"
+          cat "$RUNNER_TEMP/changes"
+          if [ "$(wc -l < "$RUNNER_TEMP/changes")" != 1 ] || ! grep -qE '^[AM][[:space:]]stories/LESSONS\.md$' "$RUNNER_TEMP/changes"; then
+            echo "::error::Refused: the branch must change stories/LESSONS.md and nothing else."; exit 1
+          fi
+          if [ "$(git ls-tree "$COMMIT" -- stories/LESSONS.md | cut -d' ' -f1)" != 100644 ]; then echo "::error::Refused: not a plain file."; exit 1; fi
+          git checkout -q "$COMMIT" -- stories/LESSONS.md
+          if [ "$(wc -c < stories/LESSONS.md)" -gt 3000 ]; then echo "::error::Refused: over 3,000 characters."; exit 1; fi
+          if grep -nE 'https?:|www\.|[@<>`]' stories/LESSONS.md; then echo "::error::Refused: no links, handles, tags or code."; exit 1; fi
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update lessons from the channel's figures"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

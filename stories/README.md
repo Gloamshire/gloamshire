@@ -11,6 +11,10 @@ Short serialised mysteries set in an invented British county, narrated over simp
 - **Solution:** rational, and fairly clued before it is revealed. Decide the whole solution before writing Part 1.
 - **Ending:** the last part answers everything, then leaves one small unsettling detail.
 
+## What viewers like
+
+If [LESSONS.md](LESSONS.md) exists, read it: it says what the channel's own figures show about hooks, moods and openings. Use it to choose between ideas. The rules on this page always win.
+
 ## Hard rules
 
 These posts go out without a person reading them first.

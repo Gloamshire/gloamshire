@@ -39,6 +39,12 @@ POSTS = """query Posts($input: PostsInput!) {
   }
 }"""
 
+RESULTS = """query Results($input: PostsInput!) {
+  posts(first: 50, input: $input) {
+    edges { node { id text sentAt metricsUpdatedAt metrics { type value } } }
+  }
+}"""
+
 CREATE_POST = """mutation CreatePost($input: CreatePostInput!) {
   createPost(input: $input) {
     __typename
@@ -206,6 +212,19 @@ def failed_posts(channel):
     """Posts that should have gone out in the last day and didn't."""
     now = datetime.now(timezone.utc)
     return posts(channel, ["error"], dueAt={"start": utc(now - timedelta(hours=26)), "end": utc(now)})
+
+
+def results(channel, days=14):
+    """Sent posts of the last days that TikTok has figures for. Buffer updates the figures once a day."""
+    since = utc(datetime.now(timezone.utc) - timedelta(days=days))
+    edges = ask(RESULTS, {"input": {
+        "organizationId": channel["organizationId"],
+        "filter": {"channelIds": [channel["id"]], "status": ["sent"], "dueAt": {"start": since}},
+    }})["posts"]["edges"]
+    return [
+        {**edge["node"], "metrics": {metric["type"]: metric["value"] for metric in edge["node"]["metrics"]}}
+        for edge in edges or [] if edge["node"]["metrics"] and edge["node"]["metricsUpdatedAt"]
+    ]
 
 
 def publish_now(post_id):

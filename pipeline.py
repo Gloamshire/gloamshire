@@ -59,6 +59,8 @@ SHOT_LENGTH = (2.5, 4.0)
 END_CARD_SECONDS = 2.8
 MIN_GAP = timedelta(hours=3, minutes=30)
 JITTER_MINUTES = 7
+DAYS_AHEAD = 2      # finished episodes are kept for today and this many days after it
+MAX_WAITING = 9     # Buffer's free plan holds 10 scheduled posts
 JSON_ATTEMPTS = 3
 
 SCENES = ["harbour", "sea", "street", "room", "corridor", "map", "clue", "board",
@@ -119,14 +121,14 @@ def day_times(day, count, windows):
 
 
 def plan_posts(now, slots, windows, history, today_at=()):
-    """Every episode still missing today and tomorrow, as (slot number, time), soonest first.
+    """Every episode still missing from today to DAYS_AHEAD, as (slot number, time), soonest first.
 
     Running a build again only fills gaps, so it never adds an extra episode.
     """
     booked = [(item["slot"], datetime.fromisoformat(item["publish_at"]).astimezone(LONDON)) for item in history if item["live"]]
     today_at = list(today_at)
     planned = []
-    for offset in (0, 1):
+    for offset in range(DAYS_AHEAD + 1):
         day = (now + timedelta(days=offset)).date()
         times = day_times(day, len(slots), windows)
         for slot, moment in zip(slots, times):
@@ -141,6 +143,8 @@ def plan_posts(now, slots, windows, history, today_at=()):
                     moment = other + MIN_GAP
             if moment.date() != day or moment < now + timedelta(minutes=45):
                 continue
+            if sum(other > now for _, other in booked) >= MAX_WAITING:
+                return sorted(planned, key=lambda item: item[1])
             planned.append((slot, moment))
             booked.append((slot, moment))
     return sorted(planned, key=lambda item: item[1])
@@ -805,8 +809,9 @@ def part_label(arc, part):
 
 
 def post_caption(arc, part, episode):
+    follow = "Follow for the next mystery." if part == arc["total_episodes"] else f"Follow for part {part + 1} tomorrow."
     return (
-        f"{episode['caption']} {part_label(arc, part)}. "
+        f"{episode['caption']} {part_label(arc, part)}. {follow} "
         "Original fiction. Animation and voice made with AI.\n"
         "#mystery #storytime #fiction #animatedstory #uktiktok"
     )
@@ -938,7 +943,7 @@ def main():
     if not live:  # a test makes one episode per story
         jobs = [job for number, job in enumerate(jobs) if job[0] not in {slot for slot, _ in jobs[:number]}]
     if not jobs:
-        print("Everything up to tomorrow is already scheduled")
+        print(f"Every episode for the next {DAYS_AHEAD} days is already scheduled")
 
     channel = None
     if posting.enabled():

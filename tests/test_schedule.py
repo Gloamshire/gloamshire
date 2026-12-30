@@ -31,7 +31,7 @@ def main():
     history = [booked(1, "2026-12-30T19:02"), booked(1, "2026-12-31T18:54"), booked(2, "2026-12-30T12:00", live=False)]
     for _ in range(50):
         jobs = pipeline.plan_posts(at("2026-12-30T14:10"), slots, WINDOWS, history, ["15:30", "22:30"])
-        assert [slot for slot, _ in jobs][:2] == [2, 3] and len(jobs) == 4, jobs
+        assert [slot for slot, _ in jobs][:2] == [2, 3] and len(jobs) == 7, jobs
         assert jobs[0][1] == at("2026-12-30T15:30") and jobs[1][1] == at("2026-12-30T22:32"), jobs
         everything = [moment for _, moment in jobs] + [at("2026-12-30T19:02"), at("2026-12-31T18:54")]
         assert spaced(everything), everything
@@ -39,14 +39,20 @@ def main():
         done = history + [{"slot": slot, "publish_at": moment.isoformat(), "live": True} for slot, moment in jobs]
         assert pipeline.plan_posts(at("2026-12-30T15:00"), slots, WINDOWS, done) == []
 
-    # A normal morning makes tomorrow's three, and a missed one is caught up.
+    # A normal morning fills the next two days, and a missed episode is caught up.
     today = [booked(1, "2027-07-05T17:30"), booked(2, "2027-07-05T13:45"), booked(3, "2027-07-05T21:15")]
     morning = at("2027-07-05T07:00")
     jobs = pipeline.plan_posts(morning, slots, WINDOWS, today)
-    assert sorted(slot for slot, _ in jobs) == slots and {m.date() for _, m in jobs} == {morning.date() + timedelta(days=1)}
+    assert sorted(slot for slot, _ in jobs) == [1, 1, 2, 2, 3, 3], jobs
+    assert {m.date() for _, m in jobs} == {morning.date() + timedelta(days=ahead) for ahead in (1, 2)}
+    usual = today + [booked(slot, f"2027-07-06T{time}") for slot, time in ((1, "17:30"), (2, "13:45"), (3, "21:15"))]
+    jobs = pipeline.plan_posts(morning, slots, WINDOWS, usual)
+    assert sorted(slot for slot, _ in jobs) == slots and len(usual) + len(jobs) == pipeline.MAX_WAITING, "Buffer's queue never overflows"
+    extra = usual + [booked(1, f"2027-07-0{day}T10:00") for day in (8, 9)]
+    assert len(pipeline.plan_posts(morning, slots, WINDOWS, extra)) == 1, "stops when the queue is full"
     jobs = pipeline.plan_posts(morning, slots, WINDOWS, today[:2])
-    assert len(jobs) == 4 and jobs[0][0] == 3 and jobs[0][1].date() == morning.date()
-    assert len(pipeline.plan_posts(at("2027-07-05T21:00"), slots, WINDOWS, today[:2])) == 3, "too late for today"
+    assert len(jobs) == 7 and jobs[0][0] == 3 and jobs[0][1].date() == morning.date()
+    assert len(pipeline.plan_posts(at("2027-07-05T21:00"), slots, WINDOWS, today[:2])) == 6, "too late for today"
 
     # Stories starting together must be different ones.
     state = {"arcs_started": 0, "history": [], "slots": [{"slot": n, "status": "active", "arc": None} for n in slots]}

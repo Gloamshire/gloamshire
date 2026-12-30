@@ -24,11 +24,11 @@ def post(status, message=None):
 
 def main():
     today, tomorrow = episode(1, NOW - timedelta(minutes=40)), episode(2, NOW + timedelta(hours=23))
-    both = [today, tomorrow]
+    both = [today, tomorrow, episode(3, NOW + timedelta(hours=47))]
     check = lambda now, history, posts, retried, slots=(1,): channel_check.assess(now, history, posts, retried, slots)
 
     assert check(NOW, both, [post("sent")], []) == ([], [], False), "a normal evening"
-    assert check(NOW, [today], [post("sent")], [])[2], "a missing episode for tomorrow starts a build"
+    assert check(NOW, both[:2], [post("sent")], [])[2], "a missing episode in the next two days starts a build"
     assert "not in Buffer" in check(NOW, both, [], [])[0][0]
     assert "is late" in check(NOW, both, [post("scheduled")], [])[0][0]
     problems, resend, _ = check(NOW, both, [post("error", "Rejected")], [])
@@ -44,7 +44,7 @@ def main():
     assert check(NOW - timedelta(minutes=35), both, [post("sending")], [])[0] == [], "a post gets 20 minutes to go out"
 
     states = channel_check.episode_states(NOW, [*both, episode(3, NOW, live=False)], [post("sent")])
-    assert [item["state"] for item in states] == ["sent", "not in Buffer"], "only live episodes, with Buffer's own word for each"
+    assert [item["state"] for item in states] == ["sent", "not in Buffer", "not in Buffer"], "only live episodes, with Buffer's own word for each"
     assert channel_check.episode_states(early, [today], [post("scheduled")])[0]["state"] == "scheduled"
 
     offered = {"c1", "c2"}

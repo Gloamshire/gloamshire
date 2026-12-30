@@ -110,6 +110,10 @@
       <h3>Daily views, last 30 days</h3>
       <div class="chart" id="chart"></div>
     </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Every episode</h3>
+      <div class="scroll" id="episodes"></div>
+    </div>
   </section>
 
   <section aria-labelledby="h-rewards">
@@ -259,14 +263,15 @@
   stat("Lifetime views", shown(summary.lifetime_views));
   stat("Views, last 30 days", shown(summary.views_30d));
   stat("Average views per episode", shown(summary.average_views));
-  stat("Completion rate", summary.completion_rate === null ? null : `${summary.completion_rate}%`);
+  stat("Average watched", summary.average_watched === null ? null : `${summary.average_watched}%`, "Share of each video");
+  if (summary.completion_rate !== null) stat("Completion rate", `${summary.completion_rate}%`);
   stat("Top story arc", summary.top_arc);
 
   function drawChart() {
     const box = $("chart");
     const bars = summary.daily_views;
     if (!bars.length) {
-      box.append(make("p", "Bars appear once there are two readings. Enter your TikTok Studio figures in the Run workflow form on GitHub.", "muted"));
+      box.append(make("p", "Bars appear after two days of figures.", "muted"));
       return;
     }
     const NS = "http://www.w3.org/2000/svg";
@@ -329,6 +334,11 @@
     return node;
   }
   drawChart();
+  $("episodes").append(data.episodes.length
+    ? table(["Episode", "Posted", "Views", "Likes", "Comments", "Shares", "Watched"], data.episodes.map((e) => [
+        e.episode, dayName(e.posted_at.slice(0, 10)), ...[e.views, e.likes, e.comments, e.shares].map((n) => number.format(n)),
+        e.average_seconds ? `${Math.round((e.average_seconds / e.duration) * 100)}%` : "–"]))
+    : make("p", "Views, likes and watch time appear here within a day or so of the first post.", "muted"));
 
   /* ---- rewards ---- */
   $("rewards-state").textContent = summary.eligible
@@ -385,7 +395,7 @@
     $("errors").append(row);
   });
   $("footer").textContent = `Updated ${when.format(new Date(data.generated_at))}, London time.` +
-    (summary.last_reading ? ` Audience figures last entered ${dayName(summary.last_reading)}.` : "");
+    (summary.last_reading ? ` Audience figures last updated ${dayName(summary.last_reading)}.` : "");
 })();
 </script>
 </body>

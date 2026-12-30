@@ -1,7 +1,8 @@
 """Record channel readings, work out the dashboard numbers and write dashboard/data.js.
 
-TikTok has no free, long-lived way to read these figures, so they come from the
-"Run workflow" form on GitHub (copy them from TikTok Studio). Every field is optional:
+Each episode's views, likes, comments, shares and watch time come from Buffer once a day.
+Buffer doesn't report followers or qualified views, so those come from the "Run workflow"
+form on GitHub (copy them from TikTok Studio). Every field is optional:
   STAT_FOLLOWERS, STAT_LIFETIME_VIEWS, STAT_VIEWS_30D, STAT_COMPLETION_RATE,
   STAT_QUALIFIED_VIEWS_30D, STAT_VIDEOS_POSTED, STAT_TOP_ARC, STAT_REWARDS_GBP
 Numbers that have never been entered stay empty. Nothing is invented.
@@ -12,7 +13,8 @@ import os
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from common import METRICS_PATH, ROOT, load_metrics, read_json, write_json
+import posting
+from common import METRICS_PATH, ROOT, load_metrics, log_error, read_json, write_json
 
 LONDON = ZoneInfo("Europe/London")
 DATA_JS_PATH = ROOT / "dashboard" / "data.js"
@@ -69,6 +71,64 @@ def record_readings(metrics, now):
         metrics["rewards"].sort(key=lambda r: r["month"])
 
 
+def read_results():
+    """Figures for each sent post, or nothing when Buffer can't be asked."""
+    if not posting.enabled():
+        return []
+    try:
+        return posting.results(posting.connect())
+    except posting.PostingError as error:
+        log_error("figures", error)
+        return []
+
+
+def record_results(metrics, state, results, now):
+    """Keep one row per episode, replaced by newer figures. Older rows stay when Buffer stops listing them."""
+    rows = {row["episode"]: row for row in metrics.get("episodes", [])}
+    for item in state["history"]:
+        name = f"{item['arc_title']}, part {item['part']} of {item['total_parts']}"
+        found = next((post for post in results if name in post["text"]), None) if item["live"] else None
+        if not found:
+            continue
+        figure = lambda key: found["metrics"].get(key) or 0
+        rows[name] = {
+            "episode": name,
+            "arc": item["arc_title"],
+            "part": item["part"],
+            "mood": item["mood"],
+            "posted_at": found["sentAt"],
+            "views": round(figure("views")),
+            "likes": round(figure("reactions")),
+            "comments": round(figure("comments")),
+            "shares": round(figure("shares")),
+            "average_seconds": round(figure("averageTimeWatched"), 1),
+            "duration": item["duration"],
+            "updated_at": found["metricsUpdatedAt"],
+        }
+    metrics["episodes"] = sorted(rows.values(), key=lambda row: row["posted_at"])
+    if results and rows:
+        today = now.date().isoformat()
+        if not metrics["snapshots"] or metrics["snapshots"][-1]["date"] != today:
+            metrics["snapshots"].append({"date": today})
+        # A figure typed in from TikTok Studio today wins.
+        metrics["snapshots"][-1].setdefault("lifetime_views", sum(row["views"] for row in rows.values()))
+
+
+def best_arc(rows):
+    """The story with the most views per part."""
+    arcs = {}
+    for row in rows:
+        arcs.setdefault(row["arc"], []).append(row["views"])
+    return max(arcs, key=lambda arc: sum(arcs[arc]) / len(arcs[arc])) if any(row["views"] for row in rows) else None
+
+
+def average_watched(rows):
+    """Average share of an episode that a viewer watched, in percent, weighted by views."""
+    timed = [row for row in rows if row["views"] and row["average_seconds"]]
+    views = sum(row["views"] for row in timed)
+    return round(100 * sum(row["views"] * row["average_seconds"] / row["duration"] for row in timed) / views, 1) if views else None
+
+
 def latest(snapshots, field):
     return next((s[field] for s in reversed(snapshots) if field in s), None)
 
@@ -101,7 +161,8 @@ def daily_views(snapshots, today):
 def summarise(metrics, state, now):
     today = now.date()
     snapshots = metrics["snapshots"]
-    live = [item for item in state["history"] if item["live"]]
+    live = [item for item in state["history"] if item["live"] and datetime.fromisoformat(item["publish_at"]) < now]
+    rows = metrics.get("episodes", [])
     posted = latest(snapshots, "videos_posted")
     if posted is None and live:
         posted = len(live)
@@ -110,6 +171,8 @@ def summarise(metrics, state, now):
     views_30d = latest(snapshots, "views_30d")
     if views_30d is None:
         views_30d = change_since(snapshots, "lifetime_views", 30, today)
+    if views_30d is None and live and datetime.fromisoformat(live[0]["publish_at"]) > now - timedelta(days=30):
+        views_30d = lifetime  # the channel is younger than 30 days
     followers = latest(snapshots, "followers")
 
     month = today.isoformat()[:7]
@@ -127,7 +190,8 @@ def summarise(metrics, state, now):
         "views_30d": views_30d,
         "qualified_views_30d": latest(snapshots, "qualified_views_30d"),
         "completion_rate": latest(snapshots, "completion_rate"),
-        "top_arc": latest(snapshots, "top_arc"),
+        "average_watched": average_watched(rows),
+        "top_arc": best_arc(rows) or latest(snapshots, "top_arc"),
         "videos_posted": posted,
         "average_views": round(lifetime / posted) if lifetime is not None and posted else None,
         "daily_views": daily_views(snapshots, today),
@@ -169,6 +233,7 @@ def write_dashboard_data(metrics, state, brief):
         "summary": metrics["summary"],
         "errors": metrics["errors"][-8:][::-1],
         "slots": slots,
+        "episodes": metrics.get("episodes", [])[-30:][::-1],
         "recent": state["history"][-6:][::-1],
         "brief": {
             "source": brief.get("source"),
@@ -184,10 +249,12 @@ def write_dashboard_data(metrics, state, brief):
 
 def main():
     now = datetime.now(LONDON)
+    results = read_results()
     metrics = load_metrics()
     state = read_json(ROOT / "series_state.json", {"slots": [], "history": []})
     brief = read_json(ROOT / "style_brief.json", {})
     record_readings(metrics, now)
+    record_results(metrics, state, results, now)
     metrics["summary"] = summarise(metrics, state, now)
     metrics["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_json(METRICS_PATH, metrics)

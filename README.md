@@ -17,7 +17,7 @@ Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached t
 
 ## Automatic posting
 
-`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts and this needs up to six.
+`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts and this uses up to nine.
 
 1. Connect the TikTok account to Buffer.
 2. In Buffer, open **Settings > API** and create a key with every permission ticked.
@@ -28,13 +28,17 @@ The first live episode is Part 1 of the first story in `stories/` that hasn't be
 
 ## Evening check
 
-After the upload time, `.github/workflows/evening_check.yml` checks that the episode went out, tomorrow's are ready, the last runs worked and the dashboard loads. It resends a post that TikTok turned down and rebuilds a missing episode, once each. Anything else fails the run, so GitHub emails the owner. The result is on the `status` branch.
+After the upload time, `.github/workflows/evening_check.yml` checks that the episode went out, the next two days' are ready, the last runs worked and the dashboard loads. It resends a post that TikTok turned down and rebuilds a missing episode, once each. Anything else fails the run, so GitHub emails the owner. The result is on the `status` branch.
 
 At about 23:00 London time a scheduled Claude task reads that result. It looks for the cause of any problem and proposes a fix as a pull request, which is never merged automatically. It also drafts replies to new comments, following [REPLIES.md](REPLIES.md). `.github/workflows/send_replies.yml` checks them and sends them through Buffer. Nobody reads the replies before they are sent. To stop them, disable that workflow.
 
 ## New stories
 
-A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 9 episodes (three days) are left, the daily run fails so that GitHub emails the owner.
+A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 12 episodes (four days) are left, the daily run fails so that GitHub emails the owner.
+
+## Learning from the figures
+
+Each daily run reads every episode's views, likes, comments, shares and average watch time from Buffer, which updates them once a day. They are stored in `metrics.json` and shown on the dashboard. On Sundays a scheduled Claude task compares them and writes what it learned to `stories/LESSONS.md`, which the story writer reads. `.github/workflows/save_lessons.yml` lets that one file through and nothing else.
 
 ## Settings
 
@@ -54,7 +58,7 @@ That address receives a multipart form: `video`, `caption`, `publish_at`, `timez
 
 ## Entering your TikTok figures
 
-**Actions > Daily TikTok episode > Run workflow**, tick "Only save the figures below", and copy the numbers from TikTok Studio. This repository and the dashboard are public, so anything you enter there is too.
+**Actions > Daily TikTok episode > Run workflow**, tick "Only save the figures below", and copy the numbers from TikTok Studio. Only followers, completion rate, qualified views and rewards need this; the rest comes from Buffer. This repository and the dashboard are public, so anything you enter there is too.
 
 ## Font
 
