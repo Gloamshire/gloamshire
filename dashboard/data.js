@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T20:00:22+00:00",
+ "generated_at": "2026-12-30T20:33:14+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
@@ -154,6 +154,7 @@ window.DASHBOARD_DATA = {
    "episode": "The Eleventh Lamp, part 1 of 4",
    "arc": "The Eleventh Lamp",
    "part": 1,
+   "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T19:10:35.478Z",
    "views": 0,
