@@ -54,8 +54,9 @@
     "views_30d": null,
     "qualified_views_30d": null,
     "completion_rate": null,
+    "average_watched": null,
     "top_arc": null,
-    "videos_posted": 5,
+    "videos_posted": null,
     "average_views": null,
     "daily_views": [],
     "last_reading": null,
@@ -67,5 +68,6 @@
     "eligible": false,
     "net_by_month": []
   },
-  "updated_at": "2026-12-30T17:05:52+00:00"
+  "updated_at": "2026-12-30T17:13:03+00:00",
+  "episodes": []
 }

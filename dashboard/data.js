@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T17:05:52+00:00",
+ "generated_at": "2026-12-30T17:13:03+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
@@ -24,8 +24,9 @@ window.DASHBOARD_DATA = {
   "views_30d": null,
   "qualified_views_30d": null,
   "completion_rate": null,
+  "average_watched": null,
   "top_arc": null,
-  "videos_posted": 5,
+  "videos_posted": null,
   "average_views": null,
   "daily_views": [],
   "last_reading": null,
@@ -105,6 +106,7 @@ window.DASHBOARD_DATA = {
    }
   }
  ],
+ "episodes": [],
  "recent": [
   {
    "slot": 3,
