@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 13,
+  "title": "The Generous Thief",
+  "premise": "Somebody is digging up Maureen Platt's potatoes at night, and leaving bigger ones behind.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Generous Thief",
+      "hook_text": "This thief leaves you better off.",
+      "hook_second": "And the soil has been sifted.",
+      "summary": "Maureen Platt's potatoes are swapped for bigger ones at night. Her friend Dot is searching for a ring lost while planting them, and it turns up round a potato at the village show.",
+      "caption": "Most thieves take things. This one keeps leaving improvements.",
+      "question": "How would you catch this thief?",
+      "fact": "A potato is a swollen underground stem, not a root.",
+      "fact_beat": 5,
+      "beats": [
+        {"text": "Every night, someone stole Maureen Platt's potatoes, and left bigger ones.", "scene": "woods", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "The new ones were scrubbed, handsome, and nothing she had grown.", "scene": "clue", "object": "box", "label": "TOO CLEAN", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Each morning, three more plants stood in her row, looking faint.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "It is hard to report a thief who improves your crop.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "A potato is a swollen stem, and each had been snapped off.", "scene": "document", "object": "none", "label": "STEMS", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "The earth had been sifted, as fine as flour.", "scene": "clue", "object": "box", "label": "SIFTED", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "And the thief worked along the row, never skipping a plant.", "scene": "map", "object": "none", "label": "ONE ROW", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "That isn't stealing, said Maureen, that's somebody looking for something.", "scene": "board", "object": "none", "label": "SEARCHING", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Foxes, said Dot Nuttall, her friend on the next allotment.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "Foxes with a sieve, said Maureen, and Dot poured more tea.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Dot had planted that whole row for her, back in April.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "All summer she had worn gardening gloves, even to drink.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "She had told her husband Len her ring was at the jeweller's.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "none"},
+        {"text": "Len was judging the oddest vegetable at Saturday's show.", "scene": "document", "object": "none", "label": "SHOW DAY", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "Maureen's entry, lifted before the trouble, was pinched like an egg timer.", "scene": "clue", "object": "box", "label": "ONE ENTRY", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Len picked it up, and rubbed the mud off it.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pan_right", "sfx": "none"},
+        {"text": "Tight round its waist was a gold ring with one green stone.", "scene": "clue", "object": "box", "label": "GOLD", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Beside him, very slowly, Dot took off her left glove.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "none"},
+        {"text": "She'd lost it planting, and couldn't dig until there were potatoes to put back.", "scene": "board", "object": "none", "label": "ALL WEEK", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "So this, said Len, holding up the potato, is your jeweller.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}

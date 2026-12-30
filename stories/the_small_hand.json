@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 11,
+  "title": "The Small Hand",
+  "premise": "Glazier Jess Corby is called to a misted window showing a child's handprint that cannot be wiped away. No child has ever lived in the house.",
+  "mood": "dark",
+  "episodes": [
+    {
+      "title": "The Small Hand",
+      "hook_text": "This handprint cannot be wiped off.",
+      "hook_second": "No child has ever lived here.",
+      "summary": "A small handprint shows inside a failed double glazed window. Glazier Jess Corby takes the unit out and finds her father's label: the hand was hers, at four.",
+      "caption": "She wiped one side, then the other. The little hand was still there.",
+      "question": "Would you keep the glass or bin it?",
+      "fact": "Mist between the panes of double glazing means the seal has failed.",
+      "fact_beat": 7,
+      "beats": [
+        {"text": "A child's handprint was showing on a window, between the two panes.", "scene": "room", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Mrs Ibbotson had wiped the room side until her arm ached.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Then she climbed a stool and wiped the outside.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "tilt_up", "sfx": "whoosh"},
+        {"text": "No child has ever lived here, she told the glazier.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Jess Corby learned glazing from her dad, and did not do ghosts.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "She held her mug, little finger crooked, and looked closer.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Mist between the two panes meant the seal had failed.", "scene": "document", "object": "none", "label": "FAILED SEAL", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Damp creeps in, and water settles differently on anything greasy.", "scene": "clue", "object": "box", "label": "DAMP", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "So somebody had touched the inside before the glass was sealed.", "scene": "board", "object": "none", "label": "INSIDE", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "A clean hand leaves nothing you can see, until the mist comes.", "scene": "room", "object": "none", "label": "", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "The metal strip between the panes said June nineteen ninety-four.", "scene": "document", "object": "none", "label": "JUNE 1994", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Mrs Ibbotson wanted it gone, so Jess lifted the whole thing out.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Along the bottom, hidden by the frame, was a paper label.", "scene": "clue", "object": "letter", "label": "A LABEL", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "In faded print, it said Corby and Daughter.", "scene": "document", "object": "none", "label": "CORBY", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Her dad had renamed his workshop the week she was born.", "scene": "board", "object": "none", "label": "DAUGHTER", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "That June she was four, and allowed in his shed.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Jess laid her hand over the print, and both little fingers curved alike.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "That evening she set the glass down on her dad's cold doorstep.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "He looked at the small hand for a very long time.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "I told you, said her dad, not to touch.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "impact"}
+      ]
+    }
+  ]
+}
