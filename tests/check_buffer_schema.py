@@ -16,8 +16,9 @@ request = urllib.request.Request(posting.API_URL, data=payload, headers={"Conten
 with urllib.request.urlopen(request, timeout=60) as reply:
     schema = build_client_schema(json.load(reply)["data"])
 
+REQUESTS = ("ORGANIZATIONS", "CHANNELS", "POSTS", "CREATE_POST", "PUBLISH_NOW", "COMMENTS", "REPLY")
 problems = []
-for name in ("ORGANIZATIONS", "CHANNELS", "POSTS", "CREATE_POST"):
+for name in REQUESTS:
     problems += [f"{name}: {error.message}" for error in validate(schema, parse(getattr(posting, name)))]
 
 # Catch the values posting.py sends, then check them against the input types too.
@@ -25,14 +26,22 @@ sent = []
 answers = {
     posting.POSTS: {"posts": {"edges": []}},
     posting.CREATE_POST: {"createPost": {"__typename": "PostActionSuccess", "post": {"status": "scheduled"}}},
+    posting.PUBLISH_NOW: {"publishPostNow": {"__typename": "PostActionSuccess"}},
+    posting.COMMENTS: {"engagementInboxByChannelIds": {"edges": []}},
+    posting.REPLY: {"replyToEngagement": {"__typename": "ReplyToEngagementSuccess"}},
 }
 posting.ask = lambda query, variables=None, attempts=3: sent.append((query, variables)) or answers[query]
 posting.upload = lambda channel, video: "asset1"
 channel = {"id": "ch1", "organizationId": "org1"}
 posting.schedule(channel, None, "caption", posting.datetime.now(posting.timezone.utc), "label")
 posting.failed_posts(channel)
+posting.publish_now("post1")
+posting.open_comments(channel)
+posting.reply("comment1", "Thank you.")
 sent.append((posting.CHANNELS, {"input": {"organizationId": "org1"}}))
-types = {posting.POSTS: "PostsInput", posting.CREATE_POST: "CreatePostInput", posting.CHANNELS: "ChannelsInput"}
+types = {posting.POSTS: "PostsInput", posting.CREATE_POST: "CreatePostInput", posting.CHANNELS: "ChannelsInput",
+         posting.PUBLISH_NOW: "PublishPostNowInput", posting.COMMENTS: "EngagementInboxByChannelIdsInput",
+         posting.REPLY: "ReplyToEngagementInput"}
 for query, variables in sent:
     kind = types[query]
     coerce_input_value(variables["input"], schema.type_map[kind],
@@ -40,4 +49,4 @@ for query, variables in sent:
 
 if problems:
     sys.exit("Buffer's schema no longer matches posting.py:\n" + "\n".join(problems))
-print(f"Buffer schema matches: 4 requests and {len(sent)} sets of values checked")
+print(f"Buffer schema matches: {len(REQUESTS)} requests and {len(sent)} sets of values checked")

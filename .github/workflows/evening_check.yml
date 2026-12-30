@@ -1,0 +1,52 @@
+name: Evening check
+
+# After the upload time: did today's episode go out, is tomorrow's ready, and are there comments to answer?
+# Three times, because GitHub can start scheduled runs late and a repair needs a second look.
+on:
+  schedule:
+    - cron: "40 18,19,20 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: evening-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the last result
+        run: |
+          if git fetch -q --depth 1 origin status; then git show FETCH_HEAD:status.json > "$RUNNER_TEMP/status.json"; fi
+
+      - name: Check the channel
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
+          GH_TOKEN: ${{ github.token }}
+        run: python channel_check.py check "$RUNNER_TEMP/status.json"
+
+      # One commit with no history, so old comments aren't kept.
+      - name: Save the result to the status branch
+        if: always()
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          [ -s "$RUNNER_TEMP/status.json" ] || exit 0
+          blob=$(git hash-object -w "$RUNNER_TEMP/status.json")
+          tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+          git push -q --force origin "$(git commit-tree "$tree" -m "Latest check")":refs/heads/status

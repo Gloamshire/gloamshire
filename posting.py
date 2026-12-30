@@ -48,6 +48,28 @@ CREATE_POST = """mutation CreatePost($input: CreatePostInput!) {
 }"""
 
 
+PUBLISH_NOW = """mutation PublishNow($input: PublishPostNowInput!) {
+  publishPostNow(input: $input) {
+    __typename
+    ... on PostActionSuccess { post { id status } }
+    ... on MutationError { message }
+  }
+}"""
+
+COMMENTS = """query Comments($input: EngagementInboxByChannelIdsInput!) {
+  engagementInboxByChannelIds(first: 50, input: $input) {
+    edges { node { id text status isOwnEngagement publishedAt ... on Comment { postId isHidden isDeleted } } }
+  }
+}"""
+
+REPLY = """mutation Reply($input: ReplyToEngagementInput!) {
+  replyToEngagement(input: $input) {
+    __typename
+    ... on MutationError { message }
+  }
+}"""
+
+
 class PostingError(RuntimeError):
     pass
 
@@ -184,6 +206,35 @@ def failed_posts(channel):
     """Posts that should have gone out in the last day and didn't."""
     now = datetime.now(timezone.utc)
     return posts(channel, ["error"], dueAt={"start": utc(now - timedelta(hours=26)), "end": utc(now)})
+
+
+def publish_now(post_id):
+    """Send a post again after TikTok turned it down."""
+    # One attempt only, for the same reason as in schedule().
+    result = ask(PUBLISH_NOW, {"input": {"id": post_id}}, attempts=1)["publishPostNow"]
+    if result["__typename"] != "PostActionSuccess":
+        raise PostingError(f"Buffer did not resend the post: {result.get('message', result['__typename'])}")
+
+
+def open_comments(channel):
+    """Viewers' comments that nobody has answered, newest first."""
+    edges = ask(COMMENTS, {"input": {
+        "organizationId": channel["organizationId"],
+        "channelIds": [channel["id"]],
+        "engagementType": "comment",
+    }})["engagementInboxByChannelIds"]["edges"]
+    return [
+        edge["node"] for edge in edges or []
+        if edge["node"]["status"] == "unreplied" and (edge["node"]["text"] or "").strip()
+        and not any(edge["node"].get(key) for key in ("isOwnEngagement", "isHidden", "isDeleted"))
+    ]
+
+
+def reply(comment_id, text):
+    # One attempt only: repeating this after a lost answer could post the reply twice.
+    result = ask(REPLY, {"input": {"engagementId": comment_id, "engagementType": "comment", "text": text}}, attempts=1)["replyToEngagement"]
+    if result["__typename"] != "ReplyToEngagementSuccess":
+        raise PostingError(f"Buffer did not send the reply: {result.get('message', result['__typename'])}")
 
 
 def main():

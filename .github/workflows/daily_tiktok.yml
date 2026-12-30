@@ -61,9 +61,10 @@ jobs:
 
       - name: Check the code
         run: |
-          python -m py_compile common.py export_branding.py research_trends.py posting.py pipeline.py update_metrics.py
+          python -m py_compile common.py export_branding.py research_trends.py posting.py pipeline.py update_metrics.py channel_check.py
           python common.py
           python tests/test_posting.py
+          python tests/test_channel_check.py
           node --check renderer/scenes.js
           node --check renderer/player.js
 

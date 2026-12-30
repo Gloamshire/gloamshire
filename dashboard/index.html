@@ -208,6 +208,15 @@
     row.append(make("dt", name), make("dd", value));
     $("facts").append(row);
   }
+  fetch("https://raw.githubusercontent.com/Gloamshire/gloamshire/status/status.json", { cache: "no-store" })
+    .then((reply) => (reply.ok ? reply.json() : Promise.reject()))
+    .then((check) => {
+      const row = make("div");
+      const result = check.ok ? "All good" : check.problems.join(". ");
+      row.append(make("dt", "Upload check"), make("dd", `${result} (${when.format(new Date(check.checked_at))})`));
+      $("facts").append(row);
+    })
+    .catch(() => {}); // the row is left out until the first check has run
 
   /* ---- arcs ---- */
   const active = slots.filter((s) => s.status === "active");

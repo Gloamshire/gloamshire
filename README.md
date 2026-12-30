@@ -26,6 +26,12 @@ Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached t
 
 The first live episode is Part 1 of the first story in `stories/` that hasn't been posted. To stop posting, delete the secret. If a post fails, the next day's run fails too and GitHub emails the repository owner.
 
+## Evening check
+
+After the upload time, `.github/workflows/evening_check.yml` checks that the episode went out, tomorrow's is ready, the last runs worked and the dashboard loads. It resends a post that TikTok turned down and rebuilds a missing episode, once each. Anything else fails the run, so GitHub emails the owner. The result is on the `status` branch.
+
+At about 21:30 London time a scheduled Claude task reads that result. It looks for the cause of any problem and proposes a fix as a pull request, which is never merged automatically. It also drafts replies to new comments, following [REPLIES.md](REPLIES.md). `.github/workflows/send_replies.yml` checks them and sends them through Buffer. Nobody reads the replies before they are sent. To stop them, disable that workflow.
+
 ## New stories
 
 A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 4 episodes are left, the daily run fails so that GitHub emails the owner.

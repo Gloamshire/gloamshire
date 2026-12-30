@@ -1,0 +1,49 @@
+name: Send comment replies
+
+# The evening Claude task pushes replies.json to a claude/replies- branch. Only that file is read;
+# the checks and the sending code are main's. The branch is deleted afterwards.
+on:
+  push:
+    branches: ["claude/replies-**"]
+
+concurrency:
+  group: send-replies
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the replies and the comments they answer
+        env:
+          COMMIT: ${{ github.sha }}
+        run: |
+          git fetch -q --depth 1 origin "$COMMIT"
+          git show "$COMMIT:replies.json" > "$RUNNER_TEMP/replies.json"
+          git fetch -q --depth 1 origin status
+          git show FETCH_HEAD:status.json > "$RUNNER_TEMP/status.json"
+
+      - name: Check and send the replies
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
+        run: python channel_check.py reply "$RUNNER_TEMP/replies.json" "$RUNNER_TEMP/status.json"
+
+      - name: Delete the branch
+        if: always()
+        env:
+          BRANCH: ${{ github.ref }}
+        run: git push -q origin --delete "$BRANCH"

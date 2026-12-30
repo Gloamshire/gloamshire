@@ -4,7 +4,7 @@ name: Add new stories
 # and nothing else: a branch that touches any other file, or fails a check, is refused.
 on:
   push:
-    branches: ["claude/**"]
+    branches: ["claude/**", "!claude/replies-**", "!claude/fix-**"]
 
 concurrency:
   group: add-stories
