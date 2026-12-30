@@ -1,5 +1,5 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T00:16:08+00:00",
+ "generated_at": "2026-12-30T00:21:43+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "dry_run",
@@ -33,7 +33,13 @@ window.DASHBOARD_DATA = {
   "eligible": false,
   "net_by_month": []
  },
- "errors": [],
+ "errors": [
+  {
+   "at": "2026-12-30T00:21:43+00:00",
+   "stage": "posting",
+   "message": "No TikTok channel is connected in Buffer"
+  }
+ ],
  "slots": [
   {
    "slot": 1,
