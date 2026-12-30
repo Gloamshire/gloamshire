@@ -1,6 +1,11 @@
 {
   "version": 1,
-  "snapshots": [],
+  "snapshots": [
+    {
+      "date": "2026-12-30",
+      "lifetime_views": 0
+    }
+  ],
   "api_spend": [],
   "errors": [
     {
@@ -53,16 +58,16 @@
   "summary": {
     "followers": null,
     "followers_gain_7d": null,
-    "lifetime_views": null,
-    "views_30d": null,
+    "lifetime_views": 0,
+    "views_30d": 0,
     "qualified_views_30d": null,
     "completion_rate": null,
     "average_watched": null,
     "top_arc": null,
-    "videos_posted": null,
-    "average_views": null,
+    "videos_posted": 1,
+    "average_views": 0,
     "daily_views": [],
-    "last_reading": null,
+    "last_reading": "2026-12-30",
     "episodes_made": 10,
     "spend_month_gbp": 0,
     "spend_total_gbp": 0,
@@ -71,6 +76,21 @@
     "eligible": false,
     "net_by_month": []
   },
-  "updated_at": "2026-12-30T17:27:49+00:00",
-  "episodes": []
+  "updated_at": "2026-12-30T19:34:28+00:00",
+  "episodes": [
+    {
+      "episode": "The Eleventh Lamp, part 1 of 4",
+      "arc": "The Eleventh Lamp",
+      "part": 1,
+      "mood": "dark",
+      "posted_at": "2026-12-30T19:10:35.478Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "average_seconds": 0,
+      "duration": 74.38,
+      "updated_at": "2026-12-30T00:35:58.702Z"
+    }
+  ]
 }
