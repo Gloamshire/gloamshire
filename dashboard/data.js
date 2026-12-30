@@ -1,9 +1,9 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T16:47:53+00:00",
+ "generated_at": "2026-12-30T16:50:19+00:00",
  "pipeline": {
   "status": "error",
   "mode": "live",
-  "last_run": "2026-12-30T16:46:27+00:00",
+  "last_run": "2026-12-30T16:50:19+00:00",
   "next_publish": [
    "2026-12-30T19:02:00+00:00",
    "2026-12-31T18:54:00+00:00"
@@ -35,6 +35,16 @@ window.DASHBOARD_DATA = {
   "net_by_month": []
  },
  "errors": [
+  {
+   "at": "2026-12-30T16:50:19+00:00",
+   "stage": "pipeline slot 3",
+   "message": "TypeError: library() takes 0 positional arguments but 1 was given"
+  },
+  {
+   "at": "2026-12-30T16:50:19+00:00",
+   "stage": "pipeline slot 2",
+   "message": "TypeError: library() takes 0 positional arguments but 1 was given"
+  },
   {
    "at": "2026-12-30T16:46:27+00:00",
    "stage": "pipeline slot 3",
@@ -138,7 +148,7 @@ window.DASHBOARD_DATA = {
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-30T16:46:26+00:00",
+  "generated_at": "2026-12-30T16:50:19+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
