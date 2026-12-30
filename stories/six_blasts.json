@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 12,
+  "title": "Six Blasts",
+  "premise": "Volunteer rescuer Kerry Ames hears a distress whistle on Mossop Fell three nights running, but her team can find nobody there.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "Six Blasts",
+      "hook_text": "Someone is whistling for help. Nobody's there.",
+      "hook_second": "Then the whistle rang like a telephone.",
+      "summary": "A whistle calls for help from an empty chapel. It is a starling, and Kerry Ames follows its other sounds to the farmer trapped in the cellar where it learned the call.",
+      "caption": "A rescue team searched for three nights. One volunteer went back for a fourth.",
+      "question": "Would you have gone home to bed?",
+      "fact": "On British hills, six whistle blasts in a row is a distress signal.",
+      "fact_beat": 4,
+      "beats": [
+        {"text": "For three nights, a rescue team hunted Mossop Fell for a whistle.", "scene": "woods", "object": "none", "label": "", "figures": 3, "camera": "push_in", "sfx": "impact"},
+        {"text": "It blew six times, stopped, and blew six more.", "scene": "clue", "object": "watch", "label": "SIX", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Kerry Ames, a volunteer, checked every wall and gully.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Six blasts in a row is the hill signal for distress.", "scene": "document", "object": "none", "label": "SIX BLASTS", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "She blew three in reply, and the same six came back.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "It seemed to come from the old chapel, locked and empty.", "scene": "map", "object": "none", "label": "OLD CHAPEL", "figures": 0, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "She waited there on the fourth evening.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "The whistler was a starling, sitting on the gutter.", "scene": "board", "object": "none", "label": "A STARLING", "figures": 0, "camera": "tilt_up", "sfx": "impact"},
+        {"text": "Her team leader laughed, and sent everyone home.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "none"},
+        {"text": "But starlings copy what they hear, so where had it heard that?", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Between whistles, it creaked like a pump and clucked like a hen.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "Then it rang like an old telephone, loud enough for a farmyard.", "scene": "clue", "object": "phone", "label": "RING RING", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Only Alf Gedge had a telephone bell bolted to his yard wall.", "scene": "map", "object": "none", "label": "HIGH INTAKE", "figures": 0, "camera": "pan_right", "sfx": "ping"},
+        {"text": "She rang him from the chapel steps, and nobody picked up.", "scene": "clue", "object": "phone", "label": "NO ANSWER", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "In his yard were hens, a rusty pump, and no Alf.", "scene": "street", "object": "none", "label": "", "figures": 0, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "Then, from under the wash house floor, came six thin blasts.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Hang on, Alf, I'm coming, she shouted, again and again.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "tilt_down", "sfx": "none"},
+        {"text": "A dresser had fallen across the cellar trapdoor, shutting him below.", "scene": "clue", "object": "box", "label": "CELLAR", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "He had spent four days there, living on bottled plums.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "Now a starling sits on his roof, yelling Hang on, Alf, in her voice.", "scene": "woods", "object": "none", "label": "", "figures": 0, "camera": "tilt_up", "sfx": "whoosh"}
+      ]
+    }
+  ]
+}
