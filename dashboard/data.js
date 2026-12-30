@@ -1,15 +1,15 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T01:48:33+00:00",
+ "generated_at": "2026-12-30T06:44:27+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T00:35:58+00:00",
+  "last_run": "2026-12-30T06:44:26+00:00",
   "next_publish": [
-   "2026-12-30T19:02:00+00:00"
+   "2026-12-31T18:54:00+00:00"
   ],
   "daily_slots": 1,
   "fps": 30,
-  "episodes_ready": 7,
+  "episodes_ready": 22,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -21,11 +21,11 @@ window.DASHBOARD_DATA = {
   "qualified_views_30d": null,
   "completion_rate": null,
   "top_arc": null,
-  "videos_posted": 1,
+  "videos_posted": 2,
   "average_views": null,
   "daily_views": [],
   "last_reading": null,
-  "episodes_made": 3,
+  "episodes_made": 4,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -50,7 +50,7 @@ window.DASHBOARD_DATA = {
     "premise": "Skerrow's harbour wall has ten lamps, but the council has paid to light eleven since 1987. Auditor Nell Prior comes to find out why.",
     "mood": "dark",
     "voice": "bm_lewis",
-    "next_episode": 2,
+    "next_episode": 3,
     "total_episodes": 4
    }
   },
@@ -68,6 +68,20 @@ window.DASHBOARD_DATA = {
   }
  ],
  "recent": [
+  {
+   "slot": 1,
+   "series": "The Gloam Coast",
+   "arc_title": "The Eleventh Lamp",
+   "arc_source": "builtin",
+   "part": 2,
+   "total_parts": 4,
+   "title": "Linnet, in",
+   "voice": "bm_lewis",
+   "mood": "dark",
+   "duration": 73.5,
+   "publish_at": "2026-12-31T18:54:00+00:00",
+   "live": true
+  },
   {
    "slot": 1,
    "series": "The Gloam Coast",
@@ -113,7 +127,7 @@ window.DASHBOARD_DATA = {
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-30T00:32:41+00:00",
+  "generated_at": "2026-12-30T06:40:55+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",

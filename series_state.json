@@ -20,9 +20,10 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 2,
+        "next_episode": 3,
         "summaries": [
-          "Nell Prior counts ten lamps by day and eleven after midnight, the last one far out at sea. The 1987 order for it was signed by her own mother, who said she had never been to Skerrow."
+          "Nell Prior counts ten lamps by day and eleven after midnight, the last one far out at sea. The 1987 order for it was signed by her own mother, who said she had never been to Skerrow.",
+          "The harbour log shows the Linnet, lost in 1987 with Daniel Hale aboard, docking on every spring tide. The eleventh lamp marks the only safe channel. Tonight's entry is already written, and the ink is wet."
         ],
         "started_at": "2026-12-30T00:32:41+00:00"
       }
@@ -81,6 +82,20 @@
       "mood": "dark",
       "duration": 74.38,
       "publish_at": "2026-12-30T19:02:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 1,
+      "series": "The Gloam Coast",
+      "arc_title": "The Eleventh Lamp",
+      "arc_source": "builtin",
+      "part": 2,
+      "total_parts": 4,
+      "title": "Linnet, in",
+      "voice": "bm_lewis",
+      "mood": "dark",
+      "duration": 73.5,
+      "publish_at": "2026-12-31T18:54:00+00:00",
       "live": true
     }
   ]
