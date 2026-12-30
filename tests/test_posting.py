@@ -107,7 +107,7 @@ def main():
         assert base64.b64decode(metadata["organizationId"]) == b"org1"
         post = state["created"][0]
         assert post["dueAt"] == "2027-07-01T18:04:00.000Z", "summer time must be converted to UTC"
-        assert post["metadata"]["tiktok"]["isAiGenerated"] is True
+        assert post["metadata"]["tiktok"]["isAiGenerated"] is False
         assert (post["schedulingType"], post["mode"], post["text"]) == ("automatic", "customScheduled", caption)
         assert post["assets"] == [{"video": {"id": "asset1"}}]
 

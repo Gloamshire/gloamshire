@@ -185,7 +185,7 @@ def upload(channel, video):
 
 
 def schedule(channel, video, caption, publish_at, label):
-    """Upload the video and schedule it. TikTok requires its AI-generated setting for realistic AI voices. `label` is the caption text that names this part."""
+    """Upload the video and schedule it. TikTok's AI-generated setting is optional for cartoon pictures with a generic computer voice, and the owner wants it off. Realistic pictures or a real person's voice would need it on. `label` is the caption text that names this part."""
     if already_posted(channel, label):
         print(f"{label} is already in Buffer, so it was not added again")
         return
@@ -200,7 +200,7 @@ def schedule(channel, video, caption, publish_at, label):
         "needsApproval": False,
         "aiAssisted": True,
         "assets": [{"video": {"id": asset_id}}],
-        "metadata": {"tiktok": {"isAiGenerated": True}},
+        "metadata": {"tiktok": {"isAiGenerated": False}},
     }}, attempts=1)["createPost"]
     if result["__typename"] != "PostActionSuccess":
         raise PostingError(f"Buffer did not accept the post: {result.get('message', result['__typename'])}")

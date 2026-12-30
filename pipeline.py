@@ -905,7 +905,7 @@ def upload(video, caption, publish_at, arc, part, series):
         "caption": caption,
         "publish_at": publish_at.isoformat(),
         "timezone": "Europe/London",
-        "is_aigc": "true",
+        "is_aigc": "false",
         "playlist": series["name"],
         "idempotency_key": f"{arc['started_at']}-{part}",
     }
@@ -959,7 +959,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
     write_json(video.with_suffix(".json"), {
         "caption": caption,
         "publish_at": publish_at.isoformat(),
-        "is_aigc": "true",
+        "is_aigc": "false",
         "voice": arc["voice"],
         "speed": round(speed, 3),
         "duration": round(actual, 2),
