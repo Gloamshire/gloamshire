@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "fallback",
+  "source": "headlines",
   "pacing": {
     "target_duration_s": [
       72,
@@ -117,7 +117,11 @@
   },
   "trend_notes": [
     "Serialised stories hold viewers best when each part ends on a new question.",
-    "Evening posts suit a mystery audience in the UK. Check against your own analytics."
+    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
+    "In the news: The Vogue Business TikTok Trend Tracker - Vogue",
+    "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify",
+    "In the news: 2026 TikTok News: The Definitive Timeline for Creators - Metricool",
+    "In the news: 31 brands winning Gen Z: consumer trends and insights 2026 - ContentGrip"
   ],
-  "generated_at": "2026-12-30T20:51:18+00:00"
+  "generated_at": "2026-12-30T23:21:06+00:00"
 }
