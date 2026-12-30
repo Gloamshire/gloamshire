@@ -28,8 +28,8 @@ def main():
     check = lambda now, history, posts, retried, slots=(1,): channel_check.assess(now, history, posts, retried, slots)
 
     assert check(NOW, both, [post("sent")], []) == ([], [], False), "a normal evening"
-    assert not check(NOW, both[:2], [post("sent")], [])[2], "the day after tomorrow can wait for the night build"
-    assert check(NOW, both[:1], [post("sent")], [])[2], "a missing episode tomorrow starts a build"
+    assert not check(NOW, both[:1], [post("sent")], [])[2], "tomorrow can wait for the night build"
+    assert check(NOW, [episode(1, NOW - timedelta(days=1))], [post("sent")], [])[2], "a missing episode today starts a build"
     assert "not in Buffer" in check(NOW, both, [], [])[0][0]
     assert "is late" in check(NOW, both, [post("scheduled")], [])[0][0]
     problems, resend, _ = check(NOW, both, [post("error", "Rejected")], [])
@@ -37,7 +37,7 @@ def main():
     problems, resend, _ = check(NOW, both, [post("error", "Rejected")], ["p1"])
     assert not resend and "Rejected" in problems[0], "a second failure is reported"
     assert check(NOW, [episode(1, today_due(), live=False), tomorrow], [], [])[0] == ["0 of today's 1 episodes were made"], "test runs don't count"
-    assert check(NOW, both, [post("sent")], [], (1, 2)) == ([], [], True), "a story that hasn't started isn't missed today"
+    assert check(NOW, both, [post("sent")], [], (1, 2)) == ([], [], False), "a story that hasn't started isn't missed today"
     problems, _, rebuild = check(NOW, [*both, episode(1, NOW - timedelta(days=2), slot=2)], [post("sent")], [], (1, 2))
     assert problems == ["1 of today's 2 episodes were made"] and rebuild, "every running story is checked"
     early = NOW.replace(hour=1)

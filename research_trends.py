@@ -68,18 +68,19 @@ FALLBACK_BRIEF = {
         "max_words_per_group": 4,
         "style": "bold capitals, word-synced, current word in sodium orange",
     },
-    # Local Europe/London start times, one per running story: evening, lunchtime, night, morning.
+    # Local Europe/London start times, one per running story: evening, lunchtime, night, morning,
+    # late evening, afternoon, late morning.
     # Weekday 0 is Monday. Buffer (September 2026) ranks 13:00 Monday and Thursday, 22:00 and 06:00-07:00 midweek,
     # 18:00 and 22:00 Friday, 15:00-17:00 Saturday, 09:00 and 13:00 Sunday. Sprout Social (2026) favours 13:00-20:00 on weekdays.
-    # Keep them at least 3 hours 44 minutes apart: the 3.5-hour gap plus jitter.
+    # Keep them at least 1 hour 59 minutes apart: the smallest gap plus jitter.
     "posting_windows": {
-        "0": ["17:30", "13:00", "21:30", "08:00"],
-        "1": ["18:00", "14:00", "22:00", "06:45"],
-        "2": ["18:00", "13:30", "22:00", "06:45"],
-        "3": ["17:30", "13:00", "22:00", "06:45"],
-        "4": ["18:00", "14:00", "22:00", "07:30"],
-        "5": ["16:30", "12:45", "20:30", "09:00"],
-        "6": ["17:30", "13:00", "21:15", "09:00"],
+        "0": ["17:30", "13:00", "21:30", "08:00", "19:30", "15:30", "11:00"],
+        "1": ["18:00", "14:00", "22:00", "06:45", "20:00", "16:00", "12:00"],
+        "2": ["18:00", "13:30", "22:00", "06:45", "20:00", "15:45", "11:30"],
+        "3": ["17:30", "13:00", "22:00", "06:45", "19:45", "15:15", "11:00"],
+        "4": ["18:00", "14:00", "22:00", "07:30", "20:00", "16:00", "12:00"],
+        "5": ["17:00", "13:00", "21:00", "09:00", "19:00", "15:00", "11:00"],
+        "6": ["17:30", "13:00", "21:30", "09:00", "19:30", "15:15", "11:00"],
     },
     "trend_notes": [
         "Serialised stories hold viewers best when each part ends on a new question.",

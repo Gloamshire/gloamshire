@@ -1,12 +1,12 @@
 # Gloamshire
 
-Fictional British mysteries, told in parts. Four stories run side by side, with a new part of each every day, made entirely on GitHub Actions.
+Fictional British mysteries, told in parts. Seven stories run side by side, with a new part of each every day, made entirely on GitHub Actions.
 
 The stories are original fiction. Scripts, narration and animation are made with AI, and every post carries TikTok's AI-generated label, which TikTok requires for realistic AI voices.
 
 ## What runs each day
 
-At 05:55 UTC, and again at 22:50 to fill the queue once the day's posts have gone out, `.github/workflows/daily_tiktok.yml`:
+At 05:55 UTC, and again at 14:50 and 22:50 to top up the queue as posts go out, `.github/workflows/daily_tiktok.yml`:
 
 1. exports the brand SVGs to PNG (`export_branding.py`)
 2. refreshes the style brief (`research_trends.py`)
@@ -17,7 +17,7 @@ Until `BUFFER_API_KEY` is set, the run is a test: the finished MP4 is attached t
 
 ## Automatic posting
 
-`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts and this uses up to nine.
+`posting.py` uploads each episode to Buffer, which publishes it on TikTok at the scheduled time with the AI-generated label on. Buffer's free plan is enough: it holds 10 scheduled posts, which is about a day and a half at seven a day.
 
 1. Connect the TikTok account to Buffer.
 2. In Buffer, open **Settings > API** and create a key with every permission ticked.
@@ -28,13 +28,13 @@ The first live episode is Part 1 of the first story in `stories/` that hasn't be
 
 ## Evening check
 
-After the upload time, `.github/workflows/evening_check.yml` checks that the episode went out, tomorrow's are ready, the last runs worked and the dashboard loads. It resends a post that TikTok turned down and rebuilds a missing episode, once each. Anything else fails the run, so GitHub emails the owner. The result is on the `status` branch.
+After the upload time, `.github/workflows/evening_check.yml` checks that the episodes went out, all of today's were made, the last runs worked and the dashboard loads. It resends a post that TikTok turned down and rebuilds a missing episode, once each. Anything else fails the run, so GitHub emails the owner. The result is on the `status` branch.
 
 At about 23:00 London time a scheduled Claude task reads that result. It looks for the cause of any problem and proposes a fix as a pull request, which is never merged automatically. It also drafts replies to new comments, following [REPLIES.md](REPLIES.md). `.github/workflows/send_replies.yml` checks them and sends them through Buffer. Nobody reads the replies before they are sent. To stop them, disable that workflow.
 
 ## New stories
 
-A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 16 episodes (four days) are left, the daily run fails so that GitHub emails the owner.
+A scheduled Claude task follows [stories/README.md](stories/README.md), writes new stories before the saved ones run out, and pushes them to a `claude/` branch. `.github/workflows/add_stories.yml` checks them and copies them to main. It refuses a branch that changes anything other than new story files. Nobody reads the stories before they are posted. When fewer than 14 episodes (two days) are left, the daily run fails so that GitHub emails the owner.
 
 ## Learning from the figures
 
@@ -51,7 +51,7 @@ In **Settings > Secrets and variables > Actions**:
 | `TIKTOK_CHANNEL` | Variable | TikTok username. Only needed when Buffer has more than one TikTok channel. |
 | `SCHEDULER_UPLOAD_URL` | Secret | Instead of Buffer: an https address that receives finished videos. |
 | `SCHEDULER_API_KEY` | Secret | Optional bearer token for that address. |
-| `DAILY_SLOTS` | Variable | Stories running side by side, 1 to 4, with one part of each a day. Default 1, set to 4. |
+| `DAILY_SLOTS` | Variable | Stories running side by side, 1 to 7, with one part of each a day. Default 1, set to 7. |
 | `VIDEO_FPS` | Variable | 24 to 60. Default 30. |
 
 That address receives a multipart form: `video`, `caption`, `publish_at`, `timezone`, `is_aigc=true`, `playlist` and `idempotency_key`. Most scheduling apps need a small adapter to accept this.

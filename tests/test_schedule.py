@@ -32,7 +32,7 @@ def main():
     for _ in range(50):
         jobs = pipeline.plan_posts(at("2026-12-30T14:10"), slots, WINDOWS, history, ["15:30", "22:30"])
         assert [slot for slot, _ in jobs][:2] == [2, 3] and len(jobs) == 7, jobs
-        assert jobs[0][1] == at("2026-12-30T15:30") and jobs[1][1] == at("2026-12-30T22:32"), jobs
+        assert jobs[0][1] == at("2026-12-30T15:30") and jobs[1][1] == at("2026-12-30T22:30"), jobs
         everything = [moment for _, moment in jobs] + [at("2026-12-30T19:02"), at("2026-12-31T18:54")]
         assert spaced(everything), everything
         # The same build again has nothing to do.
@@ -47,43 +47,43 @@ def main():
     assert {m.date() for _, m in jobs} == {morning.date() + timedelta(days=ahead) for ahead in (1, 2)}
     usual = today + [booked(slot, f"2027-07-06T{time}") for slot, time in ((1, "17:30"), (2, "13:45"), (3, "21:15"))]
     jobs = pipeline.plan_posts(morning, slots, WINDOWS, usual)
-    assert sorted(slot for slot, _ in jobs) == slots and len(usual) + len(jobs) == pipeline.MAX_WAITING, "Buffer's queue never overflows"
+    assert sorted(slot for slot, _ in jobs) == slots and len(usual) + len(jobs) <= pipeline.MAX_WAITING, "Buffer's queue never overflows"
     extra = usual + [booked(1, f"2027-07-0{day}T10:00") for day in (8, 9)]
-    assert len(pipeline.plan_posts(morning, slots, WINDOWS, extra)) == 1, "stops when the queue is full"
+    assert len(pipeline.plan_posts(morning, slots, WINDOWS, extra)) == 2, "stops when the queue is full"
     jobs = pipeline.plan_posts(morning, slots, WINDOWS, today[:2])
     assert len(jobs) == 7 and jobs[0][0] == 3 and jobs[0][1].date() == morning.date()
     assert len(pipeline.plan_posts(at("2027-07-05T21:00"), slots, WINDOWS, today[:2])) == 6, "too late for today"
 
-    # Four a day, every weekday: tomorrow is always complete, the queue never overflows and the night build fills two days.
-    four = [1, 2, 3, 4]
+    # Seven a day, every weekday, with the three daily builds: each day is complete before it starts and the queue never overflows.
+    seven = list(range(1, 8))
     for first in range(7):
-        history, start = [], at("2027-07-05T07:00") + timedelta(days=first)
-        for step in range(8):
-            now = start + timedelta(days=step // 2, hours=0 if step % 2 == 0 else 16.8)
+        history, start = [], at("2027-07-05T00:10") + timedelta(days=first)
+        for step in range(12):  # builds at about 00:10, 07:10 and 16:10
+            now = start + timedelta(days=step // 3, hours=(0, 7, 16)[step % 3])
             history += [{"slot": slot, "publish_at": moment.isoformat(), "live": True}
-                        for slot, moment in pipeline.plan_posts(now, four, WINDOWS, history)]
+                        for slot, moment in pipeline.plan_posts(now, seven, WINDOWS, history)]
             times = [datetime.fromisoformat(item["publish_at"]) for item in history]
-            days = [sum(moment.date() == (now + timedelta(days=ahead)).date() for moment in times) for ahead in (1, 2)]
             assert spaced(times), times
             assert sum(moment > now for moment in times) <= pipeline.MAX_WAITING
-            assert days[0] == 4 and (step % 2 == 0 or days[1] == 4), (now, days)
-    # Going from three to four a day adds to the queue and moves nothing in it.
-    queue = [booked(slot, when) for slot, when in ((2, "2026-12-30T22:32"), (2, "2026-12-31T13:51"), (1, "2026-12-31T18:54"), (3, "2026-12-31T22:24"),
-                                                   (2, "2027-01-01T13:50"), (1, "2027-01-01T17:30"), (3, "2027-01-01T21:19"))]
-    jobs = pipeline.plan_posts(at("2026-12-30T20:30"), four, WINDOWS, queue)
-    assert [(slot, moment.day) for slot, moment in jobs] == [(4, 31), (4, 1)], jobs
+            assert sum(moment.date() == now.date() for moment in times) == 7, (now, times)
+    # Going up to seven a day adds to the queue and moves nothing in it.
+    queue = [booked(slot, when) for slot, when in ((4, "2026-12-31T06:45"), (2, "2026-12-31T13:51"), (1, "2026-12-31T18:54"), (3, "2026-12-31T22:24"),
+                                                   (4, "2027-01-01T07:30"), (2, "2027-01-01T13:50"), (1, "2027-01-01T17:30"), (3, "2027-01-01T21:19"))]
+    jobs = pipeline.plan_posts(at("2026-12-30T22:45"), seven, WINDOWS, queue)
+    assert {(slot, moment.day) for slot, moment in jobs} == {(5, 31), (6, 31)}, jobs
+    assert spaced([moment for _, moment in jobs] + [datetime.fromisoformat(item["publish_at"]) for item in queue])
 
     caption = pipeline.post_caption({"title": "The Test", "total_episodes": 4}, 1, {"caption": "A caption."})
     assert "The Test, part 1 of 4." in caption and " AI" not in caption, caption
 
     # Stories starting together must be different ones.
-    slots = four
+    slots = seven
     state = {"arcs_started": 0, "history": [], "slots": [{"slot": n, "status": "active", "arc": None} for n in slots]}
     ready = pipeline.episodes_ready(state, live=True)
     for slot, series in zip(state["slots"], pipeline.SERIES):
         pipeline.ensure_arc(slot, series, state, {}, live=True)
     titles = [slot["arc"]["title"] for slot in state["slots"]]
-    assert len(set(titles)) == 4, titles
+    assert len(set(titles)) == 7, titles
     assert pipeline.episodes_ready(state, live=True) == ready, "starting a story doesn't change how many parts are left"
     brief = json.loads((pipeline.ROOT / "style_brief.json").read_text(encoding="utf-8"))
     for slot, series in zip(state["slots"], pipeline.SERIES):

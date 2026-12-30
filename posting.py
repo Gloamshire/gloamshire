@@ -163,7 +163,7 @@ def utc(moment):
 
 def already_posted(channel, label):
     """True when this part is scheduled or sent, so running a build again never posts it twice."""
-    since = utc(datetime.now(timezone.utc) - timedelta(days=7))  # Buffer lists 50 posts at a time
+    since = utc(datetime.now(timezone.utc) - timedelta(days=4))  # Buffer lists 50 posts at a time
     return any(label in post["text"] for post in posts(channel, ["scheduled", "sending", "sent"], createdAt={"start": since}))
 
 
@@ -214,7 +214,7 @@ def failed_posts(channel):
     return posts(channel, ["error"], dueAt={"start": utc(now - timedelta(hours=26)), "end": utc(now)})
 
 
-def results(channel, days=12):
+def results(channel, days=6):
     """Sent posts of the last days that TikTok has figures for. Buffer updates the figures once a day."""
     since = utc(datetime.now(timezone.utc) - timedelta(days=days))
     edges = ask(RESULTS, {"input": {

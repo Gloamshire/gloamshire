@@ -1,7 +1,7 @@
 """Write, voice, animate, mix and schedule the day's Gloamshire episodes.
 
 Runs on GitHub Actions. Settings (environment variables):
-  DAILY_SLOTS           1 to 4 episodes a day, one per series slot (default 1)
+  DAILY_SLOTS           1 to 7 episodes a day, one per series slot (default 1)
   TODAY_AT              optional London times such as "15:30,22:30" for stories with nothing out today
   VIDEO_FPS             24 to 60 (default 30)
   ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
@@ -57,10 +57,10 @@ MIN_DURATION = 65.0
 TARGET_DURATION = (72.0, 80.0)
 SHOT_LENGTH = (2.5, 4.0)
 END_CARD_SECONDS = 2.8
-MIN_GAP = timedelta(hours=3, minutes=30)
+MIN_GAP = timedelta(hours=1, minutes=45)  # seven a day don't fit between morning and night any further apart
 JITTER_MINUTES = 7
 DAYS_AHEAD = 2      # finished episodes are kept for today and up to this many days after it
-MAX_WAITING = 9     # Buffer's free plan holds 10 scheduled posts
+MAX_WAITING = 10    # what Buffer's free plan holds
 JSON_ATTEMPTS = 3
 
 SCENES = ["harbour", "sea", "street", "room", "corridor", "map", "clue", "board",
@@ -75,6 +75,9 @@ SERIES = [
     {"slot": 2, "name": "The Night Line", "setting": "a branch railway, last trains, signal boxes and empty platforms"},
     {"slot": 3, "name": "Harrow Wood", "setting": "villages, a big house and the wood between them"},
     {"slot": 4, "name": "Fallow Market", "setting": "a market town, its canal, church hall, allotments and small shops"},
+    {"slot": 5, "name": "The Salt Road", "setting": "a moorland road, an inn, farms and a weather station"},
+    {"slot": 6, "name": "Lantern Hill", "setting": "a hillside school, a theatre, a library and an observatory"},
+    {"slot": 7, "name": "The Lower Reach", "setting": "a river, its ferries, locks, mills and boatyards"},
 ]
 
 
@@ -106,7 +109,7 @@ def load_state():
 # ---------------------------------------------------------------- schedule
 
 def day_times(day, count, windows):
-    """Posting times for one day, at least 3.5 hours apart after jitter. The first is slot 1's, and so on."""
+    """Posting times for one day, at least MIN_GAP apart after jitter. The first is slot 1's, and so on."""
     spacing = MIN_GAP + timedelta(minutes=2 * JITTER_MINUTES)
     chosen = []
     for text in windows[str(day.weekday())]:
@@ -117,7 +120,7 @@ def day_times(day, count, windows):
         if len(chosen) == count:
             break
     if len(chosen) < count:
-        raise ValueError(f"Posting windows for {day:%A} can't fit {count} slots 3.5 hours apart")
+        raise ValueError(f"Posting windows for {day:%A} can't fit {count} slots far enough apart")
     return [moment + timedelta(minutes=random.randint(-JITTER_MINUTES, JITTER_MINUTES)) for moment in chosen]
 
 

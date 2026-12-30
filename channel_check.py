@@ -65,8 +65,8 @@ def assess(now, history, posts, retried, slots):
     made = sum((slot, today) in booked for slot in started)
     if afternoon and (made < len(started) or not started):
         problems.append(f"{made} of today's {len(started) or len(slots)} episodes were made")
-    # Four a day fill Buffer's queue, so only tomorrow is certain to be complete before the night build.
-    return problems, resend, afternoon and any((slot, today + timedelta(days=1)) not in booked for slot in slots)
+    # Seven a day fill Buffer's queue, so tomorrow is only complete after the night build. Today always should be.
+    return problems, resend, afternoon and made < len(started)
 
 
 def episode_states(now, history, posts):
@@ -138,9 +138,9 @@ def check(path):
             elif rebuilt != today:
                 gh("workflow", "run", "daily_tiktok.yml", "--ref", "main")
                 rebuilt = today
-                repaired.append("One of tomorrow's episodes was missing, so a new build was started")
+                repaired.append("One of today's episodes was missing, so a new build was started")
             else:
-                problems.append("One of tomorrow's episodes is missing, even after a second build")
+                problems.append("One of today's episodes is missing, even after a second build")
     except posting.PostingError as error:
         problems.append(str(error))
         channel, posts = None, []

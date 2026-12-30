@@ -37,6 +37,9 @@ TikTok usually unlocks Playlists at around 10,000 followers. Until yours appears
 | 2 | The Night Line | Branch railways, last trains, empty platforms | Active |
 | 3 | Harrow Wood | Villages, estates, the wood in the middle | Active |
 | 4 | Fallow Market | A market town, its canal, allotments and shops | Active |
+| 5 | The Salt Road | A moorland road, an inn, farms, a weather station | Active |
+| 6 | Lantern Hill | A school, a theatre, a library, an observatory | Active |
+| 7 | The Lower Reach | A river, its ferries, locks and mills | Active |
 
 ## Colour
 
