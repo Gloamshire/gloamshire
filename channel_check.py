@@ -66,6 +66,18 @@ def assess(now, history, posts, retried):
     return problems, resend, afternoon and today + timedelta(days=1) not in days
 
 
+def episode_states(now, history, posts):
+    """What Buffer says about each episode due around now. Only "sent" means it is on TikTok."""
+    states = []
+    for item in history:
+        due = datetime.fromisoformat(item["publish_at"])
+        if item["live"] and now - timedelta(hours=26) < due < now + timedelta(days=3):
+            found = {post["status"] for post in posts if label(item) in post["text"]}
+            state = "sent" if "sent" in found else ", ".join(sorted(found)) or "not in Buffer"
+            states.append({"episode": label(item), "due": due.astimezone(LONDON).isoformat(), "state": state})
+    return states
+
+
 def gh(*arguments):
     result = subprocess.run(["gh", *arguments], capture_output=True, text=True, timeout=120)
     if result.returncode:
@@ -86,7 +98,7 @@ def check(path):
     now = datetime.now(timezone.utc)
     before = read_json(path, {})
     today = now.astimezone(LONDON).date().isoformat()
-    problems, repaired, comments, logs = [], [], [], {}
+    problems, repaired, comments, episodes, logs = [], [], [], [], {}
     retried = before.get("retried", [])[-20:]
     rebuilt = before.get("rebuilt")
 
@@ -109,6 +121,7 @@ def check(path):
         history = read_json(ROOT / "series_state.json", {}).get("history", [])
         found, resend, rebuild = assess(now, history, posts, retried)
         problems += found
+        episodes = episode_states(now, history, posts)
         for post, name in resend:
             retried.append(post["id"])
             posting.publish_now(post["id"])
@@ -141,6 +154,7 @@ def check(path):
         "checked_at": now.isoformat(timespec="seconds"),
         "ok": not problems,
         "problems": problems,
+        "episodes": episodes,
         "repaired": [redact(item) for item in repaired],
         "logs": logs,
         "comments": comments,
@@ -149,6 +163,8 @@ def check(path):
     })
     for line in problems or ["No problems found"]:
         print(line)
+    for item in episodes:
+        print(f"{item['episode']}: {item['state']}, due {item['due']}")
     for line in repaired:
         print(f"Repaired: {line}")
     print(f"Comments waiting for a reply: {len(comments)}")

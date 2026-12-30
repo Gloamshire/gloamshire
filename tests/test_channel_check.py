@@ -40,6 +40,10 @@ def main():
     assert check(early, [episode(1, NOW)], [post("scheduled")], []) == ([], [], False), "nothing is expected before the morning build"
     assert check(NOW - timedelta(minutes=35), both, [post("sending")], [])[0] == [], "a post gets 20 minutes to go out"
 
+    states = channel_check.episode_states(NOW, [*both, episode(3, NOW, live=False)], [post("sent")])
+    assert [item["state"] for item in states] == ["sent", "not in Buffer"], "only live episodes, with Buffer's own word for each"
+    assert channel_check.episode_states(early, [today], [post("scheduled")])[0]["state"] == "scheduled"
+
     offered = {"c1", "c2"}
     good = [{"id": "c1", "text": "Count the lamps again."}, {"id": "c2", "text": "Part 2 is tomorrow."}]
     assert channel_check.check_replies(good, offered) == []
