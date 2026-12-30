@@ -7,7 +7,7 @@ on:
     branches: ["claude/lessons-**"]
 
 concurrency:
-  group: add-stories
+  group: save-lessons
   cancel-in-progress: false
 
 permissions:
