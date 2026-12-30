@@ -14,8 +14,8 @@ NOW = datetime(2027, 1, 5, 19, 40, tzinfo=timezone.utc)
 NAME = "Number Nine, part 1 of 4"
 
 
-def episode(part, due, live=True):
-    return {"arc_title": "Number Nine", "part": part, "total_parts": 4, "publish_at": due.isoformat(), "live": live}
+def episode(part, due, live=True, slot=1):
+    return {"slot": slot, "arc_title": "Number Nine", "part": part, "total_parts": 4, "publish_at": due.isoformat(), "live": live}
 
 
 def post(status, message=None):
@@ -25,7 +25,7 @@ def post(status, message=None):
 def main():
     today, tomorrow = episode(1, NOW - timedelta(minutes=40)), episode(2, NOW + timedelta(hours=23))
     both = [today, tomorrow]
-    check = channel_check.assess
+    check = lambda now, history, posts, retried, slots=(1,): channel_check.assess(now, history, posts, retried, slots)
 
     assert check(NOW, both, [post("sent")], []) == ([], [], False), "a normal evening"
     assert check(NOW, [today], [post("sent")], [])[2], "a missing episode for tomorrow starts a build"
@@ -35,7 +35,10 @@ def main():
     assert not problems and resend[0][1] == NAME, "a first failure is sent again"
     problems, resend, _ = check(NOW, both, [post("error", "Rejected")], ["p1"])
     assert not resend and "Rejected" in problems[0], "a second failure is reported"
-    assert check(NOW, [episode(1, today_due(), live=False), tomorrow], [], [])[0] == ["No episode was made for today"], "test runs don't count"
+    assert check(NOW, [episode(1, today_due(), live=False), tomorrow], [], [])[0] == ["0 of today's 1 episodes were made"], "test runs don't count"
+    assert check(NOW, both, [post("sent")], [], (1, 2)) == ([], [], True), "a story that hasn't started isn't missed today"
+    problems, _, rebuild = check(NOW, [*both, episode(1, NOW - timedelta(days=2), slot=2)], [post("sent")], [], (1, 2))
+    assert problems == ["1 of today's 2 episodes were made"] and rebuild, "every running story is checked"
     early = NOW.replace(hour=1)
     assert check(early, [episode(1, NOW)], [post("scheduled")], []) == ([], [], False), "nothing is expected before the morning build"
     assert check(NOW - timedelta(minutes=35), both, [post("sending")], [])[0] == [], "a post gets 20 minutes to go out"

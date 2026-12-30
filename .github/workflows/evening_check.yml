@@ -1,10 +1,11 @@
 name: Evening check
 
-# After the upload time: did today's episode go out, is tomorrow's ready, and are there comments to answer?
-# Three times, because GitHub can start scheduled runs late and a repair needs a second look.
+# After each upload time: did the episode go out, are tomorrow's ready, and are there comments to answer?
+# Twice at night, because GitHub can start scheduled runs late and a repair needs a second look.
 on:
   schedule:
-    - cron: "40 18,19,20 * * *"
+    - cron: "10 14,18,22 * * *"
+    - cron: "40 21 * * *"
   workflow_dispatch:
 
 concurrency:

@@ -33,11 +33,11 @@ def label(item):
 
 # ---------------------------------------------------------------- the check
 
-def assess(now, history, posts, retried):
+def assess(now, history, posts, retried, slots):
     """Compare what should have gone out with what Buffer says. Returns (problems, posts to send again, rebuild?)."""
     problems, resend = [], []
     live = [item for item in history if item["live"]]
-    days = {datetime.fromisoformat(item["publish_at"]).astimezone(LONDON).date() for item in live}
+    booked = {(item["slot"], datetime.fromisoformat(item["publish_at"]).astimezone(LONDON).date()) for item in live}
     today = now.astimezone(LONDON).date()
 
     for item in live:
@@ -61,9 +61,11 @@ def assess(now, history, posts, retried):
 
     # The morning build has finished long before the afternoon.
     afternoon = now.astimezone(LONDON).hour >= 12
-    if afternoon and today not in days:
-        problems.append("No episode was made for today")
-    return problems, resend, afternoon and today + timedelta(days=1) not in days
+    started = [slot for slot in slots if any(number == slot and day <= today for number, day in booked)]
+    made = sum((slot, today) in booked for slot in started)
+    if afternoon and (made < len(started) or not started):
+        problems.append(f"{made} of today's {len(started) or len(slots)} episodes were made")
+    return problems, resend, afternoon and any((slot, today + timedelta(days=1)) not in booked for slot in slots)
 
 
 def episode_states(now, history, posts):
@@ -118,8 +120,10 @@ def check(path):
         channel = posting.connect()
         window = {"start": posting.utc(now - timedelta(hours=30)), "end": posting.utc(now + timedelta(days=3))}
         posts = posting.posts(channel, ["scheduled", "sending", "sent", "error"], dueAt=window)
-        history = read_json(ROOT / "series_state.json", {}).get("history", [])
-        found, resend, rebuild = assess(now, history, posts, retried)
+        state = read_json(ROOT / "series_state.json", {})
+        history = state.get("history", [])
+        running = [slot["slot"] for slot in state.get("slots", []) if slot["status"] == "active"]
+        found, resend, rebuild = assess(now, history, posts, retried, running)
         problems += found
         episodes = episode_states(now, history, posts)
         for post, name in resend:
@@ -129,13 +133,13 @@ def check(path):
         if rebuild:
             busy = any(run["status"] != "completed" for run in last_runs("daily_tiktok.yml"))
             if busy:
-                repaired.append("Tomorrow's episode is being made now")
+                repaired.append("Tomorrow's episodes are being made now")
             elif rebuilt != today:
                 gh("workflow", "run", "daily_tiktok.yml", "--ref", "main")
                 rebuilt = today
-                repaired.append("Tomorrow's episode was missing, so a new build was started")
+                repaired.append("An episode for tomorrow was missing, so a new build was started")
             else:
-                problems.append("Tomorrow's episode is missing, even after a second build")
+                problems.append("An episode for tomorrow is missing, even after a second build")
     except posting.PostingError as error:
         problems.append(str(error))
         channel, posts = None, []

@@ -13,6 +13,8 @@ on:
         description: "Only check the TikTok connection (no new video)"
         type: boolean
         default: false
+      today_at:
+        description: "Times for stories with nothing out today, e.g. 15:30,22:30"
       followers:
         description: "Followers"
       lifetime_views:
@@ -65,6 +67,7 @@ jobs:
           python common.py
           python tests/test_posting.py
           python tests/test_channel_check.py
+          python tests/test_schedule.py
           node --check renderer/scenes.js
           node --check renderer/player.js
 
@@ -132,6 +135,7 @@ jobs:
           TIKTOK_CHANNEL: ${{ vars.TIKTOK_CHANNEL }}
           SCHEDULER_UPLOAD_URL: ${{ secrets.SCHEDULER_UPLOAD_URL }}
           SCHEDULER_API_KEY: ${{ secrets.SCHEDULER_API_KEY }}
+          TODAY_AT: ${{ inputs.today_at }}
         run: python pipeline.py
 
       # The dashboard and error log are updated even when the episode failed.
@@ -205,7 +209,7 @@ jobs:
 
       - name: Warn when stories are running out
         if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'false'
-        run: python tests/check_stories.py --at-least 4
+        run: python tests/check_stories.py --at-least 9
 
   pages:
     needs: build

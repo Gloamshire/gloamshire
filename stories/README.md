@@ -1,6 +1,6 @@
 # Writing Gloamshire stories
 
-Each `.json` file here is one story. The pipeline posts one episode a day, in `order`, and never reuses a story.
+Each `.json` file here is one story. The channel runs three stories side by side and posts one new part of each every day. When one ends, the next unused story starts, in `order`. No story is reused.
 
 ## The channel
 
@@ -29,7 +29,7 @@ Read every story already here first. A new one needs a different profession, pla
 
 Copy the layout of [number_nine.json](number_nine.json). The file name is the title in lower case with underscores.
 
-- `slot` is 1 and `order` is one more than the highest `order` here.
+- `slot` is always 1 (any of the three daily places can take any story) and `order` is one more than the highest `order` here.
 - `title`: at most 32 characters. `mood`: `dark`, `tense` or `curious`; vary it.
 - `premise`: one or two sentences. It appears on the public dashboard, so it must not give away the solution.
 - `episodes`: 4 parts. Each has `title`, `hook_text`, `summary`, `caption` and `beats`.

@@ -197,8 +197,6 @@
   const facts = [
     ["Pipeline", status],
     ["Last run", pipeline.last_run ? when.format(new Date(pipeline.last_run)) : "Never"],
-    ["Voice", VOICES[pipeline.voice] || "Not set yet"],
-    ["Mood", capital(pipeline.mood)],
     ["New episodes left", pipeline.episodes_ready === undefined ? "Not counted yet" : String(pipeline.episodes_ready)],
     ["API spend this month", pounds.format(summary.spend_month_gbp) + " (estimate)"],
     ["API spend in total", pounds.format(summary.spend_total_gbp) + " (estimate)"],
@@ -225,11 +223,12 @@
     const box = index ? make("div", null, "card") : $("arc");
     if (index) { box.style.marginTop = "12px"; $("arc").after(box); }
     if (!slot.arc) {
-      box.append(make("h3", slot.series), make("p", "The first story starts with the next run.", "muted"));
+      box.append(make("h3", `Story ${slot.slot}`), make("p", "The first story starts with the next run.", "muted"));
       return;
     }
     const done = slot.arc.next_episode - 1;
-    box.append(make("h3", `${slot.arc.title} (${slot.series})`), make("p", slot.arc.premise, "muted"));
+    box.append(make("h3", slot.arc.title), make("p", slot.arc.premise, "muted"),
+      make("p", `${capital(slot.arc.mood)}. Voice: ${VOICES[slot.arc.voice] || "not set yet"}.`, "muted"));
     const bar = make("div", null, "parts");
     bar.setAttribute("role", "img");
     bar.setAttribute("aria-label", `${done} of ${slot.arc.total_episodes} parts made`);
@@ -240,7 +239,7 @@
   });
   for (const slot of others) {
     const card = make("div", null, "card");
-    card.append(make("h3", slot.series), make("p", `Slot ${slot.slot} is set up. It needs its own stories before you switch it on.`, "muted"), make("span", "Paused", "state"));
+    card.append(make("h3", `Story ${slot.slot}`), make("p", "Not running. Raise DAILY_SLOTS on GitHub to post more stories a day.", "muted"), make("span", "Paused", "state"));
     $("slots").append(card);
   }
 

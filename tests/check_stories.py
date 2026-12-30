@@ -83,7 +83,7 @@ def main():
         sys.exit("\n".join(problems))
 
     state = pipeline.load_state()
-    left = pipeline.episodes_ready(state["slots"][0], state, live=True)
+    left = pipeline.episodes_ready(state, live=True)
     print(f"Stories checked: {len(seen)}. Next running order: {max(s['order'] for _, s in seen) + 1}. Episodes left to post: {left}")
     if "--at-least" in sys.argv and left < int(sys.argv[sys.argv.index("--at-least") + 1]):
         sys.exit(f"Only {left} new episodes are left. Add more stories before they run out")

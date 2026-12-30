@@ -2,6 +2,7 @@
 
 Runs on GitHub Actions. Settings (environment variables):
   DAILY_SLOTS           1 to 3 episodes a day, one per series slot (default 1)
+  TODAY_AT              optional London times such as "15:30,22:30" for stories with nothing out today
   VIDEO_FPS             24 to 60 (default 30)
   ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
   BUFFER_API_KEY        posts to TikTok through Buffer (see posting.py)
@@ -102,7 +103,7 @@ def load_state():
 # ---------------------------------------------------------------- schedule
 
 def day_times(day, count, windows):
-    """Best posting times for one day, at least 3.5 hours apart after jitter."""
+    """Posting times for one day, at least 3.5 hours apart after jitter. The first is slot 1's, and so on."""
     spacing = MIN_GAP + timedelta(minutes=2 * JITTER_MINUTES)
     chosen = []
     for text in windows[str(day.weekday())]:
@@ -114,20 +115,35 @@ def day_times(day, count, windows):
             break
     if len(chosen) < count:
         raise ValueError(f"Posting windows for {day:%A} can't fit {count} slots 3.5 hours apart")
-    jittered = [moment + timedelta(minutes=random.randint(-JITTER_MINUTES, JITTER_MINUTES)) for moment in chosen]
-    return sorted(jittered) if count > 1 else jittered
+    return [moment + timedelta(minutes=random.randint(-JITTER_MINUTES, JITTER_MINUTES)) for moment in chosen]
 
 
-def next_publish_times(now, count, windows, taken_days):
-    """First day whose slots are all still ahead and which has nothing scheduled yet."""
-    for offset in range(8):
+def plan_posts(now, slots, windows, history, today_at=()):
+    """Every episode still missing today and tomorrow, as (slot number, time), soonest first.
+
+    Running a build again only fills gaps, so it never adds an extra episode.
+    """
+    booked = [(item["slot"], datetime.fromisoformat(item["publish_at"]).astimezone(LONDON)) for item in history if item["live"]]
+    today_at = list(today_at)
+    planned = []
+    for offset in (0, 1):
         day = (now + timedelta(days=offset)).date()
-        if day.isoformat() in taken_days:
-            continue
-        times = day_times(day, count, windows)
-        if all(moment > now + timedelta(minutes=45) for moment in times):
-            return times
-    raise ValueError("No free posting day in the next week")
+        times = day_times(day, len(slots), windows)
+        for slot, moment in zip(slots, times):
+            if any(number == slot and other.date() == day for number, other in booked):
+                continue
+            if offset == 0 and today_at:
+                hour, minute = (int(part) for part in today_at.pop(0).split(":"))
+                moment = datetime.combine(day, time(hour, minute), tzinfo=LONDON)
+            # Move later when it would land too close to a post that is already booked.
+            for _, other in sorted(booked, key=lambda item: item[1]):
+                if abs(moment - other) < MIN_GAP:
+                    moment = other + MIN_GAP
+            if moment.date() != day or moment < now + timedelta(minutes=45):
+                continue
+            planned.append((slot, moment))
+            booked.append((slot, moment))
+    return sorted(planned, key=lambda item: item[1])
 
 
 # ---------------------------------------------------------------- story
@@ -260,23 +276,23 @@ def validate_episode(episode):
         beat["figures"] = max(0, min(3, int(beat["figures"])))
 
 
-def library(slot_number):
-    """Stories saved in the stories folder for one slot, in running order. These cost nothing to use."""
-    stories = [read_json(path, {}) for path in STORIES_DIR.glob("*.json")]
-    return sorted((s for s in stories if s["slot"] == slot_number), key=lambda s: s["order"])
+def library():
+    """Stories saved in the stories folder, in running order. These cost nothing to use."""
+    return sorted((read_json(path, {}) for path in STORIES_DIR.glob("*.json")), key=lambda story: story["order"])
 
 
-def unused_stories(slot_number, state, live_only=False):
+def unused_stories(state, live_only=False):
+    """Stories nobody has started. Any slot can take the next one."""
     used = {item["arc_title"] for item in state["history"] if item["live"] or not live_only}
-    return [story for story in library(slot_number) if story["title"] not in used]
+    used |= {slot["arc"]["title"] for slot in state["slots"] if slot["arc"] and (slot["arc"]["live"] or not live_only)}
+    return [story for story in library() if story["title"] not in used]
 
 
-def episodes_ready(slot, state, live):
-    """How many saved episodes are left before a slot runs out of new material."""
-    arc = slot["arc"]
-    current = arc["total_episodes"] - arc["next_episode"] + 1 if arc else 0
-    waiting = [s for s in unused_stories(slot["slot"], state, live_only=live) if not arc or s["title"] != arc["title"]]
-    return max(0, current) + sum(len(story["episodes"]) for story in waiting)
+def episodes_ready(state, live):
+    """How many saved episodes are left to make: the rest of the running stories, then the unused ones."""
+    running = [slot["arc"] for slot in state["slots"] if slot["status"] == "active" and slot["arc"]]
+    return (sum(max(0, arc["total_episodes"] - arc["next_episode"] + 1) for arc in running if arc["live"] or not live)
+            + sum(len(story["episodes"]) for story in unused_stories(state, live_only=live)))
 
 
 def builtin_arc(story, live):
@@ -322,8 +338,8 @@ def ensure_arc(slot, series, state, brief, live):
         return arc
 
     # Stories that only ever ran as tests still count as unused once posting is on.
-    fresh = unused_stories(slot["slot"], state, live_only=live)
-    replay = [] if live else library(slot["slot"])
+    fresh = unused_stories(state, live_only=live)
+    replay = [] if live else library()
     if fresh:
         arc = builtin_arc(fresh[0], live)
     elif os.environ.get("ANTHROPIC_API_KEY"):
@@ -917,8 +933,12 @@ def main():
     write_json(STATE_PATH, state)
 
     now = datetime.now(LONDON)
-    taken = {item["publish_at"][:10] for item in state["history"] if item["live"]}
-    times = next_publish_times(now, slots_wanted, brief["posting_windows"], taken)
+    today_at = [text.strip() for text in os.environ.get("TODAY_AT", "").split(",") if text.strip()]
+    jobs = plan_posts(now, list(range(1, slots_wanted + 1)), brief["posting_windows"], state["history"], today_at)
+    if not live:  # a test makes one episode per story
+        jobs = [job for number, job in enumerate(jobs) if job[0] not in {slot for slot, _ in jobs[:number]}]
+    if not jobs:
+        print("Everything up to tomorrow is already scheduled")
 
     channel = None
     if posting.enabled():
@@ -932,23 +952,29 @@ def main():
             return 1
 
     failed = False
-    for slot, series, publish_at in zip(state["slots"], SERIES, times):
+    stuck = set()
+    for number, publish_at in jobs:
+        if number in stuck:  # its next part can't go out before the one that failed
+            continue
         try:
-            make_episode(slot, series, state, brief, publish_at, live, fps, channel)
-        except Exception as error:  # one slot failing must not stop the others
+            make_episode(state["slots"][number - 1], SERIES[number - 1], state, brief, publish_at, live, fps, channel)
+        except Exception as error:  # one story failing must not stop the others
             failed = True
-            log_error(f"pipeline slot {slot['slot']}", f"{type(error).__name__}: {error}")
+            stuck.add(number)
+            log_error(f"pipeline slot {number}", f"{type(error).__name__}: {error}")
 
     active = [slot["arc"] for slot in state["slots"] if slot["status"] == "active" and slot["arc"]]
+    booked = [item["publish_at"] for item in state["history"] if item["live"]]
+    ahead = [moment for moment in booked if datetime.fromisoformat(moment) > now] if live else [moment.isoformat() for _, moment in jobs]
     metrics = load_metrics()
     metrics["pipeline"] = {
         "status": "error" if failed else "ok",
         "mode": "live" if live else "dry_run",
         "last_run": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "next_publish": [moment.isoformat() for moment in times],
+        "next_publish": sorted(ahead, key=datetime.fromisoformat),
         "daily_slots": slots_wanted,
         "fps": fps,
-        "episodes_ready": sum(episodes_ready(slot, state, live) for slot in state["slots"] if slot["status"] == "active"),
+        "episodes_ready": episodes_ready(state, live),
         "voice": active[0]["voice"] if active else None,
         "mood": active[0]["mood"] if active else None,
     }

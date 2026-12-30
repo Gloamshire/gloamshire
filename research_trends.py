@@ -68,16 +68,16 @@ FALLBACK_BRIEF = {
         "max_words_per_group": 4,
         "style": "bold capitals, word-synced, current word in sodium orange",
     },
-    # Local Europe/London start times, best first. Weekday 0 is Monday.
-    # Evening-led: UK guides agree most on 18:00-22:00, with lunch and morning as extras.
+    # Local Europe/London start times, one per running story. Weekday 0 is Monday.
+    # Sprout Social (2026) puts weekday peaks at 13:00-20:00; Buffer (2026) favours 21:00-22:00 midweek.
     "posting_windows": {
-        "0": ["19:00", "12:30", "08:00"],
-        "1": ["19:00", "12:30", "08:00"],
-        "2": ["19:00", "12:30", "08:00"],
-        "3": ["19:00", "12:30", "08:00"],
-        "4": ["18:30", "13:00", "08:00"],
-        "5": ["19:00", "11:00", "15:00"],
-        "6": ["19:00", "09:30", "14:30"],
+        "0": ["17:30", "13:45", "21:15"],
+        "1": ["17:30", "13:45", "21:15"],
+        "2": ["17:30", "13:45", "21:15"],
+        "3": ["17:30", "13:45", "21:15"],
+        "4": ["17:30", "13:45", "21:15"],
+        "5": ["17:30", "13:45", "21:15"],
+        "6": ["17:30", "13:45", "21:15"],
     },
     "trend_notes": [
         "Serialised stories hold viewers best when each part ends on a new question.",
