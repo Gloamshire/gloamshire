@@ -118,6 +118,8 @@
     return `<g class="plate"><rect x="${x - w / 2}" y="${y - size * 0.95}" width="${w}" height="${size * 1.7}" rx="10" fill="${colour || P.lamp}"/>
       <text x="${x}" y="${y + size * 0.27}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${size}" fill="${P.ink}">${esc(text)}</text></g>`;
   };
+  /* A label near the top stays put while the camera moves, so it never slides under the title. */
+  const topPlate = (text, P) => layer(0, `<g class="top">${plate(text, 540, 360, P)}</g>`);
   const popPlate = (stage, local, at = 0.5) =>
     stage.querySelectorAll(".plate").forEach((node) => {
       node.style.opacity = Math.min(1, Math.max(0, (local - at) / 0.15)).toFixed(3);
@@ -322,8 +324,7 @@
             <path d="${route}" fill="none" stroke="${P.lamp}" stroke-width="13" stroke-linecap="round" data-draw="0.35,1.9"/>
             <circle cx="250" cy="1060" r="20" fill="${P.bone}"/>
             <g class="pin"><circle class="pulse" cx="760" cy="640" r="30" fill="none" stroke="${P.red}" stroke-width="8"/>
-              <path d="M760 640 C700 570 706 500 760 500 S820 570 760 640Z" fill="${P.red}"/><circle cx="760" cy="548" r="20" fill="${P.bone}"/></g>
-            ${plate(shot.label, 540, 440, P)}`),
+              <path d="M760 640 C700 570 706 500 760 500 S820 570 760 640Z" fill="${P.red}"/><circle cx="760" cy="548" r="20" fill="${P.bone}"/></g>`) + topPlate(shot.label, P),
         update(t, local, p, stage) {
           stage.querySelector(".pin").style.opacity = local > 1.5 ? 1 : 0;
           const pulse = ((local - 1.5) % 1 + 1) % 1;
@@ -369,7 +370,7 @@
               ${i % 2 ? `<path d="M-84 34 H84 M-84 74 H50 M-84 114 H70" stroke="#8E8266" stroke-width="11" stroke-linecap="round"/>`
                 : `<rect x="-94" y="6" width="188" height="${i === 2 ? 118 : 126}" fill="${P.mid}"/>${person(0, i === 2 ? 124 : 132, 116, P.ink)}`}</g>`).join("") +
             `<path d="M250 520 L760 470 L520 760 L270 990 L800 960 L520 760 L250 520" fill="none" stroke="${P.red}" stroke-width="9" stroke-linejoin="round" data-draw="0.2,2.1"/>` +
-            pins.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="${P.lamp}"/>`).join("") + plate(shot.label, 540, 400, P)),
+            pins.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="${P.lamp}"/>`).join("")) + topPlate(shot.label, P),
         update(t, local, p, stage) { popPlate(stage, local, 1.2); },
       };
     },

@@ -128,6 +128,7 @@
   }
 
   function updateOverlays(t) {
+    let covered = 0;
     const hook = $("hook");
     const line = episode.hooks.findIndex((h) => t >= h.start && t < h.end);
     hook.style.display = line >= 0 ? "block" : "none";
@@ -136,7 +137,8 @@
       if (hook.textContent !== text) hook.textContent = text;
       hook.className = line > 0 ? "second" : "";
       hook.style.transform = `scale(${(1.08 - 0.08 * easeOut((t - start) / 0.25)).toFixed(4)})`;
-      hook.style.opacity = clamp((until - t) / 0.15).toFixed(3);
+      covered = clamp((until - t) / 0.15);
+      hook.style.opacity = covered.toFixed(3);
     }
 
     const fact = episode.fact;
@@ -144,9 +146,12 @@
     $("fact").style.display = factVisible ? "block" : "none";
     if (factVisible) {
       const shown = Math.min(easeOut((t - fact.start) / 0.35), clamp((fact.end - t) / 0.25));
+      covered = Math.max(covered, shown);
       $("fact").style.opacity = shown.toFixed(3);
       $("fact").style.transform = `translateX(${(-60 * (1 - shown)).toFixed(2)}px)`;
     }
+    /* The hook and the fact card sit where a scene's top label does, so the label gives way. */
+    $("stage").querySelectorAll(".top").forEach((node) => { node.style.opacity = (1 - covered).toFixed(3); });
 
     const end = episode.end_card;
     const endProgress = easeOut((t - end.start) / 0.45);
