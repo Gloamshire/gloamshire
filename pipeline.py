@@ -361,7 +361,7 @@ def ensure_arc(slot, series, state, brief, live):
 def write_episode(arc, series, brief):
     part = arc["next_episode"]
     if arc["source"] == "builtin":
-        story = next((s for n in (1, 2, 3) for s in library(n) if s["title"] == arc["title"]), None)
+        story = next((s for s in library() if s["title"] == arc["title"]), None)
         if story is None:
             raise RuntimeError(f"The story file for {arc['title']} is missing")
         episode = story["episodes"][part - 1]

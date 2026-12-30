@@ -56,6 +56,11 @@ def main():
     titles = [slot["arc"]["title"] for slot in state["slots"]]
     assert len(set(titles)) == 3, titles
     assert pipeline.episodes_ready(state, live=True) == ready, "starting a story doesn't change how many parts are left"
+    brief = json.loads((pipeline.ROOT / "style_brief.json").read_text(encoding="utf-8"))
+    for slot, series in zip(state["slots"], pipeline.SERIES):
+        for part in range(1, slot["arc"]["total_episodes"] + 1):
+            slot["arc"]["next_episode"] = part
+            assert pipeline.write_episode(slot["arc"], series, brief)["beats"], f"{slot['arc']['title']} part {part}"
     print("schedule checks passed: " + ", ".join(titles))
 
 
