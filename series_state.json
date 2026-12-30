@@ -31,13 +31,13 @@
     {
       "slot": 2,
       "series": "The Night Line",
-      "status": "paused",
+      "status": "active",
       "arc": null
     },
     {
       "slot": 3,
       "series": "Harrow Wood",
-      "status": "paused",
+      "status": "active",
       "arc": null
     }
   ],

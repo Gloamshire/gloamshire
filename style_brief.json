@@ -6,14 +6,14 @@
       72,
       80
     ],
-    "minimum_duration_s": 65,
+    "minimum_duration_s": 65.0,
     "words_per_episode": [
       180,
       215
     ],
     "shot_length_s": [
       2.5,
-      4
+      4.0
     ],
     "structure": [
       "0-2s: the strangest fact of the episode, stated flatly",
@@ -25,8 +25,8 @@
   },
   "hook": {
     "window_s": [
-      0,
-      2
+      0.0,
+      2.0
     ],
     "max_words": 9,
     "rules": [
@@ -90,10 +90,10 @@
   "trend_notes": [
     "Serialised stories hold viewers best when each part ends on a new question.",
     "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
-    "In the news: Brands Need a Foundational Narrative, Not Just a TikTok Strategy — LBB - LBB - Little Black Book",
     "In the news: The Vogue Business TikTok Trend Tracker - Vogue",
-    "In the news: BBC joins microdrama trend, announcing new series with 31 two-minute episodes - The Independent",
-    "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify"
+    "In the news: Top TikTok Trends in 2027: 18 Ideas To Go Viral - Shopify",
+    "In the news: 2026 TikTok News: The Definitive Timeline for Creators - Metricool",
+    "In the news: 31 brands winning Gen Z: consumer trends and insights 2026 - ContentGrip"
   ],
-  "generated_at": "2026-12-30T06:40:55+00:00"
+  "generated_at": "2026-12-30T16:46:26+00:00"
 }
