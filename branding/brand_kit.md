@@ -34,8 +34,9 @@ TikTok usually unlocks Playlists at around 10,000 followers. Until yours appears
 | Slot | Series | Setting | Status |
 |---|---|---|---|
 | 1 | The Gloam Coast | Harbours, lighthouses, tide tables | Active |
-| 2 | The Night Line | Branch railways, last trains, empty platforms | Ready, paused |
-| 3 | Harrow Wood | Villages, estates, the wood in the middle | Ready, paused |
+| 2 | The Night Line | Branch railways, last trains, empty platforms | Active |
+| 3 | Harrow Wood | Villages, estates, the wood in the middle | Active |
+| 4 | Fallow Market | A market town, its canal, allotments and shops | Active |
 
 ## Colour
 
@@ -48,6 +49,16 @@ TikTok usually unlocks Playlists at around 10,000 followers. Until yours appears
 | Accent, current word | Sodium | `#FF9F1C` | about 9:1 |
 | Danger, reveals | Signal red | `#E4443B` | about 4.8:1 (large text only) |
 | Sea, clues, routes | Sea glass | `#4FD1B5` | about 10:1 |
+
+The table is for the logo, text and dashboard. Video scenes are lit like dusk, with a colour for each mood (the exact values are `MOODS` in `renderer/scenes.js`):
+
+| Mood | Sky, top to horizon | Walls and tables |
+|---|---|---|
+| Dark | `#122A52` to `#7FB3C8`, moonlit blue | `#24577A` |
+| Tense | `#3A1747` to `#F0804A`, plum to sunset | `#7A3350` |
+| Curious | `#0E4450` to `#A8D8A8`, sea green | `#1F6F6A` |
+
+People wear coloured coats: yellow for the lead, then blue and purple. No large area of a video is near black.
 
 Sodium is the colour of the old orange street lamps. Use it for one thing per frame: the light source, or the word being spoken.
 
@@ -67,5 +78,5 @@ Sodium is the colour of the old orange street lamps. Use it for one thing per fr
 
 ## Honesty rules
 
-- Every caption says the story is fiction, and every upload is flagged as AI-generated.
+- Every caption says the story is fiction, and every upload has TikTok's AI-generated setting on.
 - No real people, real cases, real missing persons or real addresses.

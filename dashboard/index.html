@@ -195,7 +195,7 @@
   $("next-note").textContent = ahead.length
     ? (live ? "London time." : "London time. This is when it would go out if posting were on.") +
       (ahead.length > 1 ? " Then " + ahead.slice(1).map((t) => when.format(t)).join(", ") + "." : "")
-    : "The build starts every day at 05:55 UTC.";
+    : "Builds start every day at 05:55 and 22:50 UTC.";
 
   const status = { ok: "Working", error: "Last run failed", never_run: "Not run yet" }[pipeline.status] || pipeline.status;
   const facts = [

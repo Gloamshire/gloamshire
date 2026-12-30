@@ -28,7 +28,8 @@ def main():
     check = lambda now, history, posts, retried, slots=(1,): channel_check.assess(now, history, posts, retried, slots)
 
     assert check(NOW, both, [post("sent")], []) == ([], [], False), "a normal evening"
-    assert check(NOW, both[:2], [post("sent")], [])[2], "a missing episode in the next two days starts a build"
+    assert not check(NOW, both[:2], [post("sent")], [])[2], "the day after tomorrow can wait for the night build"
+    assert check(NOW, both[:1], [post("sent")], [])[2], "a missing episode tomorrow starts a build"
     assert "not in Buffer" in check(NOW, both, [], [])[0][0]
     assert "is late" in check(NOW, both, [post("scheduled")], [])[0][0]
     problems, resend, _ = check(NOW, both, [post("error", "Rejected")], [])

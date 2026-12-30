@@ -9,13 +9,14 @@
 
   const FONT = "Outfit, 'Century Gothic', Futura, sans-serif";
   const BASE = {
-    ink: "#0A0F14", deep: "#070B0F", slate: "#16232B", mid: "#22343E", fog: "#8FA6AE",
+    ink: "#0A0F14", fog: "#C3D5DB",
     bone: "#F3EEE2", paper: "#E4DAC3", lamp: "#FF9F1C", red: "#E4443B", sea: "#4FD1B5",
   };
   const MOODS = {
-    dark: { skyTop: "#0A0F14", skyLow: "#1C2F39", haze: "#8FA6AE" },
-    tense: { skyTop: "#0B0A10", skyLow: "#3A1D22", haze: "#B58A86" },
-    curious: { skyTop: "#081316", skyLow: "#17423F", haze: "#8CC4B8" },
+    /* sky from top to horizon, haze in front, back = walls and tables, ground, then three shades for buildings */
+    dark: { skyTop: "#122A52", skyMid: "#2A5F95", skyLow: "#7FB3C8", haze: "#CFE4EE", back: "#24577A", ground: "#17324A", deep: "#0F2233", slate: "#2C5572", mid: "#417A98" },
+    tense: { skyTop: "#3A1747", skyMid: "#8A2F55", skyLow: "#F0804A", haze: "#FFD0B0", back: "#7A3350", ground: "#3F1D3A", deep: "#2A1228", slate: "#5E2F52", mid: "#8C4A63" },
+    curious: { skyTop: "#0E4450", skyMid: "#1F7F7F", skyLow: "#A8D8A8", haze: "#D3F0DF", back: "#1F6F6A", ground: "#123F42", deep: "#0C2B2E", slate: "#23605F", mid: "#3A8A80" },
   };
   const moodPalette = (mood) => ({ ...BASE, ...(MOODS[mood] || MOODS.dark) });
 
@@ -44,7 +45,7 @@
 
   const sky = (P) => layer(0,
     `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.skyTop}"/>
-       <stop offset=".62" stop-color="${P.skyLow}"/><stop offset="1" stop-color="${P.skyTop}"/></linearGradient>
+       <stop offset=".28" stop-color="${P.skyMid}"/><stop offset=".45" stop-color="${P.skyLow}"/><stop offset="1" stop-color="${P.skyMid}"/></linearGradient>
      <rect x="-300" y="-300" width="1680" height="2520" fill="url(#sky)"/>`);
 
   const stars = (rnd, n, low) => range(n).map(() =>
@@ -53,14 +54,30 @@
   /* A standing person in a long coat; feet at (x, y). */
   const person = (x, y, height, fill, flip = 1) =>
     `<g transform="translate(${x} ${y}) scale(${(height / 100) * flip} ${height / 100})">
-       <path fill="${fill === BASE.deep ? "#0D151B" : fill}" ${fill === BASE.deep ? `stroke="#B4C6CD" stroke-width=".9" stroke-opacity=".75" stroke-linejoin="round"` : ""} d="M-12 0 L-10 -30 L-18 -31 Q-19 -66 -13 -76 Q-9 -81 -4 -82 L-4 -86 A8 9 0 1 1 5 -86 L5 -82
+       <path fill="${fill}" d="M-12 0 L-10 -30 L-18 -31 Q-19 -66 -13 -76 Q-9 -81 -4 -82 L-4 -86 A8 9 0 1 1 5 -86 L5 -82
          Q10 -80 14 -75 Q20 -62 18 -31 L10 -30 L12 0 L3 0 L1 -29 L-2 -29 L-3 0Z"/></g>`;
 
-  const people = (count, y, height, fill, centre = 540, spread = 300) => {
+  /* The same person in colour. No coat is red, so a red coat in a story stays a clue. */
+  const LOOKS = [
+    { coat: "#F5B83D", fold: "#C98A1E", skin: "#E3B08A", hair: "#4A2C20" },
+    { coat: "#3C93B5", fold: "#276A86", skin: "#A86F4B", hair: "#1D1714" },
+    { coat: "#A468A8", fold: "#774679", skin: "#F0C7A4", hair: "#B9B2A8" },
+  ];
+  const walker = (x, y, height, look, flip = 1) => {
+    const { coat, fold, skin, hair } = LOOKS[look % LOOKS.length];
+    return `<g transform="translate(${x} ${y}) scale(${(height / 100) * flip} ${height / 100})" stroke="${BASE.ink}" stroke-width="1.1" stroke-linejoin="round">
+       <path fill="#26323F" d="M-12 0 L-10 -33 H10 L12 0 H3 L1 -29 L-2 -29 L-3 0Z"/>
+       <path fill="${skin}" d="M-4 -80 L-4 -86 A8 9 0 1 1 5 -86 L5 -80Z"/>
+       <path fill="${hair}" d="M-8.4 -92 A9 10 0 0 1 9.6 -92 Q5 -98.5 0 -97 Q-6 -97 -8.4 -92Z"/>
+       <path fill="${coat}" d="M-18 -31 Q-19 -66 -13 -76 Q-9 -81 -4 -82 L.5 -77 L5 -82 Q10 -80 14 -75 Q20 -62 18 -31Z"/>
+       <path fill="none" stroke="${fold}" stroke-width="1.6" stroke-linecap="round" d="M.5 -76 V-33 M-11.5 -66 L-11 -42 M12 -66 L11.5 -42"/></g>`;
+  };
+
+  const people = (count, y, height, centre = 540, spread = 300) => {
     if (count <= 0) return "";
-    if (count === 1) return person(centre, y, height, fill);
+    if (count === 1) return walker(centre, y, height, 0);
     return range(Math.min(count, 3)).map((i) =>
-      person(centre + (i - (Math.min(count, 3) - 1) / 2) * spread, y, height * (i % 2 ? 0.94 : 1), fill, i % 2 ? -1 : 1)).join("");
+      walker(centre + (i - (Math.min(count, 3) - 1) / 2) * spread, y, height * (i % 2 ? 0.94 : 1), i, i % 2 ? -1 : 1)).join("");
   };
 
   const fogBank = (P, y, strength = 0.35) =>
@@ -170,7 +187,7 @@
           layer(0.4, seaBody(P, horizon)) +
           layer(0.5, `<g class="far">${halo("farlamp", 905, 752, 130, P.lamp, 0.9)}<circle cx="905" cy="752" r="8" fill="${P.bone}"/>
             <path d="M905 ${horizon + 6} V1020" stroke="${P.lamp}" stroke-width="12" stroke-dasharray="16 15" opacity=".5"/></g>`) +
-          layer(0.8, `<path d="M-300 960 L-300 2220 L1000 2220 L800 812 L770 800 Z" fill="#111C23"/>
+          layer(0.8, `<path d="M-300 960 L-300 2220 L1000 2220 L800 812 L770 800 Z" fill="${P.ground}"/>
             ${range(7).map((i) => `<path d="M-300 ${1060 + i * 90} L${806 + i * 11} ${832 + i * 62}" stroke="${P.mid}" stroke-width="4" opacity=".6"/>`).join("")}
             <path d="M-300 948 L772 798 L800 812 L-300 1000Z" fill="${P.fog}" opacity=".75"/>` +
             lamps.map((l, i) => {
@@ -179,7 +196,7 @@
                 <path d="M${l.x} ${foot} V${top}" stroke="${P.ink}" stroke-width="${16 * l.s}"/>
                 <circle cx="${l.x}" cy="${top}" r="${24 * l.s}" fill="${P.lamp}"/><circle cx="${l.x}" cy="${top}" r="${11 * l.s}" fill="${P.bone}"/>`;
             }).join("")) +
-          layer(1.15, people(shot.figures, 1150, 430, P.deep, 330, 210)) +
+          layer(1.15, people(shot.figures, 1150, 430, 330, 210)) +
           layer(1.4, rain(rnd, 80, P.haze, 0.3)),
         update(t, local, p, stage) {
           moveWaves(stage, t, horizon);
@@ -200,7 +217,7 @@
             <path d="M692 ${horizon + 30} L696 640 H704 L708 ${horizon + 30}Z" fill="${P.deep}"/><circle cx="700" cy="610" r="25" fill="${P.lamp}"/>
             <circle cx="700" cy="610" r="12" fill="${P.bone}"/>
             <path d="M700 ${horizon + 40} V1260" stroke="${P.lamp}" stroke-width="30" stroke-dasharray="12 22" opacity=".45"/></g>`) +
-          layer(1, `<g class="boat">${shot.figures > 0 ? person(30, -24, 250, P.deep) : ""}
+          layer(1, `<g class="boat">${shot.figures > 0 ? walker(30, -24, 250, 0) : ""}
             <path d="M-210 -60 Q30 -20 270 -84 Q226 44 150 58 H-120 Q-186 40 -210 -60Z" fill="${P.bone}"/>
             <path d="M-210 -60 Q30 -20 270 -84 L262 -56 Q30 6 -202 -34Z" fill="${P.red}"/>
             <path d="M-60 -20 L-330 90 M120 -20 L330 110" stroke="${P.fog}" stroke-width="13" stroke-linecap="round"/>
@@ -223,18 +240,18 @@
         const window_ = (wx, wy, on) => `<rect x="${wx}" y="${wy}" width="68" height="96" fill="${on ? P.lamp : P.deep}"/>
           <path d="M${wx + 34} ${wy} v96 M${wx} ${wy + 46} h68" stroke="${P.slate}" stroke-width="7"/>`;
         return `<path d="M${x} 1140 V${top} L${x + 145} ${top - 110} L${x + 290} ${top} V1140Z" fill="${i % 2 ? P.mid : P.slate}"/>
-          <rect x="${x + 206}" y="${top - 150}" width="46" height="120" fill="${P.ink}"/>
+          <rect x="${x + 206}" y="${top - 150}" width="46" height="120" fill="${P.deep}"/>
           ${window_(x + 46, top + 50, lit)}${window_(x + 172, top + 50, i === 2)}${window_(x + 46, top + 290, false)}
-          <path d="M${x + 176} 1140 V${top + 330} a34 34 0 0 1 68 0 V1140Z" fill="${P.ink}"/>`;
+          <path d="M${x + 176} 1140 V${top + 330} a34 34 0 0 1 68 0 V1140Z" fill="${P.deep}"/>`;
       }).join("");
       return {
         svg: sky(P) + layer(0.15, stars(rnd, 40, 420)) + layer(0.6, houses) +
-          layer(0.8, `<rect x="-300" y="1138" width="1680" height="900" fill="${P.ink}"/>
+          layer(0.8, `<rect x="-300" y="1138" width="1680" height="1100" fill="${P.ground}"/>
             <path d="M-300 1140 H1380" stroke="${P.fog}" stroke-width="6" opacity=".4"/>
             <ellipse cx="790" cy="1230" rx="330" ry="46" fill="${P.lamp}" opacity=".22"/>`) +
           layer(1, `${halo("street", 790, 520, 430, P.lamp, 0.8)}<path d="M790 1240 V540" stroke="${P.deep}" stroke-width="24"/>
             <path d="M740 540 L758 456 H822 L840 540Z" fill="${P.lamp}"/><path d="M746 456 L790 414 L834 456Z" fill="${P.deep}"/>`) +
-          layer(1.15, people(shot.figures, 1230, 470, P.deep, 400, 200)) +
+          layer(1.15, people(shot.figures, 1230, 470, 400, 200)) +
           layer(1.4, rain(rnd, 100, P.haze, 0.38)),
         update(t, local, p, stage) { moveRain(stage, t); },
       };
@@ -243,7 +260,7 @@
     room(shot, P, rnd) {
       return {
         svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.skyTop}"/>`) +
-          layer(0.35, `<rect x="-300" y="-300" width="1680" height="1480" fill="${P.slate}"/>
+          layer(0.35, `<rect x="-300" y="-300" width="1680" height="1480" fill="${P.back}"/>
             ${range(12).map((i) => `<path d="M${-240 + i * 140} -300 V1180" stroke="${P.mid}" stroke-width="5" opacity=".5"/>`).join("")}
             <rect x="150" y="430" width="360" height="470" fill="${P.skyTop}"/>
             <clipPath id="pane"><rect x="150" y="430" width="360" height="470"/></clipPath>
@@ -251,8 +268,8 @@
             <path d="M330 430 V900 M150 665 H510" stroke="${P.bone}" stroke-width="14"/>
             <rect x="150" y="430" width="360" height="470" fill="none" stroke="${P.bone}" stroke-width="22"/>`) +
           layer(0.8, `<g class="glow">${halo("desk", 800, 800, 520, P.lamp, 0.75)}</g>`) +
-          layer(0.95, people(shot.figures, 1240, 560, P.deep, shot.figures > 1 ? 480 : 420, 330)) +
-          layer(1.1, `<rect x="-300" y="1080" width="1680" height="70" fill="${P.ink}"/><rect x="-300" y="1140" width="1680" height="900" fill="${P.deep}"/>
+          layer(0.95, people(shot.figures, 1240, 560, shot.figures > 1 ? 480 : 420, 330)) +
+          layer(1.1, `<rect x="-300" y="1080" width="1680" height="70" fill="#8A5A34"/><rect x="-300" y="1140" width="1680" height="1100" fill="#5F3B22"/>
             <path d="M800 1080 V900 L740 800" fill="none" stroke="${P.fog}" stroke-width="16"/><path d="M660 820 L720 730 L820 770 L806 858Z" fill="${P.lamp}"/>
             <path d="M300 1080 l40 -26 h210 l24 26z" fill="${P.paper}"/>`),
         update(t, local, p, stage) {
@@ -266,17 +283,17 @@
       const door = (x1, x2, side) => {
         const at = (x) => { const k = Math.abs(x - 540) / 540; return { top: 700 - 500 * k, foot: 940 + 620 * k }; };
         const a = at(x1), b = at(x2);
-        return `<path d="M${x1} ${a.top + 90} L${x2} ${b.top + 90 * (1 + side)} V${b.foot} L${x1} ${a.foot}Z" fill="${P.ink}" stroke="${P.fog}" stroke-width="5" stroke-opacity=".45"/>`;
+        return `<path d="M${x1} ${a.top + 90} L${x2} ${b.top + 90 * (1 + side)} V${b.foot} L${x1} ${a.foot}Z" fill="${P.deep}" stroke="${P.fog}" stroke-width="5" stroke-opacity=".45"/>`;
       };
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.deep}"/>`) +
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.ground}"/>`) +
           layer(0.9, `<path d="M-300 -80 L420 590 V1050 L-300 1880Z" fill="${P.slate}"/><path d="M1380 -80 L660 590 V1050 L1380 1880Z" fill="${P.slate}"/>
-            <path d="M-300 -80 L420 590 H660 L1380 -80Z" fill="${P.ink}"/><path d="M-300 1880 L420 1050 H660 L1380 1880Z" fill="${P.mid}"/>
+            <path d="M-300 -80 L420 590 H660 L1380 -80Z" fill="${P.ground}"/><path d="M-300 1880 L420 1050 H660 L1380 1880Z" fill="${P.mid}"/>
             ${door(60, 200, 0.1)}${door(290, 360, 0.05)}${door(1020, 880, 0.1)}${door(790, 720, 0.05)}
-            <rect x="420" y="590" width="240" height="460" fill="${P.ink}"/>`) +
+            <rect x="420" y="590" width="240" height="460" fill="${P.deep}"/>`) +
           layer(1, `<g class="light">${halo("ajar", 560, 820, 470, P.lamp, 0.85)}</g><path class="gap" fill="${P.lamp}"/>
             <path class="beam" fill="${P.lamp}" opacity=".26"/>`) +
-          layer(1.2, people(shot.figures, 1180, 400, P.deep, 540, 180)),
+          layer(1.2, people(shot.figures, 1180, 400, 540, 180)),
         update(t, local, p, stage) {
           const w = 14 + 90 * (0.5 - Math.cos(Math.PI * p) / 2);
           stage.querySelector(".gap").setAttribute("d", `M${540 - w / 2} 640 H${540 + w / 2} V1050 H${540 - w / 2}Z`);
@@ -290,8 +307,8 @@
       const coast = "M-300 640 C-120 600 40 720 170 660 S330 470 450 540 S520 760 640 740 S760 520 880 470 S1160 520 1380 400";
       const route = "M250 1060 C330 980 300 880 420 850 S600 960 660 860 S700 700 760 640";
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.ink}"/>`) +
-          layer(0.9, `<path d="${coast} V-300 H-300Z" fill="${P.slate}"/>
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.ground}"/>`) +
+          layer(0.9, `<path d="${coast} V-300 H-300Z" fill="${P.mid}"/>
             <g stroke="${P.fog}" stroke-width="2" opacity=".22">${range(14).map((i) => `<path d="M${-240 + i * 120} -300 V2220 M-300 ${-180 + i * 150} H1380"/>`).join("")}</g>
             <path d="${coast}" fill="none" stroke="${P.bone}" stroke-width="7" data-draw="0,1.3"/>
             <g fill="none" stroke="${P.sea}" stroke-width="3" opacity=".5"><path d="${coast}" transform="translate(0 46)"/><path d="${coast}" transform="translate(0 100)" opacity=".6"/><path d="${coast}" transform="translate(0 168)" opacity=".35"/></g>
@@ -317,7 +334,7 @@
     clue(shot, P, rnd) {
       const draw = OBJECTS[shot.object] || OBJECTS.letter;
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.deep}"/>`) +
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.back}"/>`) +
           layer(0.5, `<g stroke="${P.mid}" opacity=".55">${range(16).map((i) => `<path d="M-300 ${-200 + i * 150 + rnd() * 30} H1380" stroke-width="${2 + rnd() * 5}"/>`).join("")}</g>
             ${halo("table", 540, 780, 760, P.lamp, 0.5)}`) +
           layer(1, `<ellipse cx="556" cy="970" rx="330" ry="42" fill="${P.deep}" opacity=".7"/>
@@ -340,8 +357,8 @@
     board(shot, P, rnd) {
       const pins = [[250, 520], [760, 470], [520, 760], [270, 990], [800, 960]];
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.ink}"/>`) +
-          layer(0.7, `<rect x="40" y="300" width="1000" height="900" rx="12" fill="#3B2E22"/><rect x="40" y="300" width="1000" height="900" rx="12" fill="none" stroke="#5A4633" stroke-width="22"/>
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.back}"/>`) +
+          layer(0.7, `<rect x="40" y="300" width="1000" height="900" rx="12" fill="#A8733F"/><rect x="40" y="300" width="1000" height="900" rx="12" fill="none" stroke="#6E4522" stroke-width="22"/>
             ${halo("board", 540, 700, 700, P.lamp, 0.4)}`) +
           layer(1, pins.map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${(rnd() * 14 - 7).toFixed(1)})">
               <rect x="-118" y="-20" width="236" height="${i === 2 ? 170 : 200}" fill="${i % 2 ? P.paper : P.bone}"/>
@@ -358,11 +375,11 @@
       return {
         svg: sky(P) +
           layer(0.4, `<path d="M250 1180 V650 A290 290 0 0 1 830 650 V1180Z" fill="${P.lamp}" opacity=".9"/>
-            <path d="M310 1180 V660 A230 230 0 0 1 770 660 V1180Z" fill="${P.bone}" opacity=".75"/>${halo("arch", 540, 760, 640, P.lamp, 0.65)}`) +
-          layer(0.7, `<path d="M-300 -300 H1380 V2220 H-300Z M236 1190 V646 A304 304 0 0 1 844 646 V1190Z" fill-rule="evenodd" fill="${P.ink}"/>
-            <path d="M236 1190 V646 A304 304 0 0 1 844 646 V1190" fill="none" stroke="${P.mid}" stroke-width="18"/>
-            <path d="M236 1190 H844 L1240 2220 H-160Z" fill="${P.lamp}" opacity=".2"/>`) +
-          layer(1.05, people(count, 1215, 640, P.deep, 540, 250)) +
+            <path d="M310 1180 V660 A230 230 0 0 1 770 660 V1180Z" fill="${P.haze}"/>`) +
+          layer(0.7, `<path d="M-300 -300 H1380 V2220 H-300Z M236 1190 V646 A304 304 0 0 1 844 646 V1190Z" fill-rule="evenodd" fill="${P.ground}"/>
+            <path d="M236 1190 V646 A304 304 0 0 1 844 646 V1190" fill="none" stroke="${P.mid}" stroke-width="22"/>
+            <path d="M236 1190 H844 L1240 2220 H-160Z" fill="${P.lamp}" opacity=".4"/>`) +
+          layer(1.05, people(count, 1215, 640, 540, 250)) +
           layer(1.3, fogBank(P, 1150, 0.4)) + layer(1.5, rain(rnd, 40, P.haze, 0.22)),
         update(t, local, p, stage) { moveFog(stage, t, 20); moveRain(stage, t, 1300); },
       };
@@ -372,7 +389,7 @@
       const match = /^(\d{1,2}):(\d{2})$/.exec(shot.label || "");
       const minutes = match ? (Number(match[1]) % 12) * 60 + Number(match[2]) : 0;
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.skyTop}"/>`) +
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.back}"/>`) +
           layer(0.4, halo("clock", 540, 760, 820, P.lamp, 0.55)) +
           layer(1, `<circle cx="540" cy="760" r="350" fill="${P.ink}"/><circle cx="540" cy="760" r="322" fill="${P.bone}"/>
             ${range(60).map((i) => `<path d="M540 ${i % 5 ? 462 : 456} V${i % 5 ? 478 : 506}" stroke="${P.ink}" stroke-width="${i % 5 ? 5 : 15}" transform="rotate(${i * 6} 540 760)"/>`).join("")}
@@ -403,8 +420,8 @@
         svg: sky(P) + layer(0.1, `${halo("moonlight", 700, 520, 520, P.bone, 0.45)}<circle cx="700" cy="520" r="120" fill="${P.bone}"/>`) +
           layer(0.35, trunks(11, 46, P.mid, -300)) + layer(0.5, fogBank(P, 960, 0.4)) +
           layer(0.7, trunks(6, 90, P.slate, -300)) +
-          layer(0.95, `<path class="torch" fill="${P.lamp}" opacity=".34"/><path d="M-300 1180 Q200 1120 620 1170 T1380 1140 V2220 H-300Z" fill="${P.deep}"/>${people(shot.figures, 1200, 400, P.deep, 420, 190)}`) +
-          layer(1.4, `<path d="M-300 -300 H60 Q10 500 96 2220 H-300Z M1380 -300 H1010 Q1080 600 984 2220 H1380Z" fill="${P.ink}"/>`),
+          layer(0.95, `<path class="torch" fill="${P.lamp}" opacity=".34"/><path d="M-300 1180 Q200 1120 620 1170 T1380 1140 V2220 H-300Z" fill="${P.ground}"/>${people(shot.figures, 1200, 400, 420, 190)}`) +
+          layer(1.4, `<path d="M-300 -300 H60 Q10 500 96 2220 H-300Z M1380 -300 H1010 Q1080 600 984 2220 H1380Z" fill="${P.deep}"/>`),
         update(t, local, p, stage) {
           moveFog(stage, t, 18);
           const swing = Math.sin(t * 0.9) * 90;
@@ -419,12 +436,12 @@
           layer(0.45, `<path d="M-300 900 Q200 820 700 880 T1380 850 V1200 H-300Z" fill="${P.slate}"/>`) +
           layer(0.7, `<g class="train"><rect x="0" y="780" width="1500" height="250" rx="24" fill="${P.mid}"/><rect x="0" y="940" width="1500" height="18" fill="${P.red}"/>
             ${range(9).map((i) => `<rect x="${40 + i * 162}" y="826" width="112" height="86" rx="8" fill="${i % 4 === 2 ? P.deep : P.lamp}"/>`).join("")}</g>`) +
-          layer(0.95, `<rect x="-300" y="1060" width="1680" height="1200" fill="${P.ink}"/><rect x="-300" y="1060" width="1680" height="20" fill="${P.bone}" opacity=".8"/>
+          layer(0.95, `<rect x="-300" y="1060" width="1680" height="1200" fill="${P.ground}"/><rect x="-300" y="1060" width="1680" height="20" fill="${P.bone}" opacity=".8"/>
             <path d="M120 1060 V430 M960 1060 V430" stroke="${P.deep}" stroke-width="28"/><path d="M-300 440 L-240 380 H1320 L1380 440Z" fill="${P.deep}"/>
             ${halo("p1", 540, 470, 380, P.lamp, 0.7)}<rect x="500" y="440" width="80" height="22" fill="${P.lamp}"/>
             ${shot.label ? `<rect x="190" y="560" width="700" height="140" rx="10" fill="${P.bone}"/><rect x="204" y="574" width="672" height="112" rx="6" fill="none" stroke="${P.ink}" stroke-width="7"/>
               <text x="540" y="${630 + fitted(shot.label, 82, 620) * 0.35}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${fitted(shot.label, 82, 620)}" fill="${P.ink}">${esc(shot.label)}</text>` : ""}`) +
-          layer(1.15, people(shot.figures, 1240, 460, P.deep, 340, 220)) + layer(1.4, rain(rnd, 60, P.haze, 0.3)),
+          layer(1.15, people(shot.figures, 1240, 460, 340, 220)) + layer(1.4, rain(rnd, 60, P.haze, 0.3)),
         update(t, local, p, stage) {
           moveRain(stage, t);
           stage.querySelector(".train").setAttribute("transform", `translate(${(1200 - 2900 * p).toFixed(1)} 0)`);
@@ -440,7 +457,7 @@
         return `<path d="M262 ${y} H${end.toFixed(0)}" stroke="#8E8266" stroke-width="13" stroke-linecap="round" data-draw="${(i * 0.13).toFixed(2)},${(i * 0.13 + 0.5).toFixed(2)}"/>`;
       }).join("");
       return {
-        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.deep}"/>`) +
+        svg: layer(0, `<rect x="-300" y="-300" width="1680" height="2520" fill="${P.back}"/>`) +
           layer(0.5, halo("lampdoc", 620, 700, 860, P.lamp, 0.5)) +
           layer(1, `<g transform="rotate(-2.5 540 780)"><rect x="196" y="396" width="720" height="720" fill="${P.ink}" opacity=".55"/>
               <rect x="176" y="376" width="720" height="720" fill="${P.paper}"/>

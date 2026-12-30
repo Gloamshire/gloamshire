@@ -3,6 +3,7 @@ name: Daily TikTok episode
 on:
   schedule:
     - cron: "55 5 * * *"
+    - cron: "50 22 * * *" # after the last post, when Buffer's queue has room for two more days
   workflow_dispatch:
     inputs:
       stats_only:
@@ -212,7 +213,7 @@ jobs:
 
       - name: Warn when stories are running out
         if: always() && env.MAKE_VIDEO == 'true' && steps.posting.outputs.dry_run == 'false'
-        run: python tests/check_stories.py --at-least 12
+        run: python tests/check_stories.py --at-least 16
 
   pages:
     needs: build

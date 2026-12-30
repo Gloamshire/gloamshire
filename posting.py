@@ -163,7 +163,7 @@ def utc(moment):
 
 def already_posted(channel, label):
     """True when this part is scheduled or sent, so running a build again never posts it twice."""
-    since = utc(datetime.now(timezone.utc) - timedelta(days=14))
+    since = utc(datetime.now(timezone.utc) - timedelta(days=7))  # Buffer lists 50 posts at a time
     return any(label in post["text"] for post in posts(channel, ["scheduled", "sending", "sent"], createdAt={"start": since}))
 
 
@@ -185,7 +185,7 @@ def upload(channel, video):
 
 
 def schedule(channel, video, caption, publish_at, label):
-    """Upload the video and schedule it, labelled as AI-generated. `label` is the caption text that names this part."""
+    """Upload the video and schedule it. TikTok requires its AI-generated setting for realistic AI voices. `label` is the caption text that names this part."""
     if already_posted(channel, label):
         print(f"{label} is already in Buffer, so it was not added again")
         return
@@ -214,7 +214,7 @@ def failed_posts(channel):
     return posts(channel, ["error"], dueAt={"start": utc(now - timedelta(hours=26)), "end": utc(now)})
 
 
-def results(channel, days=14):
+def results(channel, days=12):
     """Sent posts of the last days that TikTok has figures for. Buffer updates the figures once a day."""
     since = utc(datetime.now(timezone.utc) - timedelta(days=days))
     edges = ask(RESULTS, {"input": {

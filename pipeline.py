@@ -1,7 +1,7 @@
 """Write, voice, animate, mix and schedule the day's Gloamshire episodes.
 
 Runs on GitHub Actions. Settings (environment variables):
-  DAILY_SLOTS           1 to 3 episodes a day, one per series slot (default 1)
+  DAILY_SLOTS           1 to 4 episodes a day, one per series slot (default 1)
   TODAY_AT              optional London times such as "15:30,22:30" for stories with nothing out today
   VIDEO_FPS             24 to 60 (default 30)
   ANTHROPIC_API_KEY     optional and paid: writes new arcs once the stories folder runs out
@@ -59,7 +59,7 @@ SHOT_LENGTH = (2.5, 4.0)
 END_CARD_SECONDS = 2.8
 MIN_GAP = timedelta(hours=3, minutes=30)
 JITTER_MINUTES = 7
-DAYS_AHEAD = 2      # finished episodes are kept for today and this many days after it
+DAYS_AHEAD = 2      # finished episodes are kept for today and up to this many days after it
 MAX_WAITING = 9     # Buffer's free plan holds 10 scheduled posts
 JSON_ATTEMPTS = 3
 
@@ -74,6 +74,7 @@ SERIES = [
     {"slot": 1, "name": "The Gloam Coast", "setting": "harbour villages, lighthouses, tide tables and fishing boats"},
     {"slot": 2, "name": "The Night Line", "setting": "a branch railway, last trains, signal boxes and empty platforms"},
     {"slot": 3, "name": "Harrow Wood", "setting": "villages, a big house and the wood between them"},
+    {"slot": 4, "name": "Fallow Market", "setting": "a market town, its canal, church hall, allotments and small shops"},
 ]
 
 
@@ -812,7 +813,7 @@ def post_caption(arc, part, episode):
     follow = "Follow for the next mystery." if part == arc["total_episodes"] else f"Follow for part {part + 1} tomorrow."
     return (
         f"{episode['caption']} {part_label(arc, part)}. {follow} "
-        "Original fiction. Animation and voice made with AI.\n"
+        "Original fiction.\n"
         "#mystery #storytime #fiction #animatedstory #uktiktok"
     )
 
@@ -925,7 +926,7 @@ def make_episode(slot, series, state, brief, publish_at, live, fps, channel):
 
 
 def main():
-    slots_wanted = env_int("DAILY_SLOTS", 1, 1, 3)
+    slots_wanted = env_int("DAILY_SLOTS", 1, 1, len(SERIES))
     fps = env_int("VIDEO_FPS", 30, 24, 60)
     live = posting.enabled() or bool(os.environ.get("SCHEDULER_UPLOAD_URL"))
     brief = read_json(BRIEF_PATH, None)
@@ -943,7 +944,7 @@ def main():
     if not live:  # a test makes one episode per story
         jobs = [job for number, job in enumerate(jobs) if job[0] not in {slot for slot, _ in jobs[:number]}]
     if not jobs:
-        print(f"Every episode for the next {DAYS_AHEAD} days is already scheduled")
+        print(f"Every episode for the next {DAYS_AHEAD} days is already scheduled, or Buffer's queue is full")
 
     channel = None
     if posting.enabled():

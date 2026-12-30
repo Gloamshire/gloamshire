@@ -54,13 +54,36 @@ def main():
     assert len(jobs) == 7 and jobs[0][0] == 3 and jobs[0][1].date() == morning.date()
     assert len(pipeline.plan_posts(at("2027-07-05T21:00"), slots, WINDOWS, today[:2])) == 6, "too late for today"
 
+    # Four a day, every weekday: tomorrow is always complete, the queue never overflows and the night build fills two days.
+    four = [1, 2, 3, 4]
+    for first in range(7):
+        history, start = [], at("2027-07-05T07:00") + timedelta(days=first)
+        for step in range(8):
+            now = start + timedelta(days=step // 2, hours=0 if step % 2 == 0 else 16.8)
+            history += [{"slot": slot, "publish_at": moment.isoformat(), "live": True}
+                        for slot, moment in pipeline.plan_posts(now, four, WINDOWS, history)]
+            times = [datetime.fromisoformat(item["publish_at"]) for item in history]
+            days = [sum(moment.date() == (now + timedelta(days=ahead)).date() for moment in times) for ahead in (1, 2)]
+            assert spaced(times), times
+            assert sum(moment > now for moment in times) <= pipeline.MAX_WAITING
+            assert days[0] == 4 and (step % 2 == 0 or days[1] == 4), (now, days)
+    # Going from three to four a day adds to the queue and moves nothing in it.
+    queue = [booked(slot, when) for slot, when in ((2, "2026-12-30T22:32"), (2, "2026-12-31T13:51"), (1, "2026-12-31T18:54"), (3, "2026-12-31T22:24"),
+                                                   (2, "2027-01-01T13:50"), (1, "2027-01-01T17:30"), (3, "2027-01-01T21:19"))]
+    jobs = pipeline.plan_posts(at("2026-12-30T20:30"), four, WINDOWS, queue)
+    assert [(slot, moment.day) for slot, moment in jobs] == [(4, 31), (4, 1)], jobs
+
+    caption = pipeline.post_caption({"title": "The Test", "total_episodes": 4}, 1, {"caption": "A caption."})
+    assert "The Test, part 1 of 4." in caption and " AI" not in caption, caption
+
     # Stories starting together must be different ones.
+    slots = four
     state = {"arcs_started": 0, "history": [], "slots": [{"slot": n, "status": "active", "arc": None} for n in slots]}
     ready = pipeline.episodes_ready(state, live=True)
     for slot, series in zip(state["slots"], pipeline.SERIES):
         pipeline.ensure_arc(slot, series, state, {}, live=True)
     titles = [slot["arc"]["title"] for slot in state["slots"]]
-    assert len(set(titles)) == 3, titles
+    assert len(set(titles)) == 4, titles
     assert pipeline.episodes_ready(state, live=True) == ready, "starting a story doesn't change how many parts are left"
     brief = json.loads((pipeline.ROOT / "style_brief.json").read_text(encoding="utf-8"))
     for slot, series in zip(state["slots"], pipeline.SERIES):

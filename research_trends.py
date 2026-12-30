@@ -68,16 +68,18 @@ FALLBACK_BRIEF = {
         "max_words_per_group": 4,
         "style": "bold capitals, word-synced, current word in sodium orange",
     },
-    # Local Europe/London start times, one per running story. Weekday 0 is Monday.
-    # Sprout Social (2026) puts weekday peaks at 13:00-20:00; Buffer (2026) favours 21:00-22:00 midweek.
+    # Local Europe/London start times, one per running story: evening, lunchtime, night, morning.
+    # Weekday 0 is Monday. Buffer (September 2026) ranks 13:00 Monday and Thursday, 22:00 and 06:00-07:00 midweek,
+    # 18:00 and 22:00 Friday, 15:00-17:00 Saturday, 09:00 and 13:00 Sunday. Sprout Social (2026) favours 13:00-20:00 on weekdays.
+    # Keep them at least 3 hours 44 minutes apart: the 3.5-hour gap plus jitter.
     "posting_windows": {
-        "0": ["17:30", "13:45", "21:15"],
-        "1": ["17:30", "13:45", "21:15"],
-        "2": ["17:30", "13:45", "21:15"],
-        "3": ["17:30", "13:45", "21:15"],
-        "4": ["17:30", "13:45", "21:15"],
-        "5": ["17:30", "13:45", "21:15"],
-        "6": ["17:30", "13:45", "21:15"],
+        "0": ["17:30", "13:00", "21:30", "08:00"],
+        "1": ["18:00", "14:00", "22:00", "06:45"],
+        "2": ["18:00", "13:30", "22:00", "06:45"],
+        "3": ["17:30", "13:00", "22:00", "06:45"],
+        "4": ["18:00", "14:00", "22:00", "07:30"],
+        "5": ["16:30", "12:45", "20:30", "09:00"],
+        "6": ["17:30", "13:00", "21:15", "09:00"],
     },
     "trend_notes": [
         "Serialised stories hold viewers best when each part ends on a new question.",

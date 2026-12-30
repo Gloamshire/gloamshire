@@ -4,7 +4,7 @@ name: Evening check
 # Twice at night, because GitHub can start scheduled runs late and a repair needs a second look.
 on:
   schedule:
-    - cron: "10 14,18,22 * * *"
+    - cron: "35 9,14,18,22 * * *"
     - cron: "40 21 * * *"
   workflow_dispatch:
 
