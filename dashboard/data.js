@@ -1,20 +1,20 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-31T15:37:14+00:00",
+ "generated_at": "2026-12-31T23:36:13+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-31T15:37:13+00:00",
+  "last_run": "2026-12-31T23:36:11+00:00",
   "next_publish": [
-   "2026-12-31T18:54:00+00:00",
-   "2026-12-31T20:39:00+00:00",
-   "2026-12-31T22:24:00+00:00",
    "2027-01-01T07:33:00+00:00",
    "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00",
    "2027-01-01T23:04:00+00:00",
+   "2027-01-02T08:55:00+00:00",
    "2027-01-02T12:53:00+00:00",
-   "2027-01-02T17:02:00+00:00"
+   "2027-01-02T17:02:00+00:00",
+   "2027-01-02T18:59:00+00:00",
+   "2027-01-02T21:05:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
@@ -29,10 +29,10 @@ window.DASHBOARD_DATA = {
   "views_30d": 13,
   "qualified_views_30d": null,
   "completion_rate": null,
-  "average_watched": 10.5,
-  "top_arc": "The Eleventh Lamp",
-  "videos_posted": 5,
-  "average_views": 3,
+  "average_watched": 9.7,
+  "top_arc": "The Red Coat",
+  "videos_posted": 8,
+  "average_views": 2,
   "daily_views": [
    {
     "date": "2026-12-31",
@@ -41,7 +41,7 @@ window.DASHBOARD_DATA = {
    }
   ],
   "last_reading": "2026-12-31",
-  "episodes_made": 17,
+  "episodes_made": 20,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -86,7 +86,7 @@ window.DASHBOARD_DATA = {
     "premise": "Skerrow's harbour wall has ten lamps, but the council has paid to light eleven since 1987. Auditor Nell Prior comes to find out why.",
     "mood": "dark",
     "voice": "bm_lewis",
-    "next_episode": 4,
+    "next_episode": 5,
     "total_episodes": 4
    }
   },
@@ -99,7 +99,7 @@ window.DASHBOARD_DATA = {
     "premise": "The Marrow Sands tide table has had one wrong line every year since 1961. Proofreader Asha Venn finds out who pays to keep it wrong.",
     "mood": "curious",
     "voice": "bm_george",
-    "next_episode": 4,
+    "next_episode": 5,
     "total_episodes": 4
    }
   },
@@ -138,7 +138,7 @@ window.DASHBOARD_DATA = {
     "premise": "In the driest summer for sixty years, every reservoir in the county is falling except one. Water engineer Ros Kettley finds out who is filling it at night.",
     "mood": "dark",
     "voice": "bm_lewis",
-    "next_episode": 4,
+    "next_episode": 5,
     "total_episodes": 4
    }
   },
@@ -157,19 +157,64 @@ window.DASHBOARD_DATA = {
  ],
  "episodes": [
   {
+   "episode": "Number Nine, part 1 of 4",
+   "arc": "Number Nine",
+   "part": 1,
+   "total_parts": 4,
+   "mood": "tense",
+   "posted_at": "2026-12-31T22:25:43.932Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.7,
+   "updated_at": "2026-12-31T22:45:18.068Z"
+  },
+  {
+   "episode": "The Dry Summer, part 2 of 4",
+   "arc": "The Dry Summer",
+   "part": 2,
+   "total_parts": 4,
+   "mood": "dark",
+   "posted_at": "2026-12-31T20:40:44.125Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.57,
+   "updated_at": "2026-12-31T22:45:18.068Z"
+  },
+  {
+   "episode": "The Eleventh Lamp, part 2 of 4",
+   "arc": "The Eleventh Lamp",
+   "part": 2,
+   "total_parts": 4,
+   "mood": "dark",
+   "posted_at": "2026-12-31T18:55:43.725Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.5,
+   "updated_at": "2026-12-31T22:45:18.068Z"
+  },
+  {
    "episode": "The Wrong Tide, part 2 of 4",
    "arc": "The Wrong Tide",
    "part": 2,
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-31T13:52:44.578Z",
-   "views": 0,
-   "likes": 0,
+   "views": 4,
+   "likes": 1,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 5.8,
    "duration": 73.2,
-   "updated_at": "2026-12-30T17:01:55.845Z"
+   "updated_at": "2026-12-31T22:45:18.068Z"
   },
   {
    "episode": "The Red Coat, part 1 of 4",
@@ -178,13 +223,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-31T06:39:42.990Z",
-   "views": 0,
-   "likes": 0,
+   "views": 12,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 9.4,
    "duration": 72.77,
-   "updated_at": "2026-12-30T19:41:52.736Z"
+   "updated_at": "2026-12-31T22:45:18.068Z"
   },
   {
    "episode": "The Wrong Tide, part 1 of 4",
@@ -193,13 +238,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-30T22:33:44.409Z",
-   "views": 1,
-   "likes": 1,
+   "views": 7,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 6.7,
    "duration": 74.63,
-   "updated_at": "2026-12-30T23:32:42.032Z"
+   "updated_at": "2026-12-31T22:45:18.068Z"
   },
   {
    "episode": "The Dry Summer, part 1 of 4",
@@ -208,13 +253,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T20:48:44.105Z",
-   "views": 3,
+   "views": 7,
    "likes": 3,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 5.2,
+   "average_seconds": 4.6,
    "duration": 73.01,
-   "updated_at": "2026-12-30T23:32:42.032Z"
+   "updated_at": "2026-12-31T22:45:18.068Z"
   },
   {
    "episode": "The Eleventh Lamp, part 1 of 4",
@@ -223,16 +268,58 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T19:10:35.478Z",
-   "views": 9,
+   "views": 12,
    "likes": 3,
    "comments": 0,
    "shares": 2,
-   "average_seconds": 8.6,
+   "average_seconds": 7.0,
    "duration": 74.38,
-   "updated_at": "2026-12-30T23:32:42.032Z"
+   "updated_at": "2026-12-31T22:45:18.068Z"
   }
  ],
  "recent": [
+  {
+   "slot": 1,
+   "series": "The Gloam Coast",
+   "arc_title": "The Eleventh Lamp",
+   "arc_source": "builtin",
+   "part": 4,
+   "total_parts": 4,
+   "title": "All accounted for",
+   "voice": "bm_lewis",
+   "mood": "dark",
+   "duration": 74.5,
+   "publish_at": "2027-01-02T21:05:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 5,
+   "series": "The Salt Road",
+   "arc_title": "The Dry Summer",
+   "arc_source": "builtin",
+   "part": 4,
+   "total_parts": 4,
+   "title": "Also stayed",
+   "voice": "bm_lewis",
+   "mood": "dark",
+   "duration": 73.73,
+   "publish_at": "2027-01-02T18:59:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 2,
+   "series": "The Night Line",
+   "arc_title": "The Wrong Tide",
+   "arc_source": "builtin",
+   "part": 4,
+   "total_parts": 4,
+   "title": "Leave the line",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 73.58,
+   "publish_at": "2027-01-02T08:55:00+00:00",
+   "live": true
+  },
   {
    "slot": 4,
    "series": "Fallow Market",
@@ -274,53 +361,11 @@ window.DASHBOARD_DATA = {
    "duration": 72.33,
    "publish_at": "2027-01-01T23:04:00+00:00",
    "live": true
-  },
-  {
-   "slot": 5,
-   "series": "The Salt Road",
-   "arc_title": "The Dry Summer",
-   "arc_source": "builtin",
-   "part": 2,
-   "total_parts": 4,
-   "title": "High Tarn",
-   "voice": "bm_lewis",
-   "mood": "dark",
-   "duration": 73.57,
-   "publish_at": "2026-12-31T20:39:00+00:00",
-   "live": true
-  },
-  {
-   "slot": 5,
-   "series": "The Salt Road",
-   "arc_title": "The Dry Summer",
-   "arc_source": "builtin",
-   "part": 1,
-   "total_parts": 4,
-   "title": "The level that would not fall",
-   "voice": "bm_lewis",
-   "mood": "dark",
-   "duration": 73.01,
-   "publish_at": "2026-12-30T20:47:00+00:00",
-   "live": true
-  },
-  {
-   "slot": 4,
-   "series": "Fallow Market",
-   "arc_title": "The Red Coat",
-   "arc_source": "builtin",
-   "part": 2,
-   "total_parts": 4,
-   "title": "Four inches",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 73.37,
-   "publish_at": "2027-01-01T07:33:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-31T15:33:31+00:00",
+  "generated_at": "2026-12-31T23:20:59+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
