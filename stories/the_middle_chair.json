@@ -1,0 +1,42 @@
+{
+  "slot": 1,
+  "order": 16,
+  "title": "The Middle Chair",
+  "premise": "Every night, the last person out of Dimmock Cross village hall puts one chair in the middle of the floor. The new secretary asks why.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Middle Chair",
+      "hook_text": "One chair. Every night. Don't ask why.",
+      "hook_second": "Nobody in the village dares to skip it.",
+      "summary": "Hall secretary Tess Winslade finds the reason in the 1987 minutes: the chair was there to hold a bucket under a leak. The roof was mended, the bucket vanished, and the chair carried on.",
+      "caption": "She skipped it once, and had four phone calls before breakfast.",
+      "question": "What do you do without knowing why?",
+      "fact": "The 'board' in 'board meeting' comes from an old word for a table.",
+      "fact_beat": 10,
+      "beats": [
+        {"text": "The last person out must put a chair in the middle.", "scene": "room", "object": "none", "label": "LAST ONE OUT", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Tess Winslade learned this on day one at the village hall.", "scene": "street", "object": "none", "label": "VILLAGE HALL", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "One wooden chair, dead centre, every night, and nobody knew why.", "scene": "corridor", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "The playgroup thought it was for a ghost.", "scene": "figure", "object": "none", "label": "A GHOST?", "figures": 3, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "The bowls club said it was a mark of respect.", "scene": "figure", "object": "none", "label": "RESPECT?", "figures": 2, "camera": "pan_right", "sfx": "none"},
+        {"text": "Mr Oddie, the treasurer, had done it for thirty years.", "scene": "room", "object": "none", "label": "30 YEARS", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "Tess skipped it once, and had four phone calls before breakfast.", "scene": "clue", "object": "phone", "label": "4 CALLS", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "On its seat was a pale ring, a foot across.", "scene": "clue", "object": "box", "label": "A RING", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "On the ceiling above was an old brown stain.", "scene": "room", "object": "none", "label": "", "figures": 0, "camera": "tilt_up", "sfx": "ping"},
+        {"text": "A board meeting is named after a table, and this board kept minutes.", "scene": "clue", "object": "book", "label": "MINUTES", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "They filled two whole tea chests.", "scene": "board", "object": "none", "label": "TWO CHESTS", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "In January nineteen eighty-seven, item six concerned the roof.", "scene": "document", "object": "none", "label": "ITEM 6", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "It leaked over the dance floor, and a Mr Crabb would mend it.", "scene": "room", "object": "none", "label": "DRIP", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "Until then, the last one out was to leave a chair in the middle.", "scene": "document", "object": "none", "label": "THE CHAIR", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Over the page, the sentence finished: with the bucket on it.", "scene": "document", "object": "none", "label": "A BUCKET", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Mr Crabb mended it that spring, but nobody cancelled item six.", "scene": "board", "object": "none", "label": "MENDED", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "In nineteen ninety-one, someone borrowed the bucket, and kept it.", "scene": "clue", "object": "box", "label": "1991", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "The chair carried on alone, guarding a dry floor.", "scene": "room", "object": "none", "label": "35 YEARS", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "The committee voted, ten to none, to abolish the chair.", "scene": "figure", "object": "none", "label": "10 - 0", "figures": 3, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "At midnight, Tess saw a light: Mr Oddie, putting out the chair.", "scene": "corridor", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
+        {"text": "Just until we're sure, he said.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"}
+      ]
+    }
+  ]
+}

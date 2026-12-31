@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 15,
+  "title": "She Never Found Out",
+  "premise": "A decorator stripping a bedroom finds a pencilled confession on the bare wall, dated 1974. The man's widow is downstairs making tea.",
+  "mood": "dark",
+  "episodes": [
+    {
+      "title": "She Never Found Out",
+      "hook_text": "A confession, hidden under the wallpaper.",
+      "hook_second": "His widow is making tea downstairs.",
+      "summary": "Under fifty-year-old wallpaper, decorator Lou Brannock finds Geoff Pardoe's confession. The man who never made a mistake had hung one strip of birds upside down.",
+      "caption": "He wrote it on the bare wall in 1974, then papered over it.",
+      "question": "What mistake have you quietly got away with?",
+      "fact": "Britain taxed wallpaper from 1712 until 1836.",
+      "fact_beat": 11,
+      "beats": [
+        {"text": "On the bare wall, in pencil: if you're reading this, she never found out.", "scene": "clue", "object": "letter", "label": "SHE NEVER", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "It was signed G.P., and dated nineteen seventy-four.", "scene": "document", "object": "none", "label": "G.P. 1974", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Lou Brannock had only been hired to strip a bedroom.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "G.P. was Geoff Pardoe, whose widow Enid was downstairs making tea.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "Lou thought of a lover, a debt, or something under the floor.", "scene": "board", "object": "none", "label": "LOVER? DEBT?", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "So Lou asked, carefully, what sort of man Geoff had been.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Perfect, said Enid; he never made a mistake, and often said so.", "scene": "clue", "object": "photograph", "label": "GEOFF", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "He had papered that room alone, while she was away.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "He bought exactly enough rolls, and boasted about that too.", "scene": "clue", "object": "box", "label": "NO SPARES", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "The paper was blue, with hundreds of little birds on branches.", "scene": "board", "object": "none", "label": "BIRDS", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Wallpaper was once posh enough for Britain to tax it.", "scene": "document", "object": "none", "label": "1712 - 1836", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "Enid had woken facing those birds for fifty-two years.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "One bird, by the window, she had never liked.", "scene": "clue", "object": "photograph", "label": "THAT ONE", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "It always looked as though it had had a shock.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Lou stood back, and studied the last strip, beside the window.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "Every bird on it was sitting underneath its branch.", "scene": "clue", "object": "photograph", "label": "UPSIDE DOWN", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Geoff had cut it round the window before he saw, so it stayed.", "scene": "document", "object": "none", "label": "TOO LATE", "figures": 0, "camera": "tilt_up", "sfx": "impact"},
+        {"text": "Enid stared, then laughed until she had to sit down.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "The new paper also has one strip the wrong way round.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "Enid insisted, and she says goodnight to it.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"}
+      ]
+    }
+  ]
+}
