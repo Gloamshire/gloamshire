@@ -1,0 +1,42 @@
+{
+  "slot": 1,
+  "order": 14,
+  "title": "Rule Three",
+  "premise": "A cat-sitter is left a list of rules. One says to knock on the kitchen wall at ten, and to use a blue key if nothing knocks back.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "Rule Three",
+      "hook_text": "A cat-sitter's list. Read rule three.",
+      "hook_second": "The blue key fits nothing in the house.",
+      "summary": "Cat-sitter Cass Dunmore is told to knock on the kitchen wall each night. The reply is from Stan next door, who will not wear an alarm, and who says he is really checking on the owner.",
+      "caption": "Feed the cat, then knock on the wall. It sounded easy enough.",
+      "question": "Would you knock for a neighbour every night?",
+      "fact": "Before alarm clocks were common, knocker-ups were paid to wake workers.",
+      "fact_beat": 10,
+      "beats": [
+        {"text": "Rule three: if nothing knocks back, don't phone me, use the blue key.", "scene": "document", "object": "none", "label": "RULE 3", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Cass Dunmore was there to feed Mrs Bellamy's cat.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Rule one was the cat, but rule two was stranger.", "scene": "document", "object": "none", "label": "RULE 2", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "At ten, knock three times on the kitchen wall.", "scene": "clock", "object": "none", "label": "22:00", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "The blue key fitted no door in the house.", "scene": "clue", "object": "key", "label": "", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Cass knocked, feeling silly, and three knocks came back.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Number five, next door, had drawn curtains and no car.", "scene": "street", "object": "none", "label": "NO. 5", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "Its front door was blue, but plenty of doors are.", "scene": "corridor", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "The next night, the reply came again, slow and firm.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Her gran had talked of knocker-ups, paid to tap workers awake.", "scene": "street", "object": "none", "label": "KNOCKER-UP", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "On the fridge, a half-done crossword said, your turn, S.", "scene": "clue", "object": "letter", "label": "YOUR TURN", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "On the fourth night, nothing knocked back.", "scene": "clock", "object": "none", "label": "22:00", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She knocked harder, while the cat watched.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Then she ran next door with the blue key, and it turned.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Inside, the armchair was empty, and the bed was made.", "scene": "room", "object": "none", "label": "EMPTY", "figures": 1, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "At midnight, a man of eighty-six walked in, wearing a tie.", "scene": "figure", "object": "none", "label": "MIDNIGHT", "figures": 2, "camera": "pull_out", "sfx": "impact"},
+        {"text": "Stan Yeo lived here, and he had been dancing until late.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "He refused to wear an alarm, or be mentioned, so they knocked instead.", "scene": "clue", "object": "box", "label": "NO ALARM", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She lives alone too, he said, so who's checking on whom?", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "ping"},
+        {"text": "At home, at ten, Cass tried her own wall.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "Somebody, she had no idea who, knocked back.", "scene": "clock", "object": "none", "label": "22:00", "figures": 0, "camera": "push_in", "sfx": "ping"}
+      ]
+    }
+  ]
+}
