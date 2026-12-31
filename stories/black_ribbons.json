@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 19,
+  "title": "Black Ribbons",
+  "premise": "Meg Holroyd wakes to find black ribbons tied round some of her beehives. Nothing has been damaged, and everyone she loves is alive and well.",
+  "mood": "dark",
+  "episodes": [
+    {
+      "title": "Black Ribbons",
+      "hook_text": "A night visitor took nothing. They left this.",
+      "hook_second": "And they knew which hives to choose.",
+      "summary": "Three of Meg's five hives are tied with black ribbon. All three came from old Mr Harbin, who has died, and his daughter came before dawn to tell his bees, as the old custom asks.",
+      "caption": "Black ribbons on her beehives, tied in the night. But only on some of them.",
+      "question": "What news would you tell a beehive?",
+      "fact": "Honeybees tell each other where to find flowers by dancing.",
+      "fact_beat": 9,
+      "beats": [
+        {"text": "Overnight, someone tied black ribbons on three of her five beehives.", "scene": "woods", "object": "none", "label": "3 OF 5", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Meg Holroyd had kept bees for barely a year.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Nothing was damaged, and not one lid had been lifted.", "scene": "clue", "object": "box", "label": "UNTOUCHED", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "The bows were careful, and the gate was latched again.", "scene": "corridor", "object": "none", "label": "", "figures": 0, "camera": "pull_out", "sfx": "ping"},
+        {"text": "Black meant mourning, but everyone she loved was still alive.", "scene": "clue", "object": "phone", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Was it a warning, she wondered, and if so, of what?", "scene": "figure", "object": "none", "label": "WARNING?", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "A neighbour had seen only a torch, before dawn.", "scene": "street", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "The other two hives had no ribbon at all.", "scene": "board", "object": "none", "label": "WHY THREE?", "figures": 0, "camera": "pan_right", "sfx": "ping"},
+        {"text": "Bees tell each other where flowers are by dancing.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "They told Meg nothing, so she studied the hives.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "tilt_down", "sfx": "none"},
+        {"text": "The three weren't the biggest, or nearest the road.", "scene": "map", "object": "none", "label": "", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Then her notebook showed what they had in common.", "scene": "clue", "object": "book", "label": "NOTEBOOK", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Two colonies she had caught herself, as wild swarms.", "scene": "woods", "object": "none", "label": "2 SWARMS", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "The other three came from old Mr Harbin, last spring.", "scene": "document", "object": "none", "label": "MR HARBIN", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "At his house, his daughter Clare opened the door, in black.", "scene": "corridor", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
+        {"text": "Dad died on Sunday, said Clare, and somebody had to tell his bees.", "scene": "figure", "object": "none", "label": "SUNDAY", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "It's the old way: knock, tell them, and tie on something black.", "scene": "woods", "object": "none", "label": "THE OLD WAY", "figures": 1, "camera": "tilt_up", "sfx": "none"},
+        {"text": "I didn't like to wake you, she said, over something so daft.", "scene": "street", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "That evening, Meg knocked on the other two, and told them too.", "scene": "woods", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "ping"},
+        {"text": "She didn't want them hearing it secondhand.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "whoosh"}
+      ]
+    }
+  ]
+}
