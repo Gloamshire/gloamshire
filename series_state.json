@@ -74,10 +74,11 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 3,
+        "next_episode": 4,
         "summaries": [
           "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early.",
-          "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over."
+          "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over.",
+          "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter."
         ],
         "started_at": "2026-12-30T17:01:56+00:00"
       }
@@ -357,6 +358,20 @@
       "mood": "dark",
       "duration": 72.33,
       "publish_at": "2027-01-01T23:04:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 3,
+      "series": "Harrow Wood",
+      "arc_title": "Number Nine",
+      "arc_source": "builtin",
+      "part": 3,
+      "total_parts": 4,
+      "title": "Safe for a century",
+      "voice": "bm_lewis",
+      "mood": "tense",
+      "duration": 72.57,
+      "publish_at": "2027-01-02T17:02:00+00:00",
       "live": true
     }
   ]

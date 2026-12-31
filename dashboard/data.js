@@ -1,11 +1,10 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-30T23:24:20+00:00",
+ "generated_at": "2026-12-31T08:43:38+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-30T23:24:19+00:00",
+  "last_run": "2026-12-31T08:43:37+00:00",
   "next_publish": [
-   "2026-12-31T06:38:00+00:00",
    "2026-12-31T13:51:00+00:00",
    "2026-12-31T18:54:00+00:00",
    "2026-12-31T20:39:00+00:00",
@@ -14,28 +13,35 @@ window.DASHBOARD_DATA = {
    "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00",
-   "2027-01-01T23:04:00+00:00"
+   "2027-01-01T23:04:00+00:00",
+   "2027-01-02T17:02:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 30,
+  "episodes_ready": 29,
   "voice": "bm_lewis",
   "mood": "dark"
  },
  "summary": {
   "followers": null,
   "followers_gain_7d": null,
-  "lifetime_views": 0,
-  "views_30d": 0,
+  "lifetime_views": 13,
+  "views_30d": 13,
   "qualified_views_30d": null,
   "completion_rate": null,
-  "average_watched": null,
-  "top_arc": null,
-  "videos_posted": 3,
-  "average_views": 0,
-  "daily_views": [],
-  "last_reading": "2026-12-30",
-  "episodes_made": 15,
+  "average_watched": 10.5,
+  "top_arc": "The Eleventh Lamp",
+  "videos_posted": 4,
+  "average_views": 3,
+  "daily_views": [
+   {
+    "date": "2026-12-31",
+    "views": 13,
+    "since": "2026-12-30"
+   }
+  ],
+  "last_reading": "2026-12-31",
+  "episodes_made": 16,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -106,7 +112,7 @@ window.DASHBOARD_DATA = {
     "premise": "Number nine, Cliff Row fell into the sea in 1979, but it still gets a letter every month. Postwoman Priya Locke finds out what the numbers inside are counting.",
     "mood": "tense",
     "voice": "bm_lewis",
-    "next_episode": 3,
+    "next_episode": 4,
     "total_episodes": 4
    }
   },
@@ -151,19 +157,34 @@ window.DASHBOARD_DATA = {
  ],
  "episodes": [
   {
+   "episode": "The Red Coat, part 1 of 4",
+   "arc": "The Red Coat",
+   "part": 1,
+   "total_parts": 4,
+   "mood": "curious",
+   "posted_at": "2026-12-31T06:39:42.990Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 72.77,
+   "updated_at": "2026-12-30T19:41:52.736Z"
+  },
+  {
    "episode": "The Wrong Tide, part 1 of 4",
    "arc": "The Wrong Tide",
    "part": 1,
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-30T22:33:44.409Z",
-   "views": 0,
-   "likes": 0,
+   "views": 1,
+   "likes": 1,
    "comments": 0,
    "shares": 0,
    "average_seconds": 0,
    "duration": 74.63,
-   "updated_at": "2026-12-30T16:58:18.440Z"
+   "updated_at": "2026-12-30T23:32:42.032Z"
   },
   {
    "episode": "The Dry Summer, part 1 of 4",
@@ -172,13 +193,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T20:48:44.105Z",
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 5.2,
    "duration": 73.01,
-   "updated_at": "2026-12-30T19:53:40.445Z"
+   "updated_at": "2026-12-30T23:32:42.032Z"
   },
   {
    "episode": "The Eleventh Lamp, part 1 of 4",
@@ -187,16 +208,30 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T19:10:35.478Z",
-   "views": 0,
-   "likes": 0,
+   "views": 9,
+   "likes": 3,
    "comments": 0,
-   "shares": 0,
-   "average_seconds": 0,
+   "shares": 2,
+   "average_seconds": 8.6,
    "duration": 74.38,
-   "updated_at": "2026-12-30T00:35:58.702Z"
+   "updated_at": "2026-12-30T23:32:42.032Z"
   }
  ],
  "recent": [
+  {
+   "slot": 3,
+   "series": "Harrow Wood",
+   "arc_title": "Number Nine",
+   "arc_source": "builtin",
+   "part": 3,
+   "total_parts": 4,
+   "title": "Safe for a century",
+   "voice": "bm_lewis",
+   "mood": "tense",
+   "duration": 72.57,
+   "publish_at": "2027-01-02T17:02:00+00:00",
+   "live": true
+  },
   {
    "slot": 5,
    "series": "The Salt Road",
@@ -266,25 +301,11 @@ window.DASHBOARD_DATA = {
    "duration": 72.77,
    "publish_at": "2026-12-31T06:38:00+00:00",
    "live": true
-  },
-  {
-   "slot": 3,
-   "series": "Harrow Wood",
-   "arc_title": "Number Nine",
-   "arc_source": "builtin",
-   "part": 2,
-   "total_parts": 4,
-   "title": "Nineteen feet",
-   "voice": "bm_lewis",
-   "mood": "tense",
-   "duration": 74.37,
-   "publish_at": "2027-01-01T21:19:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-30T23:21:06+00:00",
+  "generated_at": "2026-12-31T08:39:00+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",
