@@ -1,11 +1,10 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-31T08:43:38+00:00",
+ "generated_at": "2026-12-31T15:37:14+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-31T08:43:37+00:00",
+  "last_run": "2026-12-31T15:37:13+00:00",
   "next_publish": [
-   "2026-12-31T13:51:00+00:00",
    "2026-12-31T18:54:00+00:00",
    "2026-12-31T20:39:00+00:00",
    "2026-12-31T22:24:00+00:00",
@@ -14,11 +13,12 @@ window.DASHBOARD_DATA = {
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00",
    "2027-01-01T23:04:00+00:00",
+   "2027-01-02T12:53:00+00:00",
    "2027-01-02T17:02:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 29,
+  "episodes_ready": 31,
   "voice": "bm_lewis",
   "mood": "dark"
  },
@@ -31,7 +31,7 @@ window.DASHBOARD_DATA = {
   "completion_rate": null,
   "average_watched": 10.5,
   "top_arc": "The Eleventh Lamp",
-  "videos_posted": 4,
+  "videos_posted": 5,
   "average_views": 3,
   "daily_views": [
    {
@@ -41,7 +41,7 @@ window.DASHBOARD_DATA = {
    }
   ],
   "last_reading": "2026-12-31",
-  "episodes_made": 16,
+  "episodes_made": 17,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -125,7 +125,7 @@ window.DASHBOARD_DATA = {
     "premise": "The same woman in the same red coat appears in seventy years of photographs of Pell Harbour, and she never gets older. Museum volunteer Owen Tarr finds out what she is holding on to.",
     "mood": "curious",
     "voice": "bm_george",
-    "next_episode": 3,
+    "next_episode": 4,
     "total_episodes": 4
    }
   },
@@ -156,6 +156,21 @@ window.DASHBOARD_DATA = {
   }
  ],
  "episodes": [
+  {
+   "episode": "The Wrong Tide, part 2 of 4",
+   "arc": "The Wrong Tide",
+   "part": 2,
+   "total_parts": 4,
+   "mood": "curious",
+   "posted_at": "2026-12-31T13:52:44.578Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.2,
+   "updated_at": "2026-12-30T17:01:55.845Z"
+  },
   {
    "episode": "The Red Coat, part 1 of 4",
    "arc": "The Red Coat",
@@ -218,6 +233,20 @@ window.DASHBOARD_DATA = {
   }
  ],
  "recent": [
+  {
+   "slot": 4,
+   "series": "Fallow Market",
+   "arc_title": "The Red Coat",
+   "arc_source": "builtin",
+   "part": 3,
+   "total_parts": 4,
+   "title": "One pound a year",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 72.31,
+   "publish_at": "2027-01-02T12:53:00+00:00",
+   "live": true
+  },
   {
    "slot": 3,
    "series": "Harrow Wood",
@@ -287,25 +316,11 @@ window.DASHBOARD_DATA = {
    "duration": 73.37,
    "publish_at": "2027-01-01T07:33:00+00:00",
    "live": true
-  },
-  {
-   "slot": 4,
-   "series": "Fallow Market",
-   "arc_title": "The Red Coat",
-   "arc_source": "builtin",
-   "part": 1,
-   "total_parts": 4,
-   "title": "Never older",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 72.77,
-   "publish_at": "2026-12-31T06:38:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-31T08:39:00+00:00",
+  "generated_at": "2026-12-31T15:33:31+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",

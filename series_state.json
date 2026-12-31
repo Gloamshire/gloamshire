@@ -101,10 +101,11 @@
         ],
         "live": true,
         "voice": "bm_george",
-        "next_episode": 3,
+        "next_episode": 4,
         "summaries": [
           "Owen Tarr finds the same woman in a red coat in photographs of Pell Harbour from every summer since 1952, always at noon on the ninth of August. He goes to the quay on the day and she is there, posing for a man in a grey suit.",
-          "Owen measures the photographs and finds at least six different women sharing one coat. The name in the collar is Mary Quill, who died in January 1953. At her grave he realises the man in the grey suit has followed him."
+          "Owen measures the photographs and finds at least six different women sharing one coat. The name in the collar is Mary Quill, who died in January 1953. At her grave he realises the man in the grey suit has followed him.",
+          "The 1952 lease gives the village its harbour for a pound a year, as long as Mary Quill stands on the quay at noon every ninth of August. She died that winter, and the village has been playing her ever since. Now the estate knows, and it wants to meet her."
         ],
         "started_at": "2026-12-30T19:37:34+00:00"
       }
@@ -372,6 +373,20 @@
       "mood": "tense",
       "duration": 72.57,
       "publish_at": "2027-01-02T17:02:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 4,
+      "series": "Fallow Market",
+      "arc_title": "The Red Coat",
+      "arc_source": "builtin",
+      "part": 3,
+      "total_parts": 4,
+      "title": "One pound a year",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 72.31,
+      "publish_at": "2027-01-02T12:53:00+00:00",
       "live": true
     }
   ]
