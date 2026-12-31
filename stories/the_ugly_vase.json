@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 18,
+  "title": "The Ugly Vase",
+  "premise": "One married couple keeps giving the same hideous vase to a charity shop, and buying it back. The woman behind the counter wants to know why.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Ugly Vase",
+      "hook_text": "Same couple. Same vase. Again and again.",
+      "hook_second": "Neither of them seems to want it.",
+      "summary": "Pat Ellery sells the same vase to the Duckworths twenty-three times, and nobody ever buys back their own donation. It is how they apologise: the one in the wrong has to walk it home.",
+      "caption": "A married couple keeps giving away one hideous vase, then paying to get it back.",
+      "question": "How do you say sorry without saying it?",
+      "fact": "A matching set of vases for a mantelpiece is called a garniture.",
+      "fact_beat": 10,
+      "beats": [
+        {"text": "The ugliest vase in town has been sold twenty-three times.", "scene": "clue", "object": "box", "label": "SOLD", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Pat Ellery, at the charity shop, had priced it every time.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "It was orange and purple, with a fish climbing one side.", "scene": "board", "object": "none", "label": "THE VASE", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "It came from the Duckworths, married forty-four years.", "scene": "street", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "Sometimes Howard brought it in, sometimes Sylvia.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Whoever brought it banged it down, and marched out.", "scene": "room", "object": "none", "label": "BANG", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Days or weeks later, a Duckworth bought it, without haggling.", "scene": "document", "object": "none", "label": "SOLD AGAIN", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "Pat assumed they were forgetful, then that they were teasing her.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "So she began noting who brought it, and who bought it.", "scene": "clue", "object": "book", "label": "WHO?", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "A set of mantelpiece vases is called a garniture, but this one was single.", "scene": "clue", "object": "box", "label": "ONE ONLY", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "So it was always the same one, going round and round.", "scene": "map", "object": "none", "label": "ROUND AGAIN", "figures": 0, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "After a year, her notes showed something odd.", "scene": "board", "object": "none", "label": "ONE YEAR", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Neither had ever bought back a vase they'd brought in themselves.", "scene": "document", "object": "none", "label": "NEVER", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "The buyer always looked sheepish, and refused a bag.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_left", "sfx": "none"},
+        {"text": "Why parade that thing through the middle of town?", "scene": "street", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "whoosh"},
+        {"text": "At last Pat asked, and Sylvia said, neither of us can say sorry.", "scene": "figure", "object": "none", "label": "SORRY", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "So whoever's been wronged brings it here, and the culprit fetches it.", "scene": "corridor", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
+        {"text": "The neighbours see you lugging that fish home, and that counts.", "scene": "street", "object": "none", "label": "", "figures": 3, "camera": "pan_right", "sfx": "ping"},
+        {"text": "Pat thought about this all the way home.", "scene": "station", "object": "none", "label": "BUS STOP", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "The shop now has a china frog, and Pat's husband has bought it twice.", "scene": "clue", "object": "box", "label": "TWICE", "figures": 0, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 17,
+  "title": "Quarter Past Two",
+  "premise": "Every afternoon a class of five-year-olds waves at the window. Their new teacher looks out and can see nobody there.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "Quarter Past Two",
+      "hook_text": "Their teacher is starting to worry.",
+      "hook_second": "One boy says she's too tall.",
+      "summary": "Miss Farrow's class waves at the window every day, and she sees nobody. When she sits on the story carpet, she sees under the blind to a crane far off, where a lonely driver is waving back.",
+      "caption": "Twenty-seven children wave at the same window every afternoon. Their teacher sees nothing.",
+      "question": "Who would you wave to every day?",
+      "fact": "The word 'school' comes from a Greek word for leisure.",
+      "fact_beat": 8,
+      "beats": [
+        {"text": "Every day at quarter past two, her whole class waved at nothing.", "scene": "room", "object": "none", "label": "", "figures": 3, "camera": "push_in", "sfx": "impact"},
+        {"text": "Miss Farrow was new that September, like her twenty-seven pupils.", "scene": "figure", "object": "none", "label": "CLASS ONE", "figures": 3, "camera": "pan_right", "sfx": "none"},
+        {"text": "It happened at story time, on the carpet.", "scene": "clock", "object": "none", "label": "14:15", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Chins up, hands up, they beamed at the window.", "scene": "room", "object": "none", "label": "", "figures": 3, "camera": "tilt_up", "sfx": "whoosh"},
+        {"text": "Miss Farrow looked, and saw a car park, a wall and sky.", "scene": "street", "object": "none", "label": "", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "No bird, no face, no balloon.", "scene": "room", "object": "none", "label": "NOTHING", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Ten seconds later, they stopped, and waited politely.", "scene": "clue", "object": "book", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "School comes from the Greek for leisure, but she got none.", "scene": "document", "object": "none", "label": "SCHOOL", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "Beyond the car park, someone was noisily building new flats.", "scene": "map", "object": "none", "label": "NEW FLATS", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "The window blind had been stuck halfway down since August.", "scene": "room", "object": "none", "label": "STUCK", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "She moved story time, but they still waved at quarter past.", "scene": "clock", "object": "none", "label": "14:15", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "By November, she was dreaming about that window.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Who are you waving at, she asked a boy called Ollie.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Him, said Ollie, but you're too tall to see.", "scene": "figure", "object": "none", "label": "TOO TALL", "figures": 2, "camera": "tilt_up", "sfx": "impact"},
+        {"text": "Next afternoon, she sat down on the carpet among them.", "scene": "room", "object": "none", "label": "", "figures": 3, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "From there, the window showed no car park, and no wall.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "tilt_up", "sfx": "none"},
+        {"text": "Under the blind, far off, sat the cab of a tower crane.", "scene": "room", "object": "none", "label": "THE CAB", "figures": 0, "camera": "pull_out", "sfx": "impact"},
+        {"text": "Alone up there, the driver waved daily, over his tea.", "scene": "figure", "object": "none", "label": "TEA BREAK", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "In July the crane came down, and its driver knocked.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "He sat on the carpet, looked up, and said, so these are the good seats.", "scene": "figure", "object": "none", "label": "", "figures": 3, "camera": "pull_out", "sfx": "ping"}
+      ]
+    }
+  ]
+}
