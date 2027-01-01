@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "arcs_started": 7,
+  "arcs_started": 8,
   "slots": [
     {
       "slot": 1,
@@ -30,26 +30,20 @@
       "status": "active",
       "arc": {
         "source": "builtin",
-        "title": "The Wrong Tide",
-        "premise": "The Marrow Sands tide table has had one wrong line every year since 1961. Proofreader Asha Venn finds out who pays to keep it wrong.",
-        "mood": "curious",
-        "total_episodes": 4,
+        "title": "Six Blasts",
+        "premise": "Volunteer rescuer Kerry Ames hears a distress whistle on Mossop Fell three nights running, but her team can find nobody there.",
+        "mood": "tense",
+        "total_episodes": 1,
         "outlines": [
-          "Asha Venn finds one deliberately wrong line in the Marrow Sands tide table, repeated every year since 1961 and paid for by post. She corrects next year's edition, then goes to the beach on the day and sees lanterns walking out across the sand.",
-          "Nobody in Marrow Sands admits to the walk. Asha finds twelve sets of returning footprints and a register in the chapel: one name for every year since 1961, sixty-odd people, none ever reported missing. One of them turns up alive, running a bakery.",
-          "The baker explains: once a year the sands can be crossed to an old railway halt, and the village walks one person who needs to vanish to safety. The wrong tide keeps strangers off the beach. Asha realises she has corrected next year's line.",
-          "A year on, a man with a photograph and a correct tide table comes to Marrow Sands. Asha pastes a false table on the harbour wall and tells him the tide is in. The thirteenth walker crosses safely. Asha keeps the error from then on, until the yearly note asks for two lines."
+          "A whistle calls for help from an empty chapel. It is a starling, and Kerry Ames follows its other sounds to the farmer trapped in the cellar where it learned the call."
         ],
         "live": true,
-        "voice": "bm_george",
-        "next_episode": 5,
+        "voice": "bm_lewis",
+        "next_episode": 2,
         "summaries": [
-          "Asha Venn finds one deliberately wrong line in the Marrow Sands tide table, repeated every year since 1961 and paid for by post. She corrects next year's edition, then goes to the beach on the day and sees lanterns walking out across the sand.",
-          "Nobody in Marrow Sands admits to the walk. Asha finds twelve sets of returning footprints and a register in the chapel: one name for every year since 1961, sixty-odd people, none ever reported missing. One of them turns up alive, running a bakery.",
-          "The baker explains: once a year the sands can be crossed to an old railway halt, and the village walks one person who needs to vanish to safety. The wrong tide keeps strangers off the beach. Asha realises she has corrected next year's line.",
-          "A year on, a man with a photograph and a correct tide table comes to Marrow Sands. Asha pastes a false table on the harbour wall and tells him the tide is in. The thirteenth walker crosses safely. Asha keeps the error from then on, until the yearly note asks for two lines."
+          "A whistle calls for help from an empty chapel. It is a starling, and Kerry Ames follows its other sounds to the farmer trapped in the cellar where it learned the call."
         ],
-        "started_at": "2026-12-30T16:54:15+00:00"
+        "started_at": "2027-01-01T15:35:22+00:00"
       }
     },
     {
@@ -440,6 +434,20 @@
       "mood": "dark",
       "duration": 77.21,
       "publish_at": "2027-01-03T17:36:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 2,
+      "series": "The Night Line",
+      "arc_title": "Six Blasts",
+      "arc_source": "builtin",
+      "part": 1,
+      "total_parts": 1,
+      "title": "Six Blasts",
+      "voice": "bm_lewis",
+      "mood": "tense",
+      "duration": 75.67,
+      "publish_at": "2027-01-03T12:54:00+00:00",
       "live": true
     }
   ]

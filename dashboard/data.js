@@ -1,11 +1,10 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2027-01-01T08:42:00+00:00",
+ "generated_at": "2027-01-01T15:40:07+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2027-01-01T08:41:59+00:00",
+  "last_run": "2027-01-01T15:40:06+00:00",
   "next_publish": [
-   "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00",
    "2027-01-01T23:04:00+00:00",
@@ -14,11 +13,12 @@ window.DASHBOARD_DATA = {
    "2027-01-02T17:02:00+00:00",
    "2027-01-02T18:59:00+00:00",
    "2027-01-02T21:05:00+00:00",
+   "2027-01-03T12:54:00+00:00",
    "2027-01-03T17:36:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 30,
+  "episodes_ready": 32,
   "voice": "bm_george",
   "mood": "dark"
  },
@@ -31,8 +31,8 @@ window.DASHBOARD_DATA = {
   "completion_rate": null,
   "average_watched": 9.7,
   "top_arc": "The Eleventh Lamp",
-  "videos_posted": 9,
-  "average_views": 5,
+  "videos_posted": 10,
+  "average_views": 4,
   "daily_views": [
    {
     "date": "2026-12-31",
@@ -46,7 +46,7 @@ window.DASHBOARD_DATA = {
    }
   ],
   "last_reading": "2027-01-01",
-  "episodes_made": 21,
+  "episodes_made": 22,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -100,12 +100,12 @@ window.DASHBOARD_DATA = {
    "series": "The Night Line",
    "status": "active",
    "arc": {
-    "title": "The Wrong Tide",
-    "premise": "The Marrow Sands tide table has had one wrong line every year since 1961. Proofreader Asha Venn finds out who pays to keep it wrong.",
-    "mood": "curious",
-    "voice": "bm_george",
-    "next_episode": 5,
-    "total_episodes": 4
+    "title": "Six Blasts",
+    "premise": "Volunteer rescuer Kerry Ames hears a distress whistle on Mossop Fell three nights running, but her team can find nobody there.",
+    "mood": "tense",
+    "voice": "bm_lewis",
+    "next_episode": 2,
+    "total_episodes": 1
    }
   },
   {
@@ -161,6 +161,21 @@ window.DASHBOARD_DATA = {
   }
  ],
  "episodes": [
+  {
+   "episode": "The Wrong Tide, part 3 of 4",
+   "arc": "The Wrong Tide",
+   "part": 3,
+   "total_parts": 4,
+   "mood": "curious",
+   "posted_at": "2027-01-01T13:51:44.916Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 75.08,
+   "updated_at": "2026-12-30T17:20:22.815Z"
+  },
   {
    "episode": "The Red Coat, part 2 of 4",
    "arc": "The Red Coat",
@@ -299,6 +314,20 @@ window.DASHBOARD_DATA = {
  ],
  "recent": [
   {
+   "slot": 2,
+   "series": "The Night Line",
+   "arc_title": "Six Blasts",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 1,
+   "title": "Six Blasts",
+   "voice": "bm_lewis",
+   "mood": "tense",
+   "duration": 75.67,
+   "publish_at": "2027-01-03T12:54:00+00:00",
+   "live": true
+  },
+  {
    "slot": 1,
    "series": "The Gloam Coast",
    "arc_title": "The Small Hand",
@@ -367,25 +396,11 @@ window.DASHBOARD_DATA = {
    "duration": 72.31,
    "publish_at": "2027-01-02T12:53:00+00:00",
    "live": true
-  },
-  {
-   "slot": 3,
-   "series": "Harrow Wood",
-   "arc_title": "Number Nine",
-   "arc_source": "builtin",
-   "part": 3,
-   "total_parts": 4,
-   "title": "Safe for a century",
-   "voice": "bm_lewis",
-   "mood": "tense",
-   "duration": 72.57,
-   "publish_at": "2027-01-02T17:02:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2027-01-01T08:36:33+00:00",
+  "generated_at": "2027-01-01T15:35:22+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",

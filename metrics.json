@@ -46,9 +46,8 @@
   "pipeline": {
     "status": "ok",
     "mode": "live",
-    "last_run": "2027-01-01T08:41:59+00:00",
+    "last_run": "2027-01-01T15:40:06+00:00",
     "next_publish": [
-      "2027-01-01T13:50:00+00:00",
       "2027-01-01T17:30:00+00:00",
       "2027-01-01T21:19:00+00:00",
       "2027-01-01T23:04:00+00:00",
@@ -57,11 +56,12 @@
       "2027-01-02T17:02:00+00:00",
       "2027-01-02T18:59:00+00:00",
       "2027-01-02T21:05:00+00:00",
+      "2027-01-03T12:54:00+00:00",
       "2027-01-03T17:36:00+00:00"
     ],
     "daily_slots": 4,
     "fps": 30,
-    "episodes_ready": 30,
+    "episodes_ready": 32,
     "voice": "bm_george",
     "mood": "dark"
   },
@@ -74,8 +74,8 @@
     "completion_rate": null,
     "average_watched": 9.7,
     "top_arc": "The Eleventh Lamp",
-    "videos_posted": 9,
-    "average_views": 5,
+    "videos_posted": 10,
+    "average_views": 4,
     "daily_views": [
       {
         "date": "2026-12-31",
@@ -89,7 +89,7 @@
       }
     ],
     "last_reading": "2027-01-01",
-    "episodes_made": 21,
+    "episodes_made": 22,
     "spend_month_gbp": 0,
     "spend_total_gbp": 0,
     "follower_goal": 10000,
@@ -97,7 +97,7 @@
     "eligible": false,
     "net_by_month": []
   },
-  "updated_at": "2027-01-01T08:42:00+00:00",
+  "updated_at": "2027-01-01T15:40:07+00:00",
   "episodes": [
     {
       "episode": "The Eleventh Lamp, part 1 of 4",
@@ -233,6 +233,21 @@
       "average_seconds": 0,
       "duration": 73.37,
       "updated_at": "2026-12-30T19:46:01.498Z"
+    },
+    {
+      "episode": "The Wrong Tide, part 3 of 4",
+      "arc": "The Wrong Tide",
+      "part": 3,
+      "total_parts": 4,
+      "mood": "curious",
+      "posted_at": "2027-01-01T13:51:44.916Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "average_seconds": 0,
+      "duration": 75.08,
+      "updated_at": "2026-12-30T17:20:22.815Z"
     }
   ]
 }
