@@ -1,24 +1,23 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2027-01-01T15:40:07+00:00",
+ "generated_at": "2027-01-01T23:27:47+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2027-01-01T15:40:06+00:00",
+  "last_run": "2027-01-01T23:27:45+00:00",
   "next_publish": [
-   "2027-01-01T17:30:00+00:00",
-   "2027-01-01T21:19:00+00:00",
-   "2027-01-01T23:04:00+00:00",
    "2027-01-02T08:55:00+00:00",
    "2027-01-02T12:53:00+00:00",
    "2027-01-02T17:02:00+00:00",
    "2027-01-02T18:59:00+00:00",
    "2027-01-02T21:05:00+00:00",
+   "2027-01-03T08:55:00+00:00",
    "2027-01-03T12:54:00+00:00",
-   "2027-01-03T17:36:00+00:00"
+   "2027-01-03T17:36:00+00:00",
+   "2027-01-03T21:35:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 32,
+  "episodes_ready": 33,
   "voice": "bm_george",
   "mood": "dark"
  },
@@ -29,10 +28,10 @@ window.DASHBOARD_DATA = {
   "views_30d": 42,
   "qualified_views_30d": null,
   "completion_rate": null,
-  "average_watched": 9.7,
-  "top_arc": "The Eleventh Lamp",
-  "videos_posted": 10,
-  "average_views": 4,
+  "average_watched": 5.5,
+  "top_arc": "The Red Coat",
+  "videos_posted": 13,
+  "average_views": 3,
   "daily_views": [
    {
     "date": "2026-12-31",
@@ -46,7 +45,7 @@ window.DASHBOARD_DATA = {
    }
   ],
   "last_reading": "2027-01-01",
-  "episodes_made": 22,
+  "episodes_made": 24,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -117,7 +116,7 @@ window.DASHBOARD_DATA = {
     "premise": "Number nine, Cliff Row fell into the sea in 1979, but it still gets a letter every month. Postwoman Priya Locke finds out what the numbers inside are counting.",
     "mood": "tense",
     "voice": "bm_lewis",
-    "next_episode": 4,
+    "next_episode": 5,
     "total_episodes": 4
    }
   },
@@ -130,7 +129,7 @@ window.DASHBOARD_DATA = {
     "premise": "The same woman in the same red coat appears in seventy years of photographs of Pell Harbour, and she never gets older. Museum volunteer Owen Tarr finds out what she is holding on to.",
     "mood": "curious",
     "voice": "bm_george",
-    "next_episode": 4,
+    "next_episode": 5,
     "total_episodes": 4
    }
   },
@@ -162,19 +161,64 @@ window.DASHBOARD_DATA = {
  ],
  "episodes": [
   {
+   "episode": "The Dry Summer, part 3 of 4",
+   "arc": "The Dry Summer",
+   "part": 3,
+   "total_parts": 4,
+   "mood": "dark",
+   "posted_at": "2027-01-01T23:07:22.371Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 72.33,
+   "updated_at": "2026-12-30T23:24:19.340Z"
+  },
+  {
+   "episode": "Number Nine, part 2 of 4",
+   "arc": "Number Nine",
+   "part": 2,
+   "total_parts": 4,
+   "mood": "tense",
+   "posted_at": "2027-01-01T21:20:44.041Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 4.6,
+   "duration": 74.37,
+   "updated_at": "2027-01-01T21:45:28.851Z"
+  },
+  {
+   "episode": "The Eleventh Lamp, part 3 of 4",
+   "arc": "The Eleventh Lamp",
+   "part": 3,
+   "total_parts": 4,
+   "mood": "dark",
+   "posted_at": "2027-01-01T17:34:41.420Z",
+   "views": 2,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 2.1,
+   "duration": 73.45,
+   "updated_at": "2027-01-01T21:45:28.851Z"
+  },
+  {
    "episode": "The Wrong Tide, part 3 of 4",
    "arc": "The Wrong Tide",
    "part": 3,
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2027-01-01T13:51:44.916Z",
-   "views": 0,
-   "likes": 0,
+   "views": 7,
+   "likes": 3,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 2.9,
    "duration": 75.08,
-   "updated_at": "2026-12-30T17:20:22.815Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Red Coat, part 2 of 4",
@@ -183,13 +227,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2027-01-01T07:34:43.741Z",
-   "views": 0,
-   "likes": 0,
+   "views": 6,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 2.7,
    "duration": 73.37,
-   "updated_at": "2026-12-30T19:46:01.498Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "Number Nine, part 1 of 4",
@@ -198,13 +242,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "tense",
    "posted_at": "2026-12-31T22:25:43.932Z",
-   "views": 0,
-   "likes": 0,
+   "views": 5,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 0.8,
    "duration": 73.7,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Dry Summer, part 2 of 4",
@@ -213,13 +257,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-31T20:40:44.125Z",
-   "views": 0,
-   "likes": 0,
+   "views": 5,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 0.8,
    "duration": 73.57,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Eleventh Lamp, part 2 of 4",
@@ -228,13 +272,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-31T18:55:43.725Z",
-   "views": 0,
-   "likes": 0,
+   "views": 5,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 0,
+   "average_seconds": 0.8,
    "duration": 73.5,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Wrong Tide, part 2 of 4",
@@ -243,13 +287,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-31T13:52:44.578Z",
-   "views": 4,
-   "likes": 1,
+   "views": 9,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 5.8,
+   "average_seconds": 3.0,
    "duration": 73.2,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Red Coat, part 1 of 4",
@@ -258,13 +302,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-31T06:39:42.990Z",
-   "views": 12,
-   "likes": 3,
+   "views": 17,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 9.4,
+   "average_seconds": 6.8,
    "duration": 72.77,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Wrong Tide, part 1 of 4",
@@ -273,13 +317,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "curious",
    "posted_at": "2026-12-30T22:33:44.409Z",
-   "views": 7,
-   "likes": 3,
+   "views": 12,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 6.7,
+   "average_seconds": 5.4,
    "duration": 74.63,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Dry Summer, part 1 of 4",
@@ -288,13 +332,13 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T20:48:44.105Z",
-   "views": 7,
-   "likes": 3,
+   "views": 12,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
-   "average_seconds": 4.6,
+   "average_seconds": 3.4,
    "duration": 73.01,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.851Z"
   },
   {
    "episode": "The Eleventh Lamp, part 1 of 4",
@@ -303,16 +347,44 @@ window.DASHBOARD_DATA = {
    "total_parts": 4,
    "mood": "dark",
    "posted_at": "2026-12-30T19:10:35.478Z",
-   "views": 12,
-   "likes": 3,
+   "views": 17,
+   "likes": 4,
    "comments": 0,
    "shares": 2,
-   "average_seconds": 7.0,
+   "average_seconds": 5.6,
    "duration": 74.38,
-   "updated_at": "2026-12-31T22:45:18.068Z"
+   "updated_at": "2027-01-01T21:45:28.852Z"
   }
  ],
  "recent": [
+  {
+   "slot": 3,
+   "series": "Harrow Wood",
+   "arc_title": "Number Nine",
+   "arc_source": "builtin",
+   "part": 4,
+   "total_parts": 4,
+   "title": "The last number",
+   "voice": "bm_lewis",
+   "mood": "tense",
+   "duration": 74.53,
+   "publish_at": "2027-01-03T21:35:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 4,
+   "series": "Fallow Market",
+   "arc_title": "The Red Coat",
+   "arc_source": "builtin",
+   "part": 4,
+   "total_parts": 4,
+   "title": "Which Mary",
+   "voice": "bm_george",
+   "mood": "curious",
+   "duration": 75.63,
+   "publish_at": "2027-01-03T08:55:00+00:00",
+   "live": true
+  },
   {
    "slot": 2,
    "series": "The Night Line",
@@ -368,39 +440,11 @@ window.DASHBOARD_DATA = {
    "duration": 73.73,
    "publish_at": "2027-01-02T18:59:00+00:00",
    "live": true
-  },
-  {
-   "slot": 2,
-   "series": "The Night Line",
-   "arc_title": "The Wrong Tide",
-   "arc_source": "builtin",
-   "part": 4,
-   "total_parts": 4,
-   "title": "Leave the line",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 73.58,
-   "publish_at": "2027-01-02T08:55:00+00:00",
-   "live": true
-  },
-  {
-   "slot": 4,
-   "series": "Fallow Market",
-   "arc_title": "The Red Coat",
-   "arc_source": "builtin",
-   "part": 3,
-   "total_parts": 4,
-   "title": "One pound a year",
-   "voice": "bm_george",
-   "mood": "curious",
-   "duration": 72.31,
-   "publish_at": "2027-01-02T12:53:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2027-01-01T15:35:22+00:00",
+  "generated_at": "2027-01-01T23:18:14+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",

@@ -64,11 +64,12 @@
         ],
         "live": true,
         "voice": "bm_lewis",
-        "next_episode": 4,
+        "next_episode": 5,
         "summaries": [
           "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early.",
           "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over.",
-          "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter."
+          "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter.",
+          "Edda hid the letters because the council would have emptied the row. With nine feet left and a storm coming, Priya gets everyone out by asking them to sign for a parcel. Number eight falls with nobody inside. Then the cards start coming to Priya's own house."
         ],
         "started_at": "2026-12-30T17:01:56+00:00"
       }
@@ -91,11 +92,12 @@
         ],
         "live": true,
         "voice": "bm_george",
-        "next_episode": 4,
+        "next_episode": 5,
         "summaries": [
           "Owen Tarr finds the same woman in a red coat in photographs of Pell Harbour from every summer since 1952, always at noon on the ninth of August. He goes to the quay on the day and she is there, posing for a man in a grey suit.",
           "Owen measures the photographs and finds at least six different women sharing one coat. The name in the collar is Mary Quill, who died in January 1953. At her grave he realises the man in the grey suit has followed him.",
-          "The 1952 lease gives the village its harbour for a pound a year, as long as Mary Quill stands on the quay at noon every ninth of August. She died that winter, and the village has been playing her ever since. Now the estate knows, and it wants to meet her."
+          "The 1952 lease gives the village its harbour for a pound a year, as long as Mary Quill stands on the quay at noon every ninth of August. She died that winter, and the village has been playing her ever since. Now the estate knows, and it wants to meet her.",
+          "The lease never says which Mary Quill. A year later the estate's lawyers ask for her on the quay, and sixty-three people have changed their names. The harbour is safe. Then the museum is given a photograph from 1911 of the same coat, with a button missing that was only lost in 1968."
         ],
         "started_at": "2026-12-30T19:37:34+00:00"
       }
@@ -448,6 +450,34 @@
       "mood": "tense",
       "duration": 75.67,
       "publish_at": "2027-01-03T12:54:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 4,
+      "series": "Fallow Market",
+      "arc_title": "The Red Coat",
+      "arc_source": "builtin",
+      "part": 4,
+      "total_parts": 4,
+      "title": "Which Mary",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 75.63,
+      "publish_at": "2027-01-03T08:55:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 3,
+      "series": "Harrow Wood",
+      "arc_title": "Number Nine",
+      "arc_source": "builtin",
+      "part": 4,
+      "total_parts": 4,
+      "title": "The last number",
+      "voice": "bm_lewis",
+      "mood": "tense",
+      "duration": 74.53,
+      "publish_at": "2027-01-03T21:35:00+00:00",
       "live": true
     }
   ]
