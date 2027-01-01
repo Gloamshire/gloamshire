@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 22,
+  "title": "A Crooked Hem",
+  "premise": "A bride asks a proud dressmaker to do one thing she has spent thirty years avoiding: sew her wedding dress badly.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "A Crooked Hem",
+      "hook_text": "She ordered a mistake in her wedding dress.",
+      "hook_second": "One person had to see it.",
+      "summary": "A bride asks dressmaker Yvonne Sharrock for a crooked hem, to tempt her mother into sewing again. Her mother sees through it, and sews anyway.",
+      "caption": "Thirty years of neat stitches, and this bride wanted them crooked.",
+      "question": "Would you have picked up the needle?",
+      "fact": "People have sewn with eyed needles for more than 20,000 years.",
+      "fact_beat": 7,
+      "beats": [
+        {"text": "A bride asked her dressmaker to sew her wedding dress badly.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "impact"},
+        {"text": "Just the hem, said Hannah Lisle, and only on the left side.", "scene": "document", "object": "none", "label": "LEFT SIDE", "figures": 0, "camera": "tilt_down", "sfx": "none"},
+        {"text": "Yvonne Sharrock had thirty years of straight seams behind her.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Make it crooked, said Hannah, but easy to unpick.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "The fitting had to be on Sunday, with her mother there.", "scene": "board", "object": "none", "label": "SUNDAY", "figures": 0, "camera": "pan_left", "sfx": "ping"},
+        {"text": "And please leave your sewing box open on the table.", "scene": "clue", "object": "box", "label": "LEAVE OPEN", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "So Yvonne threaded a needle, and did her worst work.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "On Sunday, Carol Lisle arrived, and did not take off her coat.", "scene": "corridor", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "I don't sew, she said, although nobody had asked her.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "ping"},
+        {"text": "Yvonne noticed a hard patch on one finger, where thimbles sit.", "scene": "board", "object": "none", "label": "THIMBLE", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Then Hannah stood on a stool, and the hem hung like a broken gate.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "Who did that, said Carol.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "She looked at the sewing box, looked away, and looked again.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Off came the coat.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "In the hall, Hannah whispered that Mum's workroom shut two years ago.", "scene": "street", "object": "none", "label": "CLOSED", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "Mum decided nobody wanted her, she said, and put her needles away.", "scene": "clue", "object": "box", "label": "TWO YEARS", "figures": 0, "camera": "pull_out", "sfx": "none"},
+        {"text": "If I'd asked for help, she'd have refused, but she can't leave bad work.", "scene": "document", "object": "none", "label": "THE HEM", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "With Hannah making tea, Carol spoke without looking up from the hem.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Nobody who sews as well as you goes that wrong by accident.", "scene": "clue", "object": "box", "label": "NO ACCIDENT", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Don't tell my girl I know, said Carol; she's gone to such trouble.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"}
+      ]
+    }
+  ]
+}

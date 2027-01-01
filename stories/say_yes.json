@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 20,
+  "title": "Say Yes",
+  "premise": "Bus driver Denise Rook packs a blank banana at seven. By noon there are words on it, telling her what to do.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "Say Yes",
+      "hook_text": "Her banana told her to say yes.",
+      "hook_second": "It was blank at breakfast.",
+      "summary": "Bus driver Denise Rook's bananas start giving orders. Her eight-year-old, Poppy, has been scratching them at breakfast so the words darken by lunch, all to get a yes about thirty-one snails.",
+      "caption": "Blank at seven. By noon, her lunch had instructions.",
+      "question": "Would you do what a banana told you?",
+      "fact": "A banana plant is not a tree. Its trunk is tightly rolled leaves.",
+      "fact_beat": 4,
+      "beats": [
+        {"text": "At noon, a bus driver's banana gave her an order: say yes.", "scene": "document", "object": "none", "label": "SAY YES", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Denise Rook had packed it at seven, without a mark.", "scene": "room", "object": "none", "label": "7 AM", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Now brown capitals ran down the skin.", "scene": "board", "object": "none", "label": "NOON", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "Bananas don't even grow on trees, and they certainly can't spell.", "scene": "woods", "object": "none", "label": "", "figures": 0, "camera": "tilt_up", "sfx": "none"},
+        {"text": "At three, her manager asked her to work on Saturday.", "scene": "clock", "object": "none", "label": "15:00", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Yes, said Denise, before he had even finished the question.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Over tea, she grumbled that fruit had cost her a weekend.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "Her husband Rob said he couldn't even write inside birthday cards.", "scene": "clue", "object": "letter", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Her daughter Poppy, who was eight, asked what time Mum ate lunch.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "Tuesday's banana said: not at work.", "scene": "document", "object": "none", "label": "NOT AT WORK", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "So the writer knew about Saturday, and only two people had heard.", "scene": "board", "object": "none", "label": "TWO PEOPLE", "figures": 0, "camera": "pan_right", "sfx": "ping"},
+        {"text": "A cocktail stick was missing, so Denise took another.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She scratched a spare banana, and barely saw a thing.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "Two hours later, her scratches had turned as brown as toffee.", "scene": "clock", "object": "none", "label": "21:00", "figures": 0, "camera": "pull_out", "sfx": "whoosh"},
+        {"text": "Bruised skin darkens slowly, so you can write now and be read later.", "scene": "document", "object": "none", "label": "LATER", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "Wednesday's banana said: at tea time.", "scene": "document", "object": "none", "label": "AT TEA TIME", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "That morning, she also found a silver trail up the stair carpet.", "scene": "corridor", "object": "none", "label": "", "figures": 0, "camera": "tilt_up", "sfx": "whoosh"},
+        {"text": "At tea, Poppy laid that stick down and asked, can they stay?", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Curious, Denise said yes to thirty-one snails, upstairs since Sunday.", "scene": "clue", "object": "box", "label": "31 SNAILS", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Next day at noon, Poppy's banana said: one week.", "scene": "document", "object": "none", "label": "ONE WEEK", "figures": 0, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}
