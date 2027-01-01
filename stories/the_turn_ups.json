@@ -1,0 +1,40 @@
+{
+  "slot": 1,
+  "order": 24,
+  "title": "The Turn-Ups",
+  "premise": "Desmond Amory, 79, says nobody has invited him to a wedding in twenty years. His dry cleaner keeps finding confetti in his only suit.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Turn-Ups",
+      "hook_text": "79, lives alone, and covered in confetti.",
+      "hook_second": "He says nobody ever invites him.",
+      "summary": "Dry cleaner Bernice Tapp keeps finding confetti in widower Desmond Amory's suit. He goes to the register office to witness the weddings of couples who arrive with nobody, and brings his own confetti. Today he is one witness short.",
+      "caption": "Eight Mondays of confetti, and not one invitation. So where has he been?",
+      "question": "Who would you want at your wedding?",
+      "fact": "The word confetti comes from Italian sweets, such as sugared almonds.",
+      "fact_beat": 7,
+      "beats": [
+        {"text": "Desmond Amory's only suit was full of confetti again.", "scene": "clue", "object": "box", "label": "CONFETTI", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "This was the eighth Monday running.", "scene": "street", "object": "none", "label": "CLEANERS", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Bernice Tapp, his dry cleaner, asked about the wedding.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Not been invited to one in twenty years, said Desmond.", "scene": "figure", "object": "none", "label": "20 YEARS", "figures": 2, "camera": "pull_out", "sfx": "ping"},
+        {"text": "He paid, wished her good morning, and walked home alone.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "One week it was paper hearts, the next silver horseshoes.", "scene": "board", "object": "none", "label": "8 WEEKS", "figures": 0, "camera": "pan_left", "sfx": "whoosh"},
+        {"text": "The word confetti comes from Italian sweets, such as sugared almonds.", "scene": "document", "object": "none", "label": "CONFETTI", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "In his jacket was a paper bag, half full of it.", "scene": "clue", "object": "box", "label": "HALF FULL", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Next came a fountain pen, and a ticket to Corn Hill.", "scene": "clue", "object": "ticket", "label": "CORN HILL", "figures": 0, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "Then a scrap of paper: Kim and Jo, Friday, quarter past eleven.", "scene": "clue", "object": "letter", "label": "FRIDAY 11:15", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Was a lonely old man gatecrashing weddings for the cake?", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "On Friday, Bernice shut the shop and followed.", "scene": "map", "object": "none", "label": "CORN HILL", "figures": 0, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "Corn Hill has a bank, a chip shop and a grand stone staircase.", "scene": "map", "object": "none", "label": "CORN HILL", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Desmond stood on the register office steps, checking his watch.", "scene": "figure", "object": "none", "label": "REGISTER", "figures": 1, "camera": "tilt_up", "sfx": "impact"},
+        {"text": "A young couple hurried up, with no family and no photographer.", "scene": "street", "object": "none", "label": "", "figures": 3, "camera": "pan_left", "sfx": "none"},
+        {"text": "Some couples come with nobody, he said, so I sign as a witness.", "scene": "document", "object": "none", "label": "WITNESS", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "He and his late wife married before two strangers, without any confetti.", "scene": "clue", "object": "photograph", "label": "THEIR WEDDING", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "She always minded, so he brings it, and the wind fills his turn-ups.", "scene": "street", "object": "none", "label": "", "figures": 3, "camera": "tilt_up", "sfx": "whoosh"},
+        {"text": "My other witness has a bad knee, he said, so are you busy?", "scene": "figure", "object": "none", "label": "11:15", "figures": 2, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}

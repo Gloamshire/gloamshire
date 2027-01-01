@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 23,
+  "title": "Ten Past Three",
+  "premise": "Fran's wildlife camera catches her husband crossing the lawn in the night. At that hour, she was lying awake, listening to him snore.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "Ten Past Three",
+      "hook_text": "The camera caught her husband outside.",
+      "hook_second": "He was snoring beside her at the time.",
+      "summary": "Fran's fox camera stamps a photograph of Neil outside at 3:10, when she was awake beside him. The camera was never put back an hour: he was out at 2:10, covering her lemon tree against frost so she can believe she has green fingers.",
+      "caption": "Her camera says he was on the lawn. She says he was in bed.",
+      "question": "Would you tell him you know?",
+      "fact": "Our eyes cannot see infrared light, but many night cameras can.",
+      "fact_beat": 10,
+      "beats": [
+        {"text": "At ten past three, Fran's husband was in two places.", "scene": "clock", "object": "none", "label": "03:10", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "One was crossing the back lawn, on her wildlife camera.", "scene": "clue", "object": "photograph", "label": "03:10", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "He wore Neil's dressing gown, and carried something pale.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "The other was snoring in bed, right beside her.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "She had lain awake from three until four, and he never stirred.", "scene": "clock", "object": "none", "label": "03:10", "figures": 1, "camera": "push_in", "sfx": "ping"},
+        {"text": "Her bedside clock sets itself, so she trusted it.", "scene": "board", "object": "none", "label": "BEDSIDE", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "At breakfast, Neil said he had slept like a log.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "But the hem of his dressing gown was still damp.", "scene": "corridor", "object": "none", "label": "DAMP", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "She had set the camera up in August, then left it alone.", "scene": "document", "object": "none", "label": "AUGUST", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Our eyes cannot see infrared light, but her camera could.", "scene": "woods", "object": "none", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Now, in November, the spare duvet cover smelled of soil.", "scene": "clue", "object": "box", "label": "SOIL", "figures": 0, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Neil never gardened, and called her lemon tree a waste.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "Yet it had survived three winters outdoors, thanks to her green fingers.", "scene": "room", "object": "none", "label": "3 WINTERS", "figures": 1, "camera": "tilt_up", "sfx": "none"},
+        {"text": "That night was frosty, and Fran only pretended to sleep.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "At two o'clock exactly, Neil slid out of bed.", "scene": "clock", "object": "none", "label": "02:00", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "She watched him wrap her lemon tree in the duvet cover.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "The camera caught him, and stamped the picture three o'clock.", "scene": "clue", "object": "photograph", "label": "03:00", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Nobody had put its clock back in October, so it ran an hour ahead.", "scene": "document", "object": "none", "label": "1 HOUR FAST", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "She was back in bed before his freezing feet returned.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "Fran still tells visitors it's her green fingers, and Neil always agrees.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "ping"}
+      ]
+    }
+  ]
+}
