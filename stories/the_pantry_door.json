@@ -1,0 +1,39 @@
+{
+  "slot": 1,
+  "order": 25,
+  "title": "The Pantry Door",
+  "premise": "A plumber draining the pipes of a dead woman's house finds a list of neighbours inside her pantry door, each with a date. One date is tomorrow.",
+  "mood": "dark",
+  "episodes": [
+    {
+      "title": "The Pantry Door",
+      "hook_text": "A dead woman listed all her neighbours.",
+      "hook_second": "One date on that list is tomorrow.",
+      "summary": "Plumber Sam Kershaw finds Ivy Stott's list of neighbours and dates. Each is the day that neighbour lost someone, when Ivy turned up with an excuse so they were not alone. Sam takes over for Mr Bannerman, then finds Sam's own name.",
+      "caption": "Eleven neighbours, eleven dates. The next one is tomorrow.",
+      "question": "Would you want your neighbour to remember?",
+      "fact": "The word pantry comes from an old French word for a bread room.",
+      "fact_beat": 5,
+      "beats": [
+        {"text": "Inside a dead woman's pantry door was a list of her neighbours.", "scene": "corridor", "object": "none", "label": "PANTRY", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Sam Kershaw, a plumber, was draining Ivy Stott's empty house.", "scene": "street", "object": "none", "label": "", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Sam had fixed her tap in April, and they'd talked for hours.", "scene": "room", "object": "none", "label": "APRIL", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "There were eleven names, each with a day and month.", "scene": "document", "object": "none", "label": "11 NAMES", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "The word pantry comes from an old French word for a bread room.", "scene": "room", "object": "none", "label": "", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "The date beside Mr Bannerman, at number two, was tomorrow.", "scene": "board", "object": "none", "label": "TOMORROW", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "Nosy woman, said Mr Bannerman, when Sam asked about her.", "scene": "figure", "object": "none", "label": "NO. 2", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Every year, same evening, he said, she turned up with a spare pie.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "pan_right", "sfx": "whoosh"},
+        {"text": "At number five, a woman said Ivy got locked out every June.", "scene": "street", "object": "none", "label": "NO. 5", "figures": 2, "camera": "pan_left", "sfx": "none"},
+        {"text": "And there on the list, beside number five, was June.", "scene": "document", "object": "none", "label": "JUNE", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "Yet Ivy's spare keys hung neatly, each on a labelled hook.", "scene": "clue", "object": "key", "label": "SPARES", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Behind Mr Bannerman, there had been a photograph and a funeral programme.", "scene": "clue", "object": "photograph", "label": "", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "His wife had died, it said, nine years before, on tomorrow's date.", "scene": "document", "object": "none", "label": "9 YEARS", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "So each date was a neighbour's worst day, and Ivy never let them sit alone.", "scene": "board", "object": "none", "label": "THE DATES", "figures": 0, "camera": "pull_out", "sfx": "impact"},
+        {"text": "Next evening, Sam knocked with a frozen shop pie, having made too much.", "scene": "corridor", "object": "none", "label": "NO. 2", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "Back in the pantry, Sam spotted a twelfth name, in fresh ink.", "scene": "document", "object": "none", "label": "12", "figures": 1, "camera": "tilt_down", "sfx": "impact"},
+        {"text": "It said Sam, beside the date Sam's father died.", "scene": "clue", "object": "letter", "label": "SAM", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Underneath, Ivy had planned her excuse: loosen tap, ring Sam.", "scene": "document", "object": "none", "label": "LOOSEN TAP", "figures": 0, "camera": "push_in", "sfx": "ping"}
+      ]
+    }
+  ]
+}
