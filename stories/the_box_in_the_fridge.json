@@ -1,0 +1,41 @@
+{
+  "slot": 1,
+  "order": 21,
+  "title": "The Box in the Fridge",
+  "premise": "Hilary Thwaite's new lodger keeps a shoebox with holes in its lid on a fridge shelf, and weighs it every Sunday.",
+  "mood": "dark",
+  "episodes": [
+    {
+      "title": "The Box in the Fridge",
+      "hook_text": "A box in her fridge. Not food.",
+      "hook_second": "He's worried it's getting lighter.",
+      "summary": "Hilary Thwaite's lodger guards a shoebox in her fridge. When it scratches in January, she finds Duchess, his hibernating tortoise, hidden because of the no pets rule.",
+      "caption": "Her new lodger asked one thing: never open the box.",
+      "question": "Would you have opened the box?",
+      "fact": "Before home fridges, many country estates stored winter ice in ice houses.",
+      "fact_beat": 9,
+      "beats": [
+        {"text": "Every Sunday night, her new lodger weighed a box from the fridge.", "scene": "room", "object": "none", "label": "SUNDAY", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "Hilary Thwaite had let him the back bedroom in October.", "scene": "street", "object": "none", "label": "TO LET", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "Colin Bassett was sixty-one, and made one request.", "scene": "figure", "object": "none", "label": "", "figures": 2, "camera": "push_in", "sfx": "none"},
+        {"text": "Don't open it, he said, and don't switch the fridge off.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "whoosh"},
+        {"text": "It was a plain shoebox, with small holes punched in the lid.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "push_in", "sfx": "ping"},
+        {"text": "On the side, in marker, it said: D, this way up.", "scene": "clue", "object": "box", "label": "D", "figures": 0, "camera": "pan_right", "sfx": "none"},
+        {"text": "Every morning, he held the fridge door open and counted to sixty.", "scene": "room", "object": "none", "label": "60", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "A thermometer beside it had to read five degrees.", "scene": "board", "object": "none", "label": "5 DEGREES", "figures": 0, "camera": "tilt_down", "sfx": "ping"},
+        {"text": "Grand houses once had whole ice houses, but Hilary had one shelf.", "scene": "woods", "object": "none", "label": "", "figures": 0, "camera": "pan_left", "sfx": "none"},
+        {"text": "He had bought lettuce daily, then stopped in November.", "scene": "street", "object": "none", "label": "GREENGROCER", "figures": 1, "camera": "pan_right", "sfx": "none"},
+        {"text": "In his notebook, the weights crept down, gram by gram.", "scene": "clue", "object": "book", "label": "GRAMS", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Hilary lay awake, listing things that lose weight.", "scene": "room", "object": "none", "label": "", "figures": 1, "camera": "pull_out", "sfx": "none"},
+        {"text": "One night in January, the box scratched.", "scene": "corridor", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "impact"},
+        {"text": "She lifted the lid, and found shredded paper and something domed.", "scene": "clue", "object": "box", "label": "", "figures": 0, "camera": "tilt_down", "sfx": "whoosh"},
+        {"text": "It looked like an old pie crust, until it sighed.", "scene": "figure", "object": "none", "label": "", "figures": 1, "camera": "push_in", "sfx": "none"},
+        {"text": "That's Duchess, said Colin, and my tortoise should sleep till spring.", "scene": "clue", "object": "box", "label": "DUCHESS", "figures": 0, "camera": "push_in", "sfx": "impact"},
+        {"text": "A shed can freeze hard, but a fridge stays just cold enough.", "scene": "document", "object": "none", "label": "TILL SPRING", "figures": 0, "camera": "pan_right", "sfx": "ping"},
+        {"text": "He'd had her since he was six, but Hilary's advert said no pets.", "scene": "clue", "object": "photograph", "label": "AGED 6", "figures": 0, "camera": "push_in", "sfx": "none"},
+        {"text": "Hilary shut the lid gently, and moved her own milk.", "scene": "room", "object": "none", "label": "", "figures": 2, "camera": "pull_out", "sfx": "none"},
+        {"text": "Duchess is now listed as the second lodger, rent one lettuce.", "scene": "document", "object": "none", "label": "LODGER", "figures": 0, "camera": "push_in", "sfx": "impact"}
+      ]
+    }
+  ]
+}
