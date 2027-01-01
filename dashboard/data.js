@@ -1,11 +1,10 @@
 window.DASHBOARD_DATA = {
- "generated_at": "2026-12-31T23:36:13+00:00",
+ "generated_at": "2027-01-01T08:42:00+00:00",
  "pipeline": {
   "status": "ok",
   "mode": "live",
-  "last_run": "2026-12-31T23:36:11+00:00",
+  "last_run": "2027-01-01T08:41:59+00:00",
   "next_publish": [
-   "2027-01-01T07:33:00+00:00",
    "2027-01-01T13:50:00+00:00",
    "2027-01-01T17:30:00+00:00",
    "2027-01-01T21:19:00+00:00",
@@ -14,34 +13,40 @@ window.DASHBOARD_DATA = {
    "2027-01-02T12:53:00+00:00",
    "2027-01-02T17:02:00+00:00",
    "2027-01-02T18:59:00+00:00",
-   "2027-01-02T21:05:00+00:00"
+   "2027-01-02T21:05:00+00:00",
+   "2027-01-03T17:36:00+00:00"
   ],
   "daily_slots": 4,
   "fps": 30,
-  "episodes_ready": 31,
-  "voice": "bm_lewis",
+  "episodes_ready": 30,
+  "voice": "bm_george",
   "mood": "dark"
  },
  "summary": {
   "followers": null,
   "followers_gain_7d": null,
-  "lifetime_views": 13,
-  "views_30d": 13,
+  "lifetime_views": 42,
+  "views_30d": 42,
   "qualified_views_30d": null,
   "completion_rate": null,
   "average_watched": 9.7,
-  "top_arc": "The Red Coat",
-  "videos_posted": 8,
-  "average_views": 2,
+  "top_arc": "The Eleventh Lamp",
+  "videos_posted": 9,
+  "average_views": 5,
   "daily_views": [
    {
     "date": "2026-12-31",
     "views": 13,
     "since": "2026-12-30"
+   },
+   {
+    "date": "2027-01-01",
+    "views": 29,
+    "since": "2026-12-31"
    }
   ],
-  "last_reading": "2026-12-31",
-  "episodes_made": 20,
+  "last_reading": "2027-01-01",
+  "episodes_made": 21,
   "spend_month_gbp": 0,
   "spend_total_gbp": 0,
   "follower_goal": 10000,
@@ -82,12 +87,12 @@ window.DASHBOARD_DATA = {
    "series": "The Gloam Coast",
    "status": "active",
    "arc": {
-    "title": "The Eleventh Lamp",
-    "premise": "Skerrow's harbour wall has ten lamps, but the council has paid to light eleven since 1987. Auditor Nell Prior comes to find out why.",
+    "title": "The Small Hand",
+    "premise": "Glazier Jess Corby is called to a misted window showing a child's handprint that cannot be wiped away. No child has ever lived in the house.",
     "mood": "dark",
-    "voice": "bm_lewis",
-    "next_episode": 5,
-    "total_episodes": 4
+    "voice": "bm_george",
+    "next_episode": 2,
+    "total_episodes": 1
    }
   },
   {
@@ -132,7 +137,7 @@ window.DASHBOARD_DATA = {
   {
    "slot": 5,
    "series": "The Salt Road",
-   "status": "active",
+   "status": "paused",
    "arc": {
     "title": "The Dry Summer",
     "premise": "In the driest summer for sixty years, every reservoir in the county is falling except one. Water engineer Ros Kettley finds out who is filling it at night.",
@@ -156,6 +161,21 @@ window.DASHBOARD_DATA = {
   }
  ],
  "episodes": [
+  {
+   "episode": "The Red Coat, part 2 of 4",
+   "arc": "The Red Coat",
+   "part": 2,
+   "total_parts": 4,
+   "mood": "curious",
+   "posted_at": "2027-01-01T07:34:43.741Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "average_seconds": 0,
+   "duration": 73.37,
+   "updated_at": "2026-12-30T19:46:01.498Z"
+  },
   {
    "episode": "Number Nine, part 1 of 4",
    "arc": "Number Nine",
@@ -281,6 +301,20 @@ window.DASHBOARD_DATA = {
   {
    "slot": 1,
    "series": "The Gloam Coast",
+   "arc_title": "The Small Hand",
+   "arc_source": "builtin",
+   "part": 1,
+   "total_parts": 1,
+   "title": "The Small Hand",
+   "voice": "bm_george",
+   "mood": "dark",
+   "duration": 77.21,
+   "publish_at": "2027-01-03T17:36:00+00:00",
+   "live": true
+  },
+  {
+   "slot": 1,
+   "series": "The Gloam Coast",
    "arc_title": "The Eleventh Lamp",
    "arc_source": "builtin",
    "part": 4,
@@ -347,25 +381,11 @@ window.DASHBOARD_DATA = {
    "duration": 72.57,
    "publish_at": "2027-01-02T17:02:00+00:00",
    "live": true
-  },
-  {
-   "slot": 5,
-   "series": "The Salt Road",
-   "arc_title": "The Dry Summer",
-   "arc_source": "builtin",
-   "part": 3,
-   "total_parts": 4,
-   "title": "Thirty-three feet",
-   "voice": "bm_lewis",
-   "mood": "dark",
-   "duration": 72.33,
-   "publish_at": "2027-01-01T23:04:00+00:00",
-   "live": true
   }
  ],
  "brief": {
   "source": "headlines",
-  "generated_at": "2026-12-31T23:20:59+00:00",
+  "generated_at": "2027-01-01T08:36:33+00:00",
   "trend_notes": [
    "Serialised stories hold viewers best when each part ends on a new question.",
    "Evening posts suit a mystery audience in the UK. Check against your own analytics.",

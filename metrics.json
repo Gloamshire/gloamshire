@@ -8,6 +8,10 @@
     {
       "date": "2026-12-31",
       "lifetime_views": 13
+    },
+    {
+      "date": "2027-01-01",
+      "lifetime_views": 42
     }
   ],
   "api_spend": [],
@@ -42,9 +46,8 @@
   "pipeline": {
     "status": "ok",
     "mode": "live",
-    "last_run": "2026-12-31T23:36:11+00:00",
+    "last_run": "2027-01-01T08:41:59+00:00",
     "next_publish": [
-      "2027-01-01T07:33:00+00:00",
       "2027-01-01T13:50:00+00:00",
       "2027-01-01T17:30:00+00:00",
       "2027-01-01T21:19:00+00:00",
@@ -53,34 +56,40 @@
       "2027-01-02T12:53:00+00:00",
       "2027-01-02T17:02:00+00:00",
       "2027-01-02T18:59:00+00:00",
-      "2027-01-02T21:05:00+00:00"
+      "2027-01-02T21:05:00+00:00",
+      "2027-01-03T17:36:00+00:00"
     ],
     "daily_slots": 4,
     "fps": 30,
-    "episodes_ready": 31,
-    "voice": "bm_lewis",
+    "episodes_ready": 30,
+    "voice": "bm_george",
     "mood": "dark"
   },
   "summary": {
     "followers": null,
     "followers_gain_7d": null,
-    "lifetime_views": 13,
-    "views_30d": 13,
+    "lifetime_views": 42,
+    "views_30d": 42,
     "qualified_views_30d": null,
     "completion_rate": null,
     "average_watched": 9.7,
-    "top_arc": "The Red Coat",
-    "videos_posted": 8,
-    "average_views": 2,
+    "top_arc": "The Eleventh Lamp",
+    "videos_posted": 9,
+    "average_views": 5,
     "daily_views": [
       {
         "date": "2026-12-31",
         "views": 13,
         "since": "2026-12-30"
+      },
+      {
+        "date": "2027-01-01",
+        "views": 29,
+        "since": "2026-12-31"
       }
     ],
-    "last_reading": "2026-12-31",
-    "episodes_made": 20,
+    "last_reading": "2027-01-01",
+    "episodes_made": 21,
     "spend_month_gbp": 0,
     "spend_total_gbp": 0,
     "follower_goal": 10000,
@@ -88,7 +97,7 @@
     "eligible": false,
     "net_by_month": []
   },
-  "updated_at": "2026-12-31T23:36:13+00:00",
+  "updated_at": "2027-01-01T08:42:00+00:00",
   "episodes": [
     {
       "episode": "The Eleventh Lamp, part 1 of 4",
@@ -209,6 +218,21 @@
       "average_seconds": 0,
       "duration": 73.7,
       "updated_at": "2026-12-31T22:45:18.068Z"
+    },
+    {
+      "episode": "The Red Coat, part 2 of 4",
+      "arc": "The Red Coat",
+      "part": 2,
+      "total_parts": 4,
+      "mood": "curious",
+      "posted_at": "2027-01-01T07:34:43.741Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "average_seconds": 0,
+      "duration": 73.37,
+      "updated_at": "2026-12-30T19:46:01.498Z"
     }
   ]
 }
