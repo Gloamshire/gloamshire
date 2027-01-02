@@ -1,0 +1,201 @@
+{
+  "slot": 1,
+  "order": 27,
+  "title": "The Man on the Ceiling",
+  "premise": "Leah sorts parcels all night and sleeps by day. One frosty morning she opens her eyes to a small man walking upside down across her bedroom ceiling.",
+  "mood": "tense",
+  "episodes": [
+    {
+      "title": "The Man on the Ceiling",
+      "hook_text": "She woke to a man on her ceiling.",
+      "hook_second": "Her door was locked. She lives alone.",
+      "summary": "A hole in Leah's blackout blind projects the street onto her ceiling. The upside-down man is her grumpy neighbour Mr Dakin, who secretly grits her steps while she sleeps.",
+      "caption": "Her door was locked, she lived alone, and the man was upside down.",
+      "question": "Would you have gone back to sleep?",
+      "fact": "The mare in nightmare was a spirit, not a horse.",
+      "fact_beat": 6,
+      "beats": [
+        {
+          "text": "At ten one morning, a man walked upside down across Leah's ceiling.",
+          "scene": "room",
+          "object": "none",
+          "label": "10 AM",
+          "figures": 1,
+          "camera": "tilt_up",
+          "sfx": "impact"
+        },
+        {
+          "text": "Leah Mottram sorted parcels at night, and slept behind a blackout blind.",
+          "scene": "clue",
+          "object": "box",
+          "label": "",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "He was small and faint, in a red hat, swinging one arm.",
+          "scene": "figure",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "pan_right",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "She counted to ten, and he was still there.",
+          "scene": "room",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "A nightmare, she told herself, although she was clearly awake.",
+          "scene": "clock",
+          "object": "none",
+          "label": "10:01",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "The mare in nightmare was a spirit, not a horse.",
+          "scene": "document",
+          "object": "none",
+          "label": "MARE",
+          "figures": 0,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "The next frosty morning, he was back, swinging.",
+          "scene": "room",
+          "object": "none",
+          "label": "AGAIN",
+          "figures": 1,
+          "camera": "tilt_up",
+          "sfx": "impact"
+        },
+        {
+          "text": "Her door was locked, and she was alone.",
+          "scene": "corridor",
+          "object": "none",
+          "label": "LOCKED",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "none"
+        },
+        {
+          "text": "That evening, something crunched on her front steps.",
+          "scene": "street",
+          "object": "none",
+          "label": "CRUNCH",
+          "figures": 1,
+          "camera": "tilt_down",
+          "sfx": "ping"
+        },
+        {
+          "text": "They faced north, yet all winter they had never iced over.",
+          "scene": "map",
+          "object": "none",
+          "label": "NORTH",
+          "figures": 0,
+          "camera": "pan_right",
+          "sfx": "none"
+        },
+        {
+          "text": "Next door lived Mr Dakin, who did not care for her.",
+          "scene": "figure",
+          "object": "none",
+          "label": "MR DAKIN",
+          "figures": 2,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "He had complained about her car, her gate and her evening alarm.",
+          "scene": "board",
+          "object": "none",
+          "label": "COMPLAINTS",
+          "figures": 0,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "On the third frosty morning, she stayed awake, waiting.",
+          "scene": "clock",
+          "object": "none",
+          "label": "09:59",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "The man returned, and she noticed a thin beam of light.",
+          "scene": "room",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "pan_right",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "It came through a tiny hole in that blind.",
+          "scene": "clue",
+          "object": "lantern",
+          "label": "A HOLE",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "A small hole can throw the street onto a ceiling, upside down.",
+          "scene": "board",
+          "object": "none",
+          "label": "UPSIDE DOWN",
+          "figures": 0,
+          "camera": "pull_out",
+          "sfx": "impact"
+        },
+        {
+          "text": "Up went the blind, and there was Mr Dakin in a red hat, gritting her steps.",
+          "scene": "street",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "impact"
+        },
+        {
+          "text": "I do it while you sleep, he said, to avoid any fuss.",
+          "scene": "figure",
+          "object": "none",
+          "label": "NO FUSS",
+          "figures": 2,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "You take my bins out, he added, and never mention it.",
+          "scene": "street",
+          "object": "none",
+          "label": "BIN DAY",
+          "figures": 2,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "Leah went back to bed, and never did mend that hole.",
+          "scene": "room",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "none"
+        }
+      ]
+    }
+  ]
+}
