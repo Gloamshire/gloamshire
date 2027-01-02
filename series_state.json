@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "arcs_started": 8,
+  "arcs_started": 9,
   "slots": [
     {
       "slot": 1,
@@ -52,26 +52,23 @@
       "status": "active",
       "arc": {
         "source": "builtin",
-        "title": "Number Nine",
-        "premise": "Number nine, Cliff Row fell into the sea in 1979, but it still gets a letter every month. Postwoman Priya Locke finds out what the numbers inside are counting.",
-        "mood": "tense",
+        "title": "The Walking Wall",
+        "premise": "A stone wall on a hill farm is twenty-nine yards from where the official plan puts it, and neither neighbour has complained. Surveyor Martin Sorrel finds out why.",
+        "mood": "curious",
         "total_episodes": 4,
         "outlines": [
-          "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early.",
-          "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over.",
-          "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter.",
-          "Edda hid the letters because the council would have emptied the row. With nine feet left and a storm coming, Priya gets everyone out by asking them to sign for a parcel. Number eight falls with nobody inside. Then the cards start coming to Priya's own house."
+          "Surveyor Martin Sorrel finds a dry stone wall 29 yards from its official line. Agnes Thorne is losing the land and does not complain, and frost shows the wall has moved one yard at a time.",
+          "Martin suspects Peter Garside of creeping the wall forward. But the moss shows it is rebuilt each winter, and the barrow tracks lead from Agnes Thorne's yard: the person losing the land is the one moving it.",
+          "Agnes will not explain. In the county library, a 1955 map shows the wall 40 yards from the official line: it was moved before the 1970 plan was drawn, and Agnes has been putting it back. Martin's report could undo her work.",
+          "Agnes held the lamp while her father stole the land, and after he died she began returning it, without calling him a thief. Peter learns the truth and they finish the wall together. In spring, Peter's own top wall starts to move."
         ],
         "live": true,
-        "voice": "bm_lewis",
-        "next_episode": 5,
+        "voice": "bm_george",
+        "next_episode": 2,
         "summaries": [
-          "Priya Locke delivers a monthly letter to a house that fell into the sea in 1979. Each one holds only a number, and the numbers are falling: 26, 21, then 19, three weeks early.",
-          "Priya watches Cliff Row at night and sees an old man with a tape measure. The numbers are the feet of land left between the last house and the cliff edge. The next card says twelve, and the letter box has gone over.",
-          "The numbers come from Arthur Stell, the surveyor who declared number nine safe in 1975. He has measured the cliff ever since. Below ten feet the whole row must go. Edda Crane, who lost number nine, has taken and opened every letter.",
-          "Edda hid the letters because the council would have emptied the row. With nine feet left and a storm coming, Priya gets everyone out by asking them to sign for a parcel. Number eight falls with nobody inside. Then the cards start coming to Priya's own house."
+          "Surveyor Martin Sorrel finds a dry stone wall 29 yards from its official line. Agnes Thorne is losing the land and does not complain, and frost shows the wall has moved one yard at a time."
         ],
-        "started_at": "2026-12-30T17:01:56+00:00"
+        "started_at": "2027-01-02T08:29:10+00:00"
       }
     },
     {
@@ -478,6 +475,20 @@
       "mood": "tense",
       "duration": 74.53,
       "publish_at": "2027-01-03T21:35:00+00:00",
+      "live": true
+    },
+    {
+      "slot": 3,
+      "series": "Harrow Wood",
+      "arc_title": "The Walking Wall",
+      "arc_source": "builtin",
+      "part": 1,
+      "total_parts": 4,
+      "title": "Twenty-nine yards",
+      "voice": "bm_george",
+      "mood": "curious",
+      "duration": 77.42,
+      "publish_at": "2027-01-04T17:30:00+00:00",
       "live": true
     }
   ]
