@@ -1,0 +1,201 @@
+{
+  "slot": 1,
+  "order": 28,
+  "title": "The Sunday Queue",
+  "premise": "Every Sunday at three, a farmer's forty cows line up at the same bare hedge. There is no food there, and nothing to see.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Sunday Queue",
+      "hook_text": "These cows have a weekly appointment.",
+      "hook_second": "Their farmer has no idea who with.",
+      "summary": "Gwen Haddow's cows queue for Mr Quennell, who claims brass bands give him headaches and is secretly learning the trombone in the lane behind her hedge.",
+      "caption": "Forty cows, one hedge, three o'clock sharp. Their farmer wanted an explanation.",
+      "question": "Would you have kept the secret?",
+      "fact": "Cows have no top front teeth, only a tough pad of gum.",
+      "fact_beat": 6,
+      "beats": [
+        {
+          "text": "Every Sunday at three, forty cows queued at one bare hedge.",
+          "scene": "woods",
+          "object": "none",
+          "label": "SUNDAY",
+          "figures": 0,
+          "camera": "pan_right",
+          "sfx": "impact"
+        },
+        {
+          "text": "Their farmer, Gwen Haddow, could not explain it.",
+          "scene": "figure",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "They stood shoulder to shoulder, ears forward, and forgot to chew.",
+          "scene": "woods",
+          "object": "none",
+          "label": "40 COWS",
+          "figures": 0,
+          "camera": "pull_out",
+          "sfx": "none"
+        },
+        {
+          "text": "There was no food, no water, and nothing to scratch on.",
+          "scene": "board",
+          "object": "none",
+          "label": "NOTHING",
+          "figures": 0,
+          "camera": "pan_left",
+          "sfx": "ping"
+        },
+        {
+          "text": "Gwen checked the nearest mouth, in case of toothache.",
+          "scene": "figure",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "Cows have no top front teeth, only a tough pad of gum.",
+          "scene": "document",
+          "object": "none",
+          "label": "NO TOP TEETH",
+          "figures": 0,
+          "camera": "tilt_down",
+          "sfx": "none"
+        },
+        {
+          "text": "Nothing was wrong, so she looked behind the hedge.",
+          "scene": "map",
+          "object": "none",
+          "label": "THE LANE",
+          "figures": 1,
+          "camera": "pan_right",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "In the lane, someone had flattened a patch of grass.",
+          "scene": "street",
+          "object": "none",
+          "label": "",
+          "figures": 0,
+          "camera": "tilt_down",
+          "sfx": "none"
+        },
+        {
+          "text": "Beside it was a puddle, in a week without rain.",
+          "scene": "clue",
+          "object": "watch",
+          "label": "NO RAIN",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "Mr Quennell walked there on Sundays, carrying a long black case.",
+          "scene": "street",
+          "object": "none",
+          "label": "LONG CASE",
+          "figures": 1,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "A telescope, he said, for the birds, and he hurried on.",
+          "scene": "clue",
+          "object": "box",
+          "label": "TELESCOPE?",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "He often said that brass bands gave him headaches.",
+          "scene": "board",
+          "object": "none",
+          "label": "NO BANDS",
+          "figures": 0,
+          "camera": "pull_out",
+          "sfx": "none"
+        },
+        {
+          "text": "But Gwen had noticed a pink ring printed round his mouth.",
+          "scene": "figure",
+          "object": "none",
+          "label": "PINK RING",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "Next Sunday, she crouched among the cows and waited.",
+          "scene": "woods",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "tilt_down",
+          "sfx": "none"
+        },
+        {
+          "text": "At three, something behind the hedge let out a wobbling blast.",
+          "scene": "clock",
+          "object": "none",
+          "label": "15:00",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "impact"
+        },
+        {
+          "text": "It was Mr Quennell, playing a trombone badly, and draining it often.",
+          "scene": "figure",
+          "object": "none",
+          "label": "TROMBONE",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "impact"
+        },
+        {
+          "text": "I want to join the band, he said, after everything I've said.",
+          "scene": "figure",
+          "object": "none",
+          "label": "",
+          "figures": 2,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "I practised at home, and my own dog walked out.",
+          "scene": "room",
+          "object": "none",
+          "label": "HOME",
+          "figures": 1,
+          "camera": "pan_right",
+          "sfx": "none"
+        },
+        {
+          "text": "These ladies are the only audience that has ever come back.",
+          "scene": "woods",
+          "object": "none",
+          "label": "ENCORE",
+          "figures": 1,
+          "camera": "pan_left",
+          "sfx": "ping"
+        },
+        {
+          "text": "His first concert was in Gwen's field, and the front row chewed throughout.",
+          "scene": "woods",
+          "object": "none",
+          "label": "FRONT ROW",
+          "figures": 3,
+          "camera": "pull_out",
+          "sfx": "whoosh"
+        }
+      ]
+    }
+  ]
+}

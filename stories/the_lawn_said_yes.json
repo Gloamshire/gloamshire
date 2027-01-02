@@ -1,0 +1,201 @@
+{
+  "slot": 1,
+  "order": 26,
+  "title": "The Lawn Said Yes",
+  "premise": "A driving instructor's new lawn flowers in March and spells out a single word. He has not asked it anything.",
+  "mood": "curious",
+  "episodes": [
+    {
+      "title": "The Lawn Said Yes",
+      "hook_text": "His new lawn is answering someone.",
+      "hook_second": "So who asked it a question?",
+      "summary": "Purple crocuses spell YES on Vic Loxley's new lawn, facing the curtained window across the road. It is a late answer from the last owner to her neighbour, Bertram Coyle, who gave her the corms with a proposal.",
+      "caption": "His new lawn came up with a word on it. It wasn't meant for him.",
+      "question": "Would you have opened your curtains?",
+      "fact": "Saffron, the spice, comes from a kind of crocus.",
+      "fact_beat": 9,
+      "beats": [
+        {
+          "text": "In March, purple flowers on Vic's new lawn spelled out YES.",
+          "scene": "woods",
+          "object": "none",
+          "label": "YES",
+          "figures": 0,
+          "camera": "tilt_down",
+          "sfx": "impact"
+        },
+        {
+          "text": "Vic Loxley, a driving instructor, had moved in that November.",
+          "scene": "street",
+          "object": "none",
+          "label": "NOVEMBER",
+          "figures": 1,
+          "camera": "pan_right",
+          "sfx": "none"
+        },
+        {
+          "text": "He had not asked it anything.",
+          "scene": "figure",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "From indoors, it was a purple muddle.",
+          "scene": "room",
+          "object": "none",
+          "label": "",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "none"
+        },
+        {
+          "text": "The letters faced the house across the road.",
+          "scene": "map",
+          "object": "none",
+          "label": "NUMBER 8",
+          "figures": 0,
+          "camera": "pan_right",
+          "sfx": "ping"
+        },
+        {
+          "text": "At number eight, the upstairs curtains stayed shut, even at noon.",
+          "scene": "street",
+          "object": "none",
+          "label": "NUMBER 8",
+          "figures": 0,
+          "camera": "tilt_up",
+          "sfx": "none"
+        },
+        {
+          "text": "In Vic's shed lay an empty sack of crocus corms.",
+          "scene": "clue",
+          "object": "box",
+          "label": "200 CORMS",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "On it, in biro, someone had written: with hope, B.C.",
+          "scene": "document",
+          "object": "none",
+          "label": "B.C.",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "Saffron, the spice, comes from a kind of crocus.",
+          "scene": "woods",
+          "object": "none",
+          "label": "CROCUS",
+          "figures": 0,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "These were the ordinary kind, planted in October.",
+          "scene": "clue",
+          "object": "box",
+          "label": "OCTOBER",
+          "figures": 0,
+          "camera": "tilt_down",
+          "sfx": "none"
+        },
+        {
+          "text": "The last owner, Olive Marchant, had moved to the seaside.",
+          "scene": "sea",
+          "object": "none",
+          "label": "OLIVE",
+          "figures": 0,
+          "camera": "pan_right",
+          "sfx": "none"
+        },
+        {
+          "text": "Vic rang about her post, and mentioned the lawn.",
+          "scene": "clue",
+          "object": "phone",
+          "label": "",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "After a long silence, she asked, has he looked?",
+          "scene": "room",
+          "object": "none",
+          "label": "HAS HE LOOKED?",
+          "figures": 1,
+          "camera": "push_in",
+          "sfx": "impact"
+        },
+        {
+          "text": "She meant Bertram Coyle, who had left that sack on her step.",
+          "scene": "figure",
+          "object": "none",
+          "label": "B.C.",
+          "figures": 2,
+          "camera": "pull_out",
+          "sfx": "whoosh"
+        },
+        {
+          "text": "With it came the sort of question people ask kneeling.",
+          "scene": "clue",
+          "object": "letter",
+          "label": "",
+          "figures": 0,
+          "camera": "push_in",
+          "sfx": "none"
+        },
+        {
+          "text": "I'd just sold up, said Olive, I panicked, and I said no.",
+          "scene": "corridor",
+          "object": "none",
+          "label": "NO",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "impact"
+        },
+        {
+          "text": "He shut his curtains and returned my letters, so I planted something he'd see.",
+          "scene": "document",
+          "object": "none",
+          "label": "RETURNED",
+          "figures": 0,
+          "camera": "pan_left",
+          "sfx": "none"
+        },
+        {
+          "text": "Vic knocked at number eight, and told Mr Coyle to open his curtains.",
+          "scene": "corridor",
+          "object": "none",
+          "label": "",
+          "figures": 2,
+          "camera": "push_in",
+          "sfx": "ping"
+        },
+        {
+          "text": "Bertram came downstairs in one shoe, asking how far the sea was.",
+          "scene": "figure",
+          "object": "none",
+          "label": "THE SEA?",
+          "figures": 2,
+          "camera": "push_in",
+          "sfx": "impact"
+        },
+        {
+          "text": "Both of them have now forbidden Vic to mow that lawn.",
+          "scene": "woods",
+          "object": "none",
+          "label": "DO NOT MOW",
+          "figures": 1,
+          "camera": "pull_out",
+          "sfx": "none"
+        }
+      ]
+    }
+  ]
+}
